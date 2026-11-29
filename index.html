@@ -1800,7 +1800,7 @@ function saveBanner(){ if(!needSave()) return ''; const L=LS.get('mt_lastsave',n
 /* ---------- recherche globale ---------- */
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\*\*|\[\[|\]\]/g,'');
 let SIDX=null;
-function sidx(){ if(SIDX) return SIDX; SIDX=Q.map(q=>{ const cs=q.case?(DATA.cases[q.case]||[]).map(l=>l.p||'').join(' '):'';
+function sidx(){ if(SIDX) return SIDX; SIDX=Q.map(q=>{ const cs=q.case?caseLines(q.case).map(l=>l.p||'').join(' '):'';
   const parts=[['Énoncé',q.stem],...(q.opts||[]).map(([k,t])=>['Proposition '+k,t]),...(q.left||[]).map(([k,t])=>['Item '+k,t]),...Object.entries(q.p||{}).map(([k,v])=>['Explication '+k,v[1]]),['Commentaire',q.g||''],['Cas clinique',cs],['Résumé',q.cs||'']];
   return {q,parts:parts.map(([l,t])=>[l,t,norm(t)]),all:norm(parts.map(x=>x[1]).join(' ')+' '+CN[q.c])}; }); return SIDX; }
 function searchQ(term){ const w=norm(term).split(/\s+/).filter(x=>x.length>1); if(!w.length) return [];
@@ -1985,9 +1985,10 @@ function cbBar(q,picked,struck,done){
   }).join('');
   return `<div class="cbbar"><div class="cbs">${body}</div></div>`;
 }
+function caseLines(k){ const v=DATA.cases[k]; return typeof v==='string'?v.split(/\n\s*\n/).filter(x=>x.trim()).map(p=>({p})):(v||[]); }
 function caseHTML(q){
   if(!q.case) return '';
-  const lines=DATA.cases[q.case]||[]; const s=S.sess; const prev=s.ids[s.i-1]&&QI[s.ids[s.i-1]];
+  const lines=caseLines(q.case); const s=S.sess; const prev=s.ids[s.i-1]&&QI[s.ids[s.i-1]];
   const first=!prev||prev.case!==q.case;
   const body=lines.map(l=>l.img!==undefined?(CAPS['img:'+l.img]?`<div class="cap"><img src="${cimg('img:'+l.img)}" data-a="zoom" data-v="img:${l.img}" alt="Document du cas clinique"></div>`:''):l.p!==undefined?`<p>${rich(l.p)}</p>`:`<div class="tscroll"><table class="t">${l.tbl.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
   const u=S.caseQ[q.id]; const open = u!==undefined ? u : (first || !S.caseAuto);
