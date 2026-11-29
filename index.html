@@ -1607,7 +1607,8 @@ function actCard(){
    ${cols(D.map(d=>d.n),D.map(d=>d.l),'var(--acc3)')}
    <p class="muted" style="font-size:.8rem;margin:8px 0 0">Une question est comptée le jour de votre dernière réponse.</p></div>`; }
 const EXAM_T=Date.UTC(2026,11,5,7,0,0);   /* examen théorique : samedi 5 décembre 2026, 8 h (UTC+1) */
-const EXAM_TS={sys:Date.UTC(2026,10,26,13,0,0)};   /* maladies de système : jeudi 26 novembre 2026, 14 h (UTC+1) */
+const EXAM_TS={sys:Date.UTC(2026,10,26,13,0,0),   /* maladies de système : jeudi 26 novembre 2026, 14 h (UTC+1) */
+               pedia:Date.UTC(2026,11,12,7,0,0)};  /* pédiatrie : samedi 12 décembre 2026, 8 h (UTC+1) */
 function cdHTML(){ const s=Math.floor(Math.max(0,(EXAM_TS[CUR]||EXAM_T)-Date.now())/1000);
   const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
   const b=(v,l)=>`<div class="cdb"><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`;
