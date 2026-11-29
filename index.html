@@ -1449,7 +1449,7 @@ function courseRows(all){
 function vCourses(){
   const rows=courseRows().sort((a,b)=>a.n.localeCompare(b.n,'fr'));
   return `${header()}<div class="wrap"><button class="btn back" data-a="home">← Accueil</button>
-  <div class="card"><p class="sec">§book§ Les cours</p>${Object.keys(R().drive).length||Object.keys(R().local).length?'<p class="muted" style="font-size:.85rem;margin-top:-4px">Toucher un cours ouvre son fichier dans Google Drive.</p>':''}
+  <div class="card"><p class="sec">§book§ Les cours</p>${Object.keys(R().drive).length||Object.keys(R().local).length?'<p class="muted" style="font-size:.85rem;margin-top:-4px">'+(Object.keys(R().local).length?'Toucher un cours l’ouvre directement dans la plateforme.':'Toucher un cours ouvre son fichier dans Google Drive.')+'</p>':''}
   ${R().folder?`<button class="clist-folder" data-a="drv" data-v="${R().folder}|Dossier du module|folder"><i>▣</i><span><b>Dossier du module (Drive)</b><small>Tous les cours, ouverts dans la plateforme</small></span></button>`:''}
   <div class="clist">${rows.map(r=>{const L=cembed(r.k), au=authOf(r.k), inner=`${L?'<i>▶</i>':''}<span>${esc(r.n)}${au?`<small style="display:block;color:var(--muted);font-size:.74rem">${esc(au)}</small>`:''}</span><b>${r.tot} Q · ${r.inEx}/${REALEX.length} examens</b>`;
     return L?`<button class="cbtn" data-a="drv" data-v="${encodeURIComponent(L)}|${esc(r.n)}|file">${inner}</button>`:`<a class="nolink">${inner}</a>`;}).join('')}
@@ -1830,7 +1830,7 @@ function bookResults(){ const r=bookSearch(S.gq||''); const bn=(MOD[CUR]||{}).bo
   return `<p class="muted" style="margin:0 0 10px"><b style="color:var(--ink)">${r.length} passage${r.length>1?'s':''}</b> sur ${pages.size} page${pages.size>1?'s':''} de « ${esc(bn)} »</p>`+
    r.slice(0,60).map(({p,w},i)=>{ const op=S.bopen&&S.bopen.has(i);
      const full=op?(BOOK||[]).filter(x=>x.pg===p.pg).map(x=>`<p class="${x===p?'bkcur':''}">${hlAll(x.t,HW(x.t))}</p>`).join(''):'';
-     return `<div class="sres cres bkr" data-a="bkopen" data-v="${i}"><div class="pills"><span class="pill">${esc(p.c||bn)}</span><span class="pill" style="background:var(--surface2);color:var(--ink)">p. ${p.pg-1}</span></div>
+     return `<div class="sres cres bkr" data-a="bkopen" data-v="${i}"><div class="pills"><span class="pill">${esc(p.c||bn)}</span><span class="pill" style="background:var(--surface2);color:var(--ink)">p. ${p.pg-((MOD[CUR]||{}).boff??1)}</span></div>
      <div class="bkpas">${op?full:`<p>${hlAll(p.t.length>420?p.t.slice(0,420)+'…':p.t,HW(p.t))}</p>`}</div>
      <div class="bkact"><span class="whyb">${op?'Refermer ▴':'Lire toute la page ▾'}</span><button class="btn bkpg" data-a="bkpage" data-v="${p.pg}">${ico('bookopen',15)} Ouvrir la page ${p.pg-((MOD[CUR]||{}).boff??1)}</button></div></div>`; }).join('')+(r.length>60?`<p class="muted">+ ${r.length-60} autres passages (affinez la recherche).</p>`:'');
 }
@@ -1891,9 +1891,14 @@ async function paintReader(){ const R=S.rd, tk=++RDT; const box=document.getElem
     const line=S.rd.items.map((r,i)=>r&&Math.abs((r.y+r.h/2)-cy)<rb.h*0.45?i:-1).filter(i=>i>=0);   /* toute la ligne */
     if(L.includes(best)) L=L.filter(i=>!line.includes(i)); else L=[...new Set([...L,...line])];
     if(L.length) H[key]=L; else delete H[key]; LS.set('mt_chl',H); paintUH(); });
-  for(const it of tc.items){ const s=it.str; if(!s) continue; const n=norm(s);
-    for(const w of R.w){ let i=n.indexOf(w); while(i>=0){ const tx=L_mul(vp.transform,it.transform); const fh=Math.hypot(tx[2],tx[3]); const x0=tx[4], y0=tx[5]-fh; const cw=(it.width*sc)/Math.max(1,s.length);
-        const m=document.createElement('mark'); m.className='rdhl'; m.style.left=(x0+i*cw-2)+'px'; m.style.top=(y0-1)+'px'; m.style.width=(w.length*cw+4)+'px'; m.style.height=(fh*1.15+2)+'px'; wrap.appendChild(m); hits++; if(!first) first=m; i=n.indexOf(w,i+w.length); } } }
+  /* recherche sur le texte de la page mis bout à bout : certains PDF découpent les mots en plusieurs morceaux */
+  const segs=[]; let full='';
+  for(const it of tc.items){ const s=it.str||''; const n=norm(s); if(n){ segs.push({it,a:full.length,n}); full+=n; } if(it.hasEOL&&!/\s$/.test(full)) full+=' '; }
+  const mk=(sg,i0,i1)=>{ const it=sg.it; const tx=L_mul(vp.transform,it.transform); const fh=Math.hypot(tx[2],tx[3]); const cw=(it.width*sc)/Math.max(1,sg.n.length);
+    const m=document.createElement('mark'); m.className='rdhl'; m.style.left=(tx[4]+i0*cw-1)+'px'; m.style.top=(tx[5]-fh-1)+'px'; m.style.width=((i1-i0)*cw+2)+'px'; m.style.height=(fh*1.15+2)+'px'; wrap.appendChild(m); if(!first) first=m; };
+  for(const w of R.w){ let i=full.indexOf(w); while(i>=0){ const e=i+w.length; hits++;
+      for(const sg of segs){ const b=sg.a+sg.n.length; if(b<=i||sg.a>=e) continue; mk(sg,Math.max(i,sg.a)-sg.a,Math.min(e,b)-sg.a); }
+      i=full.indexOf(w,e); } }
   box.innerHTML=''; box.appendChild(wrap); if(msg) msg.textContent=hits?`${hits} occurrence${hits>1?'s':''} surlignée${hits>1?'s':''} sur cette page`:(R.w.length?'Mot non trouvé sur cette page : essayez la page voisine.':'');
   if(first) setTimeout(()=>{ const r=first.getBoundingClientRect(); scrollTo(0,scrollY+r.top-innerHeight/3); box.scrollLeft=Math.max(0,first.offsetLeft-box.clientWidth/3); },60); }
 function paintUH(){ const R=S.rd; if(!R||!R.wrap) return; R.wrap.querySelectorAll('mark.rduh').forEach(m=>m.remove());
@@ -2325,7 +2330,9 @@ function act(a,v,el,ev){
     case 'tile': S.by=v; LS.set('mt_by2',v); S.drop=null; render(true); { const n=document.getElementById('newsess'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); } return;
     case 'courses': S.view='courses'; render(); scrollTo(0,0); return;
     case 'pchk': { const cut=v.lastIndexOf('|'), k=v.slice(0,cut), j=v.slice(cut+1); const st=planState(); const a=(st[k]||[]).slice(); while(a.length<PLAN_STEPS.length) a.push(false); a[+j]=!a[+j]; st[k]=a; planSave(st); render(true); return; }
-    case 'drv': { const [id,n,mode]=v.split('|'); S.dv={id,n,mode}; S.view='drive'; render(); scrollTo(0,0); return; }
+    case 'drv': { const [id,n,mode]=v.split('|'); const lp=decodeURIComponent(id).match(/^mod\/[^/]+\/cours\/([^/]+)\.pdf$/);
+      if(mode==='file'&&lp){ S.rd={c:lp[1],pg:1,off:0,t:n||'Cours',a:'Cours officiel',w:[],z:1,back:'courses'}; S.view='reader'; render(); scrollTo(0,0); openReader(); return; }   /* PDF local : lecteur intégré (marche aussi sur téléphone) */
+      S.dv={id,n,mode}; S.view='drive'; render(); scrollTo(0,0); return; }
     case 'sb': { const desk=matchMedia('(min-width:1000px)').matches&&S.view!=='quiz'; if(desk){ S.sbMini=!S.sbMini; LS.set('mt_sbmini',S.sbMini); } else S.sbOpen=!S.sbOpen; render(true); return; }
     case 'sbclose': S.sbOpen=false; render(true); return;
     case 'save': S.sbOpen=false; saveProgress(); return;
