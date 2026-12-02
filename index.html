@@ -4,6 +4,55 @@
 <meta name="description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta property="og:type" content="website"><meta property="og:site_name" content="MedLagh"><meta property="og:title" content="MedLagh – 1ère plateforme de QCM exclusive à la faculté de Laghouat"><meta property="og:description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta property="og:url" content="https://medlaghdz.github.io/"><meta property="og:image" content="https://medlaghdz.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MedLagh – 1ère plateforme de QCM exclusive à la faculté de Laghouat"><meta name="twitter:description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta name="twitter:image" content="https://medlaghdz.github.io/og.png">
 <meta name="theme-color" content="#161142"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>MedLagh · Examens</title>
+<link rel="preload" as="image" href="logo-w.webp">
+<style id="ml-intro-css">
+/* ===== MedLagh · séquence d'ouverture (≈1,1 s) ===== */
+#ml-intro{--ib:#eef0f7;--ig:#c5a079;--in:#1d1b4f;--eo:cubic-bezier(.16,1,.3,1);--ei:cubic-bezier(.7,0,.84,0);
+  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--ib);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;contain:strict}
+#ml-intro.dk{--ib:#0c0e1c;--in:#eceefe}
+#ml-intro.dk .glow{background:radial-gradient(closest-side,rgba(197,160,121,.2),rgba(197,160,121,0))}
+#ml-intro .st{display:grid;justify-items:center;gap:14px;width:min(78vw,340px);transform:translateZ(0)}
+#ml-intro .glow{position:absolute;width:min(120vw,620px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 45%,rgba(255,255,255,0));opacity:0;transform:scale(.8)}
+#ml-intro .lg{position:relative;width:100%;aspect-ratio:401/170}
+#ml-intro .lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
+  transform:translateY(10px) scale(.96);clip-path:inset(0 100% 0 0)}
+#ml-intro .lg img.d{display:none}
+#ml-intro.dk .lg img.l{display:none}#ml-intro.dk .lg img.d{display:block}
+#ml-intro .ln{width:58%;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ig),transparent);transform:scaleX(0)}
+#ml-intro .tx{font:500 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;
+  color:var(--in);opacity:0;transform:translateY(8px)}
+#ml-intro .tx b{color:var(--ig);font-weight:700}
+#ml-intro .sk{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font:400 11px Roboto,system-ui,sans-serif;
+  letter-spacing:.08em;color:var(--in);opacity:0}
+/* entrée : déclenchée quand le logo est décodé */
+#ml-intro.go .glow{animation:mli-glow .3s var(--eo) forwards}
+#ml-intro.go .lg img{animation:mli-logo .3s var(--eo) forwards,mli-wipe .45s var(--eo) .05s forwards}
+#ml-intro.go .ln{animation:mli-line .3s var(--eo) .3s forwards}
+#ml-intro.go .tx{animation:mli-tx .3s var(--eo) .4s forwards}
+#ml-intro.go .sk{animation:mli-sk .3s linear .9s forwards}
+@keyframes mli-glow{to{opacity:1;transform:scale(1)}}
+@keyframes mli-logo{to{opacity:1;transform:none}}
+@keyframes mli-wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes mli-line{to{transform:scaleX(1)}}
+@keyframes mli-tx{to{opacity:.85;transform:none}}
+@keyframes mli-sk{to{opacity:.45}}
+/* sortie : la scène monte et s'efface, le fond se dissout sur l'app */
+#ml-intro.out{pointer-events:none;animation:mli-bg .3s cubic-bezier(.4,0,.2,1) .05s forwards}
+#ml-intro.out .st{animation:mli-up .2s var(--ei) forwards}
+#ml-intro.out .glow,#ml-intro.out .sk{animation:mli-fade .2s var(--ei) forwards}
+@keyframes mli-up{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-10px) scale(1.02)}}
+@keyframes mli-fade{to{opacity:0}}
+@keyframes mli-bg{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  #ml-intro.go *,#ml-intro.out *{animation:none!important}
+  #ml-intro.go .lg img,#ml-intro.go .tx{opacity:1;transform:none;clip-path:none}
+  #ml-intro.go .ln{transform:none}#ml-intro.go .glow{opacity:1;transform:none}
+  #ml-intro.out{animation:mli-bg .15s linear forwards}
+}
+</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>
@@ -901,6 +950,44 @@ html,body{overflow-x:clip;max-width:100%}
 </style>
 
 </head><body>
+<div id="ml-intro" role="presentation" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="st">
+    <div class="lg"><img class="l" src="logo-w.webp" alt="" decoding="async" fetchpriority="high"><img class="d" src="logo-wd.webp" alt="" decoding="async"></div>
+    <div class="ln"></div>
+    <div class="tx">Examens <b>·</b> Laghouat</div>
+  </div>
+  <div class="sk">Touchez pour passer</div>
+</div>
+<script>
+/* MedLagh intro : une fois par session, passable au tap, n'empêche jamais les clics sur l'app */
+(function(){
+  var el=document.getElementById('ml-intro'), H=document.documentElement;
+  var seen=false; try{seen=sessionStorage.getItem('ml_intro')==='1';}catch(e){}
+  if(seen||!el){ if(el) el.remove(); return; }
+  try{sessionStorage.setItem('ml_intro','1');}catch(e){}
+  var t=null; try{t=JSON.parse(localStorage.getItem('mt_theme'));}catch(e){}
+  var auth=false; try{auth=!!localStorage.getItem('mt_auth');}catch(e){}   /* la page de connexion reste claire */
+  if(auth&&(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))) el.classList.add('dk');
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var CORE=RM?250:850;              /* durée minimale de la scène avant la sortie */
+  var t0=0, ready=false, started=false, gone=false;
+  function start(){ if(started) return; started=true; t0=performance.now(); el.classList.add('go'); }
+  function done(){ if(gone) return; gone=true;
+    el.classList.add('out');
+    setTimeout(function(){ el.remove(); }, RM?200:400); }
+  function maybe(){ if(!ready||!started) return; var w=Math.max(0,CORE-(performance.now()-t0)); setTimeout(done,w); }
+  var img=el.querySelector(el.classList.contains('dk')?'img.d':'img.l');
+  var go=function(){ start(); maybe(); };
+  if(img.complete) go(); else { img.addEventListener('load',go); img.addEventListener('error',go); }
+  setTimeout(go,350);                /* logo lent : on démarre quand même */
+  window.__mlIntroReady=function(){ ready=true; maybe(); };   /* appelé par l'app après le 1er rendu */
+  setTimeout(function(){ ready=true; start(); done(); }, 3000);  /* filet de sécurité */
+  el.addEventListener('pointerdown',function(){ start(); done(); });
+  addEventListener('keydown',function k(e){ if(e.key==='Escape'||e.key==='Enter'||e.key===' '){ removeEventListener('keydown',k); start(); done(); } });
+})();
+</script>
+
 <div id="app"></div>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -2534,6 +2621,7 @@ document.addEventListener('keydown',e=>{
     else if(/^[1-9]$/.test(k)&&q.opts[+k-1]) act('opt',q.opts[+k-1][0]); }
 });
 render();
+window.__mlIntroReady&&window.__mlIntroReady();
 try{ const m=sessionStorage.getItem('mt_toast'); if(m){ sessionStorage.removeItem('mt_toast'); setTimeout(()=>toast(m),300); } }catch(e){}
 })();
 </script>
