@@ -1133,7 +1133,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261206160000';   // version du build (remplacée à la compilation)
+const BUILDV='20261206163000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1195,8 +1195,10 @@ async function swKeys(){                       // copie des clés de l'appareil 
 async function yearKey(y,c){ c=c||y;                     // une clé de déchiffrement par année
   let k=null; try{ k=localStorage.getItem('mt_k'+c); }catch(e){}
   if(!k){
-    const r=await fetch(SY.b()+'/secret/'+c+'.json'+SY.q(),{cache:'no-store'});
-    if(!r.ok) throw new Error('clé '+r.status);
+    let r=await fetch(SY.b()+'/secret/'+c+'.json'+SY.q(),{cache:'no-store'});
+    if((r.status===401||r.status===403)&&window.__fbToken){            // jeton expiré : on le renouvelle et on réessaie une fois
+      try{ AU.tok=await window.__fbToken(); r=await fetch(SY.b()+'/secret/'+c+'.json'+SY.q(),{cache:'no-store'}); }catch(e){} }
+    if(!r.ok) throw new Error((r.status===401||r.status===403)?'accès refusé à la clé « '+c+' » ('+r.status+')':'clé '+r.status);
     k=await r.json(); if(!k) throw new Error('clé absente');
     try{ localStorage.setItem('mt_k'+c,k); }catch(e){}
   }
