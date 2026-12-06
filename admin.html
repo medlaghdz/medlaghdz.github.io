@@ -149,6 +149,9 @@ async function render(u){
      <div class="row"><span class="uid" id="uid">${u.uid}</span><button id="cpuid">Copier</button></div></div>
    ${err?`<div class="warn"><b>${esc(err)}</b></div>`:''}
    ${modcard}
+   <div class="card"><h2>Clés par module (essai gratuit d'un seul module)</h2>
+     <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code> et <code>secret/sys</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
+     <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
    <div class="card"><h2>Chiffrer un module</h2>
      <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
      <div class="row"><input type="file" id="encf" accept=".json,application/json">
@@ -177,6 +180,26 @@ async function render(u){
    ${off.length?`<div class="card"><h2>Sans accès</h2>
      <div class="tw"><table><tbody>${off.map(line).join('')}</tbody></table></div></div>`:''}`;
 
+  $('#mkkeys').onclick=async()=>{
+    try{
+      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+      const k5=await api('/secret/5.json'), k6=await api('/secret/6.json');
+      if(!k5||!k6) throw new Error('Clé secret/5 ou secret/6 introuvable dans Firebase');
+      const ikm=new Uint8Array([...b64(k5),...b64(k6)]);
+      const base=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);
+      const out={};
+      for(const n of ['pedia','sys']){
+        const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new TextEncoder().encode('MedLagh'),info:new TextEncoder().encode(n)},base,256));
+        const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
+        const raw=b64((await (await fetch('mod/'+n+'.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
+        try{ await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); }
+        catch(e){ throw new Error('La clé calculée n\'ouvre pas le module '+n+' : rien n\'a été enregistré.'); }
+        let s=''; bits.forEach(c=>s+=String.fromCharCode(c)); out[n]=btoa(s);
+      }
+      for(const n in out) await api('/secret/'+n+'.json','PUT',out[n]);
+      toast('✓ Clés installées : secret/pedia et secret/sys');
+    }catch(e){ toast(e.message); }
+  };
   $('#encgo').onclick=async()=>{
     const f=$('#encf').files[0], y=$('#ency').value; if(!f){ toast('Choisissez le fichier .json'); return; }
     try{
