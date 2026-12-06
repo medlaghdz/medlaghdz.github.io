@@ -152,6 +152,9 @@ async function render(u){
    <div class="card"><h2>Clés par module (essai gratuit d'un seul module)</h2>
      <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code> et <code>secret/sys</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
      <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
+   <div class="card"><h2>Réparer Médecine du travail</h2>
+     <p class="sm muted" style="margin-top:0">À faire une seule fois, <b>sur l'appareil où Médecine du travail s'ouvre encore</b>. Retrouve la clé du module gardée par ce navigateur, vérifie qu'elle ouvre le module, puis l'enregistre dans Firebase (<code>secret/ste</code>).</p>
+     <div class="row"><button class="navy" id="fixste">Réparer Médecine du travail</button></div></div>
    <div class="card"><h2>Chiffrer un module</h2>
      <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
      <div class="row"><input type="file" id="encf" accept=".json,application/json">
@@ -198,6 +201,21 @@ async function render(u){
       }
       for(const n in out) await api('/secret/'+n+'.json','PUT',out[n]);
       toast('✓ Clés installées : secret/pedia et secret/sys');
+    }catch(e){ toast(e.message); }
+  };
+  $('#fixste').onclick=async()=>{
+    try{
+      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+      const cand=new Set();
+      try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)){ const v=localStorage.getItem(k); if(v&&v.length>=40&&v.length<=48) cand.add(v.replace(/"/g,'')); } }catch(e){}
+      for(const n of ['ste','6','5','sys','pedia']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
+      const raw=b64((await (await fetch('mod/ste.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
+      let ok=null;
+      for(const v of cand){ try{ const key=await crypto.subtle.importKey('raw',b64(v),'AES-GCM',false,['decrypt']);
+        await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); ok=v; break; }catch(e){} }
+      if(!ok) throw new Error('Clé introuvable sur cet appareil ('+cand.size+' essayées). Ouvrez admin.html sur le téléphone ou le PC où Médecine du travail s\'ouvre encore.');
+      await api('/secret/ste.json','PUT',ok);
+      toast('✓ Médecine du travail réparée : clé enregistrée dans secret/ste');
     }catch(e){ toast(e.message); }
   };
   $('#encgo').onclick=async()=>{

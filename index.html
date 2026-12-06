@@ -1117,7 +1117,7 @@ function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q])
 const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:272,nex:5,ntip:101,ncard:0},
- {id:'ste', y:6,name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
+ {id:'ste', y:6,kc:'ste',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
 const MIDS=MODS.map(m=>m.id), MOD=Object.fromEntries(MODS.map(m=>[m.id,m]));
@@ -1133,7 +1133,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261206163000';   // version du build (remplacée à la compilation)
+const BUILDV='20261206170000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1192,8 +1192,8 @@ async function swKeys(){                       // copie des clés de l'appareil 
     if(Object.keys(o).length) await c.put('/__mt_keys',new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
     else await c.delete('/__mt_keys'); }catch(e){}
 }
-async function yearKey(y,c){ c=c||y;                     // une clé de déchiffrement par année
-  let k=null; try{ k=localStorage.getItem('mt_k'+c); }catch(e){}
+async function yearKey(y,c,fresh){ c=c||y;                     // une clé de déchiffrement par année
+  let k=null; if(!fresh){ try{ k=localStorage.getItem('mt_k'+c); }catch(e){} }
   if(!k){
     let r=await fetch(SY.b()+'/secret/'+c+'.json'+SY.q(),{cache:'no-store'});
     if((r.status===401||r.status===403)&&window.__fbToken){            // jeton expiré : on le renouvelle et on réessaie une fois
@@ -1216,6 +1216,7 @@ async function loadMod(id){                    // télécharge et déchiffre un 
     catch(e){ try{localStorage.removeItem('mt_k'+(m.kc||m.y));}catch(_){} pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,m.kc),raw.slice(12)); }
     MCACHE[id]=JSON.parse(new TextDecoder().decode(pt));
   }
+  if(m.mk){ try{ await yearKey(m.y,m.mk,true); }catch(e){} }   // clé des captures et PDF du module, si elle est différente
   migrate(id); CUR=id; reloadState(); setData(MCACHE[id]);
 }
 function migrate(id){                          // reprend la progression d'avant les modules
