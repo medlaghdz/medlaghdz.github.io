@@ -208,7 +208,8 @@ async function render(u){
       const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
       const cand=new Set();
       try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)){ const v=localStorage.getItem(k); if(v&&v.length>=40&&v.length<=48) cand.add(v.replace(/"/g,'')); } }catch(e){}
-      for(const n of ['ste','6','5','sys','pedia']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
+      try{ const all=await api('/secret.json'); if(all&&typeof all==='object') for(const n in all) if(typeof all[n]==='string') cand.add(all[n].replace(/"/g,'')); }catch(e){}
+      for(const n of ['k','ste','6','5','sys','pedia']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
       const raw=b64((await (await fetch('mod/ste.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
       let ok=null;
       for(const v of cand){ try{ const key=await crypto.subtle.importKey('raw',b64(v),'AES-GCM',false,['decrypt']);
