@@ -2,18 +2,20 @@
    Les captures, cours et PDF sont stockés chiffrés (fichier + ".x").
    Ce service worker les déchiffre à la volée avec la clé de l'année,
    reçue de Firebase après connexion (jamais présente dans le dépôt). */
-const C='medlagh-v5', KC='mt-keys', KU='/__mt_keys';
+const C='medlagh-v6', KC='mt-keys', KU='/__mt_keys';
 const PROT=/^\/(mod\/[^/]+\/.+|cours\/.+|of2\/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$/;
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',
   pdf:'application/pdf',json:'application/json',mp4:'video/mp4',txt:'text/plain'};
-const yearOf=p=>/^\/mod\/(gygy|pedia)\//.test(p)?'5':'6';
+const KEYN={gygy:'5',pedia:'pedia',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
+const yearOf=p=>{ const m=p.match(/^\/mod\/([^/]+)\//); return (m&&KEYN[m[1]])||'6'; };
 
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./logo-w.webp','./logo-wd.webp']).catch(()=>{}))); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==KC).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
 
-async function keysFor(y){
+async function keysFor(n){                              // clé du module d'abord, puis les autres clés de l'appareil
   try{ const c=await caches.open(KC); const r=await c.match(KU); if(!r) return [];
-    const all=await r.json(); return Object.entries(all).filter(([k])=>k===y||k.startsWith(y)).map(([,v])=>v); }
+    const all=await r.json(); const ks=Object.entries(all);
+    return [...ks.filter(([k])=>k===n).map(([,v])=>v), ...ks.filter(([k])=>k!==n).map(([,v])=>v)]; }
   catch(e){ return []; }
 }
 const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));

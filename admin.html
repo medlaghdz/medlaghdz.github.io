@@ -92,7 +92,9 @@ const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','
 
 /* accès d'un étudiant à un module : mods/<id> si la liste existe, sinon ancien accès par année */
 const expA=(v,y)=>{ const e=v&&v.exp&&v.exp[y]; return typeof e==='number'?e:null; };
-const grantA=(v,id)=>{ const g=v&&v.mods; const m=MODS_A.find(x=>x.id===id); const e=m&&expA(v,m.y); if(e!==null) return e>Date.now();
+const trialA=(v,id)=>{ const t=v&&v.trial&&v.trial[id]; return typeof t==='number'?t:null; };
+const grantA=(v,id)=>{ const g=v&&v.mods; const m=MODS_A.find(x=>x.id===id), now=Date.now(); const e=m&&expA(v,m.y), t=trialA(v,id);
+  if((e!==null&&e>now)||(t!==null&&t>now)) return true; if(e!==null||t!==null) return false;
   if(g&&typeof g==='object') return g[id]===true;
   return !!(v&&v.acc&&v.acc[m.y]===true); };
 
@@ -129,11 +131,15 @@ async function render(u){
   const subBtns=x=>YRS.map(y=>{ const e=expA(x.v,y), ok=e!==null&&e>Date.now();
     const t=e===null?`${y}ᵉ : —`:ok?`${y}ᵉ jusqu'au ${new Date(e).toLocaleDateString('fr-FR')}`:`${y}ᵉ : expiré`;
     return `<button class="ych ${ok?'on':''}" data-sub="${x.uid}|${y}" title="Définir la date de fin d'abonnement (${y}ᵉ année)">${t}</button>`; }).join(' ');
+  const trialBtns=x=>MODS_A.map(m=>{ const t=trialA(x.v,m.id), ok=t!==null&&t>Date.now();
+    const lab=t===null?`${esc(m.s)}`:ok?`${esc(m.s)} → ${new Date(t).toLocaleDateString('fr-FR')}`:`${esc(m.s)} : fini`;
+    return `<button class="ych ${ok?'on':''}" data-tr="${x.uid}|${m.id}" title="Essai gratuit du module ${esc(m.n)} jusqu'à une date">${lab}</button>`; }).join(' ');
   const line=x=>`<tr>
      <td><b>${esc(x.p.name)||esc(x.p.email)||'<span class="muted">—</span>'}</b><div class="sm muted">${esc(x.p.email)}</div></td>
      <td class="sm">${ago(x.seen.at)}</td>
      <td class="sm">${x.seen.n?`${x.seen.n} faites · ${x.seen.ok||0} justes`:'<span class="muted">—</span>'}</td>
      <td>${subBtns(x)}</td>
+     <td>${trialBtns(x)}</td>
      <td>${grantBtns(x)}</td>
      <td><button class="danger sm" data-del="${x.uid}">Supprimer</button></td></tr>`;
 
@@ -146,7 +152,7 @@ async function render(u){
    <div class="card"><h2>Chiffrer un module</h2>
      <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
      <div class="row"><input type="file" id="encf" accept=".json,application/json">
-       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">6ᵉ année</option><option value="5">5ᵉ année</option></select>
+       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option></select>
        <button class="navy" id="encgo">Chiffrer et télécharger</button></div></div>
    <div class="card"><h2>Accès groupé · Maladies de système</h2>
      <p class="sm muted" style="margin-top:0">Donne « Maladies de système » à tous les étudiants qui ont déjà « Médecine du travail » (même année).</p>
@@ -165,7 +171,7 @@ async function render(u){
        <td style="text-align:right">${MODS_A.map(m=>`<button class="orange" data-ok="${x.uid}|${m.id}">+ ${esc(m.s)}</button>`).join(' ')}
            <button class="danger sm" data-del="${x.uid}">Refuser</button></td></tr>`).join('')}</tbody></table></div></div>`:''}
    <div class="card"><h2>Étudiants et modules</h2>
-     ${act.length?`<div class="tw"><table><thead><tr><th>Étudiant</th><th>Activité</th><th>Progression</th><th>Abonnement par année</th><th>Accès aux modules</th><th></th></tr></thead>
+     ${act.length?`<div class="tw"><table><thead><tr><th>Étudiant</th><th>Activité</th><th>Progression</th><th>Abonnement par année</th><th>Essai gratuit</th><th>Accès aux modules</th><th></th></tr></thead>
        <tbody>${act.sort((a,b)=>(b.seen.at||0)-(a.seen.at||0)).map(line).join('')}</tbody></table></div>`
       :'<p class="muted">Personne pour l\'instant.</p>'}</div>
    ${off.length?`<div class="card"><h2>Sans accès</h2>
@@ -217,6 +223,17 @@ async function render(u){
       else{ const m=s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) throw new Error('Date invalide : utilisez jj/mm/aaaa');
         const t=new Date(+m[3],+m[2]-1,+m[1],23,59,59).getTime();
         await api('/users/'+uid+'/exp/'+y+'.json','PUT',t); toast('Abonnement '+y+'ᵉ année jusqu\'au '+s.trim()); }
+      render(u);
+    }catch(e){ toast(e.message); }});
+  document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=async()=>{
+    const [uid,id]=b.dataset.tr.split('|'); const m=MODS_A.find(x=>x.id===id); const cur=trialA(USERS[uid],id);
+    const def=new Date(Date.now()+7*86400000);
+    const s=prompt(`Essai gratuit « ${m.n} » jusqu'au (jj/mm/aaaa).\nLaissez vide pour retirer l'essai.`, new Date(cur||def).toLocaleDateString('fr-FR'));
+    if(s===null) return;
+    try{
+      if(!s.trim()){ await api('/users/'+uid+'/trial/'+id+'.json','DELETE'); toast('Essai retiré'); }
+      else{ const d=s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!d) throw new Error('Date invalide : utilisez jj/mm/aaaa');
+        await api('/users/'+uid+'/trial/'+id+'.json','PUT',new Date(+d[3],+d[2]-1,+d[1],23,59,59).getTime()); toast('Essai '+m.s+' jusqu\'au '+s.trim()); }
       render(u);
     }catch(e){ toast(e.message); }});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{

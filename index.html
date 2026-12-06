@@ -1003,7 +1003,7 @@ window.__fbSignIn=()=>signInWithPopup(auth,prov()).catch(e=>{
   if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request',
       'auth/operation-not-supported-in-this-environment'].includes(e.code)) signInWithRedirect(auth,prov());
 });
-const clearK=()=>{ try{ localStorage.removeItem('mt_auth'); for(const k of Object.keys(localStorage)) if(/^mt_k\d+s?$/.test(k)) localStorage.removeItem(k); }catch(e){} try{ caches.open('mt-keys').then(c=>c.delete('/__mt_keys')); }catch(e){} };
+const clearK=()=>{ try{ localStorage.removeItem('mt_auth'); for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste)$/.test(k)) localStorage.removeItem(k); }catch(e){} try{ caches.open('mt-keys').then(c=>c.delete('/__mt_keys')); }catch(e){} };
 window.__fbSignOut=()=>signOut(auth).then(()=>{ clearK(); location.reload(); });
 const MAXS=48*3600*1000;   // l'étudiant doit se reconnecter toutes les 48 h
 /* connexion sans Google (tablettes et téléphones Huawei sans services Google) */
@@ -1116,9 +1116,9 @@ function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q])
 /* ---------- catalogue des modules ---------- */
 const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
- {id:'pedia',y:5,name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:272,nex:5,ntip:101,ncard:0},
+ {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:272,nex:5,ntip:101,ncard:0},
  {id:'ste', y:6,name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
- {id:'sys', y:6,kc:'6s',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
+ {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
 const MIDS=MODS.map(m=>m.id), MOD=Object.fromEntries(MODS.map(m=>[m.id,m]));
 const YEARS=[...new Set(MODS.map(m=>m.y))].sort();
@@ -1137,7 +1137,9 @@ const BUILDV='20261206160000';   // version du build (remplacée à la compilati
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
-const grantOf=(j,id)=>{ const m0=MODS.find(x=>x.id===id); const e=m0&&expOf(j,m0.y); if(e!==null) return e>Date.now();
+const trialOf=(j,id)=>{ const t=j&&j.trial&&j.trial[id]; return typeof t==='number'?t:null; };
+const grantOf=(j,id)=>{ const m0=MODS.find(x=>x.id===id), now=Date.now(); const e=m0&&expOf(j,m0.y), t=trialOf(j,id);
+  if((e!==null&&e>now)||(t!==null&&t>now)) return true; if(e!==null||t!==null) return false;
   const g=j&&j.mods; if(g&&typeof g==='object') return g[id]===true;
   const m=MODS.find(x=>x.id===id); return !!(m&&j&&j.acc&&j.acc[m.y]===true); };
 const accOf=j=>YEARS.filter(y=>MODS.some(m=>m.y===y&&grantOf(j,m.id)));   // années où au moins un module est accordé   // load | out | pending | blocked | in | nonet
@@ -1185,7 +1187,7 @@ const SY={
 const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function swKeys(){                       // copie des clés de l'appareil pour le service worker
   if(!('caches' in window)) return;
-  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k\d+s?$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
+  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste)$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
     const c=await caches.open('mt-keys');
     if(Object.keys(o).length) await c.put('/__mt_keys',new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
     else await c.delete('/__mt_keys'); }catch(e){}
@@ -1193,7 +1195,7 @@ async function swKeys(){                       // copie des clés de l'appareil 
 async function yearKey(y,c){ c=c||y;                     // une clé de déchiffrement par année
   let k=null; try{ k=localStorage.getItem('mt_k'+c); }catch(e){}
   if(!k){
-    const r=await fetch(SY.b()+'/secret/'+y+'.json'+SY.q(),{cache:'no-store'});
+    const r=await fetch(SY.b()+'/secret/'+c+'.json'+SY.q(),{cache:'no-store'});
     if(!r.ok) throw new Error('clé '+r.status);
     k=await r.json(); if(!k) throw new Error('clé absente');
     try{ localStorage.setItem('mt_k'+c,k); }catch(e){}
@@ -1256,7 +1258,7 @@ async function onAuth(u,tok){
     if(c&&c.uid===u.uid&&c.ok&&Date.now()-c.at<GRACE){ AU.state='in'; AU.acc=c.acc||[]; AU.node={mods:c.mods,acc:c.yacc}; SY.st='off'; }
     else { AU.state='nonet'; AU.err=String(e.message||e); }
   }
-  if(AU.state!=='in'){ try{ for(const k of Object.keys(localStorage)) if(/^mt_k\d+s?$/.test(k)) localStorage.removeItem(k); }catch(e){} swKeys(); }
+  if(AU.state!=='in'){ try{ for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste)$/.test(k)) localStorage.removeItem(k); }catch(e){} swKeys(); }
   if(AU.state==='in'){ YEAR=AU.acc.length===1?AU.acc[0]:(AU.acc.includes(LS.get('mt_year',0))?LS.get('mt_year',0):0); S.view=YEAR?'mods':'years'; }
   render();
   if(SY.ready()) setTimeout(()=>SY.run(),200);
