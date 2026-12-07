@@ -51,6 +51,24 @@
   #ml-intro.go .ln{transform:none}#ml-intro.go .glow{opacity:1;transform:none}
   #ml-intro.out{animation:mli-bg .15s linear forwards}
 }
+.qedb{float:right;font-size:.8rem;padding:.3em .8em}
+.qupd{font-size:.78rem;color:var(--good);font-weight:700;margin:-4px 0 8px}
+.qed{position:fixed;inset:0;z-index:200;background:#0b0d1fcc;display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
+.qe-box{width:100%;max-width:760px;background:var(--card,#fff);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.qe-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line,#e2e4ee)}.qe-h .muted{font-size:.85rem;flex:1}
+.qe-b{padding:12px 16px;overflow:auto}
+.qe-f{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line,#e2e4ee);flex-wrap:wrap}
+.qe-stem{font-weight:700;margin-bottom:10px}
+.qe-l{display:block;font-weight:800;font-size:.85rem;margin:14px 0 6px}
+.qed textarea{width:100%;font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line,#d6d9e6);border-radius:8px;background:var(--bg2,#fff);color:inherit;resize:vertical}
+.qe-opt{border:1px solid var(--line,#e2e4ee);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.qe-ck{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;cursor:pointer}.qe-ck input{width:18px;height:18px;margin-top:2px;flex:none}
+.qe-hint{font-size:.78rem;color:var(--muted,#6b7090);margin-top:4px}
+.qe-imgs{display:flex;flex-wrap:wrap;gap:8px}
+.qe-im{position:relative}.qe-im img{height:84px;border-radius:8px;border:1px solid var(--line,#e2e4ee);display:block}
+.qe-im button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#c62828;color:#fff;cursor:pointer}
+.qe-add{display:grid;place-items:center;height:84px;padding:0 14px;border:1px dashed var(--line,#b9bdd3);border-radius:8px;cursor:pointer;font-weight:700;font-size:.85rem}
+.qe-msg{min-height:20px;margin-top:10px;color:#c62828;font-weight:700;font-size:.9rem}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1133,7 +1151,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261206173000';   // version du build (remplacée à la compilation)
+const BUILDV='20261207150000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1203,9 +1221,100 @@ async function yearKey(y,c,fresh){ c=c||y;                     // une clé de d�
     try{ localStorage.setItem('mt_k'+c,k); }catch(e){}
   }
   await swKeys();
-  return crypto.subtle.importKey('raw',B64(k),'AES-GCM',false,['decrypt']);
+  return crypto.subtle.importKey('raw',B64(k),'AES-GCM',false,['decrypt','encrypt']);
 }
 const MCACHE={};
+/* ===== Corrections faites dans la plateforme (propriétaire seulement) =====
+   Stockées chiffrées avec la clé du module dans Firebase : /patches/<module>/<question>. */
+const OWNER_UID='eR8YPv48CZMKWCBbGBXsU8WV9c33';
+const isEditor=()=>!!(AU.u&&AU.u.uid===OWNER_UID);
+const PFIELDS=['key','p','g','tip','ans','gimg','timg'];
+const PLOADED={}, PORIG={}, PAT={};
+function applyPatch(id,q,p){ PORIG[id]=PORIG[id]||{};
+  if(!PORIG[id][q.id]){ const o={}; PFIELDS.forEach(f=>{ if(q[f]!==undefined) o[f]=JSON.parse(JSON.stringify(q[f])); }); PORIG[id][q.id]=o; }
+  const o=PORIG[id][q.id]; PFIELDS.forEach(f=>{ if(p[f]!==undefined) q[f]=JSON.parse(JSON.stringify(p[f])); else if(o[f]!==undefined) q[f]=JSON.parse(JSON.stringify(o[f])); else delete q[f]; });
+  q._pat=p.at||0; }
+async function pkey(id){ const m=MOD[id]; return yearKey(m.y,m.kc); }
+async function loadPatches(id){
+  const r=await fetch(SY.b()+'/patches/'+id+'.json'+SY.q(),{cache:'no-store'}); if(!r.ok) return;
+  const all=await r.json(); PLOADED[id]=true; if(!all||typeof all!=='object') return;
+  const k=await pkey(id), byId=Object.fromEntries((MCACHE[id].q||[]).map(q=>[q.id,q]));
+  PAT[id]={};
+  for(const [qk,enc] of Object.entries(all)){ const q=byId[qk.replace(/~/g,'.')]; if(!q||typeof enc!=='string') continue;
+    try{ const raw=B64(enc); const p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},k,raw.slice(12))));
+      PAT[id][q.id]=p; applyPatch(id,q,p); }catch(e){} }
+}
+async function savePatch(id,q,p){
+  if(window.__fbToken){ try{ AU.tok=await window.__fbToken(); }catch(e){} }
+  const path=SY.b()+'/patches/'+id+'/'+encodeURIComponent(q.id.replace(/\./g,'~'))+'.json'+SY.q();
+  let r;
+  if(p){ const k=await pkey(id), iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(p))));
+    const all=new Uint8Array(12+ct.length); all.set(iv); all.set(ct,12);
+    let b=''; for(let i=0;i<all.length;i+=8192) b+=String.fromCharCode.apply(null,all.subarray(i,i+8192));
+    r=await fetch(path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(btoa(b))});
+  } else r=await fetch(path,{method:'DELETE'});
+  if(!r.ok) throw new Error(r.status===401||r.status===403?'Accès refusé : publiez les nouvelles règles Firebase (bloc « patches »).':'Erreur '+r.status);
+  PAT[id]=PAT[id]||{};
+  if(p){ PAT[id][q.id]=p; applyPatch(id,q,p); }
+  else { delete PAT[id][q.id]; applyPatch(id,q,{}); q._pat=0; }
+}
+function pimgs(list,qid,f){ return (list||[]).map((src,i)=>`<div class="cap"><img loading="lazy" src="${src}" data-a="zoom" data-v="pi:${qid}|${f}|${i}" alt="Image ajoutée à ${f==='gimg'?'l\'explication':'l\'astuce'}"></div>`).join(''); }
+function pimgSrc(z){ const [qid,f,i]=z.slice(3).split('|'); const q=QI[qid]; return (q&&q[f]&&q[f][+i])||''; }
+function pcompress(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{
+  const M=1400, s=Math.min(1,M/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+  let qu=.8, u=c.toDataURL('image/jpeg',qu); while(u.length>330000&&qu>.4){ qu-=.08; u=c.toDataURL('image/jpeg',qu); } res(u); }; im.onerror=rej; im.src=r.result; }; r.onerror=rej; r.readAsDataURL(file); }); }
+function openEditor(q){
+  const id=CUR, hasO=q.type!=='open'&&q.type!=='match'&&(q.opts||[]).length;
+  const E={key:[...(q.key||[])],p:JSON.parse(JSON.stringify(q.p||{})),gimg:[...(q.gimg||[])],timg:[...(q.timg||[])]};
+  const ov=document.createElement('div'); ov.className='qed'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Modifier la question');
+  const imgRow=f=>`<div class="qe-imgs" id="qe-${f}">${E[f].map((src,i)=>`<div class="qe-im"><img src="${src}" alt="Image ${i+1}"><button type="button" data-rm="${f}|${i}" aria-label="Retirer l'image">✕</button></div>`).join('')}
+     <label class="qe-add">+ Ajouter une image<input type="file" accept="image/*" multiple data-add="${f}" hidden></label></div>`;
+  const draw=()=>{ ov.innerHTML=`<div class="qe-box">
+    <div class="qe-h"><b>Modifier la question</b><span class="muted">${esc(q.label||'')}${q.n?' · Q'+q.n:''}</span><button class="btn sm" data-x aria-label="Fermer">✕</button></div>
+    <div class="qe-b">
+     <div class="qe-stem">${rich(q.stem)}</div>
+     ${hasO?`<div class="qe-l">Bonne(s) réponse(s) et justification de chaque proposition</div>
+       ${q.opts.map(([L,t])=>{ const pv=E.p[L]||['','']; return `<div class="qe-opt">
+         <label class="qe-ck"><input type="checkbox" data-key="${esc(L)}" ${E.key.includes(L)?'checked':''}> <b>${esc(dispL(q,L))}.</b> ${rich(t)}</label>
+         <textarea rows="2" data-pj="${esc(L)}" placeholder="Pourquoi c'est juste ou faux">${esc(pv[1]||'')}</textarea></div>`; }).join('')}`:''}
+     ${q.type==='open'?`<label class="qe-l" for="qe-ans">Réponse attendue</label><textarea id="qe-ans" rows="5">${esc(E.ans)}</textarea>`:''}
+     <label class="qe-l" for="qe-g">Explication (commentaire)</label>
+     <textarea id="qe-g" rows="7">${esc(E.g)}</textarea>
+     <div class="qe-hint">**gras** · un tableau s'écrit avec des | comme dans les autres questions · chaque retour à la ligne est gardé</div>
+     <div class="qe-l">Images de l'explication</div>${imgRow('gimg')}
+     <label class="qe-l" for="qe-tip">Astuce</label>
+     <textarea id="qe-tip" rows="3">${esc(E.tip)}</textarea>
+     <div class="qe-l">Images de l'astuce</div>${imgRow('timg')}
+     <div class="qe-msg" id="qe-msg" role="status"></div>
+    </div>
+    <div class="qe-f">${q._pat?`<button class="btn" data-rev>Revenir à l'original</button>`:''}<span style="flex:1"></span><button class="btn" data-x>Annuler</button><button class="btn green" data-save>Enregistrer pour tous</button></div></div>`;
+    ov.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ov.remove());
+    ov.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ keep(); const [f,i]=b.dataset.rm.split('|'); E[f].splice(+i,1); draw(); });
+    ov.querySelectorAll('[data-add]').forEach(inp=>inp.onchange=async()=>{ keep(); const f=inp.dataset.add; for(const fl of inp.files){ try{ E[f].push(await pcompress(fl)); }catch(e){} } draw(); });
+    const sv=ov.querySelector('[data-save]'); sv.onclick=async()=>{ keep(); const o=PORIG[id]&&PORIG[id][q.id]||{};
+      const cur={g:E.g,tip:E.tip}; if(hasO){ cur.key=E.key; cur.p=E.p; } if(q.type==='open') cur.ans=E.ans; cur.gimg=E.gimg; cur.timg=E.timg;
+      if(hasO&&!E.key.length){ msg('Cochez au moins une bonne réponse.'); return; }
+      const base=Object.keys(o).length?o:{key:q.key,p:q.p,g:q.g,tip:q.tip,ans:q.ans,gimg:q.gimg,timg:q.timg};
+      const p={}; for(const f of Object.keys(cur)){ const a=cur[f], b=base[f];
+        const empty=v=>v===undefined||v===''||(Array.isArray(v)&&!v.length);
+        if(empty(a)&&empty(b)) continue; if(JSON.stringify(a)!==JSON.stringify(b)) p[f]=a; }
+      if(!Object.keys(p).length){ msg('Aucun changement par rapport à l\'original.'); return; }
+      p.at=Date.now(); sv.disabled=true; msg('Enregistrement…');
+      try{ await savePatch(id,q,p); ov.remove(); render(true); toast('Question modifiée pour tous les étudiants'); }
+      catch(e){ sv.disabled=false; msg(e.message); } };
+    const rv=ov.querySelector('[data-rev]'); if(rv) rv.onclick=async()=>{ if(!confirm('Revenir à la version d\'origine de cette question ?')) return;
+      try{ await savePatch(id,q,null); ov.remove(); render(true); toast('Version d\'origine rétablie'); }catch(e){ msg(e.message); } };
+  };
+  const msg=t=>{ const m=ov.querySelector('#qe-msg'); if(m) m.textContent=t; };
+  const keep=()=>{ const g=ov.querySelector('#qe-g'); if(!g) return; E.g=g.value; E.tip=ov.querySelector('#qe-tip').value;
+    const a=ov.querySelector('#qe-ans'); if(a) E.ans=a.value;
+    if(hasO){ E.key=[...ov.querySelectorAll('[data-key]')].filter(c=>c.checked).map(c=>c.dataset.key);
+      ov.querySelectorAll('[data-pj]').forEach(t=>{ const L=t.dataset.pj; E.p[L]=[E.key.includes(L)?'T':'F',t.value.trim()]; }); } };
+  E.g=q.g||''; E.tip=q.tip||''; E.ans=q.ans||'';
+  draw(); document.body.appendChild(ov); setTimeout(()=>{ const g=ov.querySelector('#qe-g'); if(g) g.focus(); },50);
+}
 async function loadMod(id){                    // télécharge et déchiffre un module
   const m=MOD[id]; if(!m) return;
   if(!MCACHE[id]){
@@ -1217,6 +1326,7 @@ async function loadMod(id){                    // télécharge et déchiffre un 
     MCACHE[id]=JSON.parse(new TextDecoder().decode(pt));
   }
   if(m.mk){ try{ await yearKey(m.y,m.mk,true); }catch(e){} }   // clé des captures et PDF du module, si elle est différente
+  if(!PLOADED[id]){ try{ await loadPatches(id); }catch(e){} }
   migrate(id); CUR=id; reloadState(); setData(MCACHE[id]);
 }
 function migrate(id){                          // reprend la progression d'avant les modules
@@ -2207,7 +2317,7 @@ function vQuiz(){
   if(S.shownote) h+=`<div class="notes"><textarea id="notearea" placeholder="Ma note sur cette question…">${esc(S.notes[q.id]||'')}</textarea></div>`;
   h+=`</div>`;
   if(done){
-    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :</h3>${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}<div class="gx">${noteHTML(q.g)}</div>${q.tip?`<div class="astuce"><b class="ah">§bulb§ Astuce</b><div class="at">${rich(q.tip)}</div></div>`:''}`; }
+    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}<div class="gx">${noteHTML(q.g)}</div>${pimgs(q.gimg,q.id,'gimg')}${q.tip||(q.timg||[]).length?`<div class="astuce"><b class="ah">§bulb§ Astuce</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
     if(q.cs) h+=`<div class="csum"><b class="h">§pdf§ Résumé du cas clinique</b>${rich(q.cs)}</div>`;
     if((q.o||[]).length) h+=`<div class="cap"><div class="lbl" style="margin-top:12px">§bookopen§ Cours officiel · ${authQ(q)}${CN[q.c]?' · '+esc(CN[q.c]):''} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(q.o.map(x=>'p. '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${q.o.map(([src,pg])=>`<img loading="lazy" src="${oimg(src)}" data-a="zoom" data-v="url:${src}" alt="Cours officiel, page ${pg}">`).join('')}</div>`;
     if((q.k||[]).length){ const kb=q.k.filter(x=>!x[2]), ksl=q.k.filter(x=>x[2]);
@@ -2362,7 +2472,7 @@ function render(keep){
   const y=scrollY; let h=S.view==='home'?vHome():S.view==='quiz'?vQuiz():S.view==='stats'?vStats():S.view==='courses'?vCourses():S.view==='drive'?vDrive():S.view==='plan'?vPlan():S.view==='notes'?vNotes():S.view==='flash'?vFlash():S.view==='mastery'?vMastery():S.view==='docs'?vDocs():S.view==='search'?vSearch():S.view==='reader'?vReader():S.view==='sessions'?vSessions():S.view==='account'?vAccount():vEnd(); if(S.view==='quiz') h+=kbdHTML();
   const hd=header(); if(h.startsWith(hd)) h=hd+`<div class="lay ${S.view==='quiz'?'quiz':''}">${sidebar()}<div class="ct">${h.slice(hd.length)}</div></div>`;
   h=h.replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:'');
-  $.innerHTML=h+(S.zoom?`<div class="zoom" data-a="unzoom"><div class="zbar">${S.view==='quiz'&&S.sess&&S.zoom.startsWith('url:')&&(()=>{ const q=cur(), src=S.zoom.slice(4); return (q.o||[]).some(x=>x[0]===src)||(q.k||[]).some(x=>x[0]===src); })()?`<button class="zb znote" data-a="zn" title="Ajouter cette capture à Mes notes" aria-label="Ajouter cette capture à Mes notes">${ico('note')}<span>Ajouter aux notes</span></button>`:''}<button class="zb" data-a="zk" data-v="-1" aria-label="Réduire">${ico('minus')}</button><button class="zb" data-a="zk" data-v="1" aria-label="Agrandir">${ico('plus')}</button><button class="zb zx" data-a="unzoom" aria-label="Fermer">${ico('x',22)}</button></div><img src="${S.zoom.startsWith('url:')?oimg(S.zoom.slice(4)):cimg(S.zoom)}" alt="Agrandissement" style="width:${S.zk||100}%;${(S.zk||100)>100?'max-width:none':''}" data-a="noop"><p class="zhint">Échap ou ✕ pour fermer</p></div>`:'');
+  $.innerHTML=h+(S.zoom?`<div class="zoom" data-a="unzoom"><div class="zbar">${S.view==='quiz'&&S.sess&&S.zoom.startsWith('url:')&&(()=>{ const q=cur(), src=S.zoom.slice(4); return (q.o||[]).some(x=>x[0]===src)||(q.k||[]).some(x=>x[0]===src); })()?`<button class="zb znote" data-a="zn" title="Ajouter cette capture à Mes notes" aria-label="Ajouter cette capture à Mes notes">${ico('note')}<span>Ajouter aux notes</span></button>`:''}<button class="zb" data-a="zk" data-v="-1" aria-label="Réduire">${ico('minus')}</button><button class="zb" data-a="zk" data-v="1" aria-label="Agrandir">${ico('plus')}</button><button class="zb zx" data-a="unzoom" aria-label="Fermer">${ico('x',22)}</button></div><img src="${S.zoom.startsWith('pi:')?pimgSrc(S.zoom):S.zoom.startsWith('url:')?oimg(S.zoom.slice(4)):cimg(S.zoom)}" alt="Agrandissement" style="width:${S.zk||100}%;${(S.zk||100)>100?'max-width:none':''}" data-a="noop"><p class="zhint">Échap ou ✕ pour fermer</p></div>`:'');
   paintAll();
   if('IntersectionObserver' in window){ if(!window._pio) window._pio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.open=true; window._pio.unobserve(e.target); } }),{threshold:0.9});
     document.querySelectorAll('details.poly:not([open])').forEach(d=>window._pio.observe(d)); }
@@ -2593,6 +2703,7 @@ function act(a,v,el,ev){
     case 'validate': validate(); return;
     case 'strike': { const q=cur(); s.strk=s.strk||{}; const L=s.strk[q.id]=s.strk[q.id]||[]; const i=L.indexOf(v); if(i<0){ L.push(v); const sel=s.sel[q.id]; if(sel&&sel.ch) sel.ch=sel.ch.filter(x=>x!==v); } else L.splice(i,1); save(); render(true); return; }
     case 'why': S.open.has(v)?S.open.delete(v):S.open.add(v); render(true); return;
+    case 'qedit': if(isEditor()&&S.sess) openEditor(cur()); return;
     case 'next': if(s.i+1<s.ids.length) go(s.i+1); else { if(s.mode==='exam'&&!s.finished){ s.endAt=Date.now(); finishExam(); } else { S.view='end'; render(); scrollTo(0,0);} } return;
     case 'prev': go(s.i-1); return;
     case 'qagain': { const q=cur(); delete s.ans[q.id]; delete s.sel[q.id]; if(s.strk) delete s.strk[q.id]; save(); render(true); return; }
