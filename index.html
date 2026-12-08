@@ -69,6 +69,9 @@
 .qe-im button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#c62828;color:#fff;cursor:pointer}
 .qe-add{display:grid;place-items:center;height:84px;padding:0 14px;border:1px dashed var(--line,#b9bdd3);border-radius:8px;cursor:pointer;font-weight:700;font-size:.85rem}
 .qe-msg{min-height:20px;margin-top:10px;color:#c62828;font-weight:700;font-size:.9rem}
+.csearch{margin:2px 0 12px}.csearch input{width:100%;font:inherit;padding:.65em .9em;border:1px solid var(--line,#d6d9e6);border-radius:10px;background:var(--card,#fff);color:inherit}
+.csearch span{display:block;margin-top:8px;font-size:.88rem}.csearch span[hidden]{display:none}
+.clist [hidden]{display:none!important}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1151,7 +1154,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261208210000';   // version du build (remplacée à la compilation)
+const BUILDV='20261208213000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1533,7 +1536,7 @@ function sidebar(){
    ${it('noted','','note','Mes notes',v==='notes',nn||'')}
    ${SY.ready()?it('account','','key','Mon accès',v==='account'):''}
    <div class="grp">Ressources</div>
-   ${it('nav','courses','book',Object.keys(R().drive).length?'Cours (Drive)':'Les cours',v==='courses')}
+   ${it('nav','courses','book','Drive promo',v==='courses')}
    ${hasDocs()?it('nav','docs','pdf','Documents PDF',v==='docs'):''}
    <div class="sep"></div>
    ${it('theme','','moon',isDark()?'Thème clair':'Thème sombre',false)}
@@ -1662,20 +1665,29 @@ function courseRows(all){
     return {k,n,tot:qs.length,per,inEx:per.filter(x=>x).length,cases:qs.filter(q=>q.case).length,done:h.length,ok:h.filter(q=>S.hist[q.id].ok).length,c};
   });
 }
+/* recherche dans Drive promo : filtre sans recharger la page (garde le clavier ouvert) */
+function cnorm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function cfilter(){ const i=document.getElementById('csearch'); if(!i) return; S.cq=i.value; const w=cnorm(i.value).split(' ').filter(Boolean); let n=0;
+  document.querySelectorAll('.clist [data-cs]').forEach(el=>{ const ok=w.every(x=>el.dataset.cs.includes(x)); el.hidden=!ok; if(ok) n++; });
+  document.querySelectorAll('.clist .cbtn:not([data-cs]), .clist a:not([data-cs]), .clist-folder').forEach(el=>{ el.hidden=w.length>0; });
+  const no=document.getElementById('cnone'); if(no) no.hidden=!(w.length&&!n); }
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='csearch') cfilter(); });
 function vCourses(){
   const rows=courseRows().sort((a,b)=>a.n.localeCompare(b.n,'fr'));
   return `${header()}<div class="wrap"><button class="btn back" data-a="home">← Accueil</button>
-  <div class="card"><p class="sec">§book§ Les cours</p>${Object.keys(R().drive).length||Object.keys(R().local).length?'<p class="muted" style="font-size:.85rem;margin-top:-4px">'+(Object.keys(R().local).length?'Toucher un cours l’ouvre directement dans la plateforme.':'Toucher un cours ouvre son fichier dans Google Drive.')+'</p>':''}
+  <div class="card"><p class="sec">§book§ Drive promo</p>
+  <div class="csearch"><input id="csearch" type="search" placeholder="Rechercher un cours…" aria-label="Rechercher un cours" value="${esc(S.cq||'')}" autocomplete="off"><span id="cnone" class="muted" hidden>Aucun cours ne correspond.</span></div>
+  ${Object.keys(R().drive).length||Object.keys(R().local).length?'<p class="muted" style="font-size:.85rem;margin-top:-4px">'+(Object.keys(R().local).length?'Toucher un cours l’ouvre directement dans la plateforme.':'Toucher un cours ouvre son fichier dans Google Drive.')+'</p>':''}
   ${R().folder?`<button class="clist-folder" data-a="drv" data-v="${R().folder}|Dossier du module|folder"><i>▣</i><span><b>Dossier du module (Drive)</b><small>Tous les cours, ouverts dans la plateforme</small></span></button>`:''}
-  <div class="clist">${(MOD[CUR]||{}).benc?`<button class="cbtn" data-a="bkopen"><i>▶</i><span>${esc((MOD[CUR]||{}).book||'Livre en poche')}<small style="display:block;color:var(--muted);font-size:.74rem">Résumé des cours · lecture et surlignage dans la plateforme</small></span><b>Livre</b></button>`:''}${rows.map(r=>{const L=cembed(r.k), au=authOf(r.k), inner=`${L?'<i>▶</i>':''}<span>${esc(r.n)}${au?`<small style="display:block;color:var(--muted);font-size:.74rem">${esc(au)}</small>`:''}</span><b>${r.tot} Q · ${r.inEx}/${REALEX.length} examens</b>`;
-    return L?`<button class="cbtn" data-a="drv" data-v="${encodeURIComponent(L)}|${esc(r.n)}|file">${inner}</button>`:`<a class="nolink">${inner}</a>`;}).join('')}
+  <div class="clist">${(MOD[CUR]||{}).benc?`<button class="cbtn" data-a="bkopen"><i>▶</i><span>${esc((MOD[CUR]||{}).book||'Livre en poche')}<small style="display:block;color:var(--muted);font-size:.74rem">Résumé des cours · lecture et surlignage dans la plateforme</small></span><b>Livre</b></button>`:''}${rows.map(r=>{const L=cembed(r.k), au=authOf(r.k), key=cnorm(r.n+' '+(au||'')), inner=`${L?'<i>▶</i>':''}<span>${esc(r.n)}${au?`<small style="display:block;color:var(--muted);font-size:.74rem">${esc(au)}</small>`:''}</span><b>${r.tot} Q · ${r.inEx}/${REALEX.length} examens</b>`;
+    return L?`<button class="cbtn" data-cs="${esc(key)}" data-a="drv" data-v="${encodeURIComponent(L)}|${esc(r.n)}|file">${inner}</button>`:`<a class="nolink" data-cs="${esc(key)}">${inner}</a>`;}).join('')}
   ${R().poly?`<a href="${dlink(R().poly)}" target="_blank" rel="noopener"><i>↗</i><span><b style="color:var(--ink);margin:0;font-size:1rem">Polycopié complet du module</b></span><b>PDF</b></a>`:''}</div></div>
   </div>`;
 }
 function vDrive(){
   const d=S.dv||{}, src=d.mode==='folder'?fembed(d.id):decodeURIComponent(d.id);
   const ext=d.mode==='folder'?`https://drive.google.com/drive/folders/${d.id}`:src.replace('/preview','/view');
-  return `${header()}<div class="wrap"><div class="row back"><button class="btn" data-a="courses">← Cours</button>
+  return `${header()}<div class="wrap"><div class="row back"><button class="btn" data-a="courses">← Drive promo</button>
   <a class="btn" href="${esc(ext)}" target="_blank" rel="noopener" style="margin-left:auto">Ouvrir dans Drive ↗</a></div>
   <div class="card" style="padding:0;overflow:hidden"><p class="sec" style="padding:14px 16px 0;margin:0">${esc(d.n||'Cours')}</p>
   <iframe class="dv" src="${esc(src)}" title="${esc(d.n||'Cours')}" allow="autoplay" loading="lazy" style="width:100%;height:76vh;min-height:420px;border:0;display:block"></iframe></div></div>`;
@@ -2470,6 +2482,7 @@ function render(keep){
     $.innerHTML=(S.view==='years'?vYears():S.view==='mods'?vMods():vLoading())
       .replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:'');
     return; }
+  setTimeout(()=>{ if(S.view==='courses'&&S.cq) cfilter(); },0);
   const y=scrollY; let h=S.view==='home'?vHome():S.view==='quiz'?vQuiz():S.view==='stats'?vStats():S.view==='courses'?vCourses():S.view==='drive'?vDrive():S.view==='plan'?vPlan():S.view==='notes'?vNotes():S.view==='flash'?vFlash():S.view==='mastery'?vMastery():S.view==='docs'?vDocs():S.view==='search'?vSearch():S.view==='reader'?vReader():S.view==='sessions'?vSessions():S.view==='account'?vAccount():vEnd(); if(S.view==='quiz') h+=kbdHTML();
   const hd=header(); if(h.startsWith(hd)) h=hd+`<div class="lay ${S.view==='quiz'?'quiz':''}">${sidebar()}<div class="ct">${h.slice(hd.length)}</div></div>`;
   h=h.replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:'');
