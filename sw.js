@@ -22,7 +22,10 @@ const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function openProt(path){
   const url=path+'.x', c=await caches.open(C);
   let res=null;
-  try{ res=await fetch(url,{cache:'no-cache'}); if(res.ok) c.put(url,res.clone()); else res=null; }catch(e){}
+  try{ res=await fetch(url,{cache:'no-cache',credentials:'same-origin'});
+    if(res.status===401){ const cl=await self.clients.matchAll(); /* laissez-passer expiré : la page le renouvelle */
+      cl.forEach(x=>x.postMessage({t:'mlpass'})); await new Promise(r=>setTimeout(r,1500)); res=await fetch(url,{cache:'no-cache',credentials:'same-origin'}); }
+    if(res.ok) c.put(url,res.clone()); else res=null; }catch(e){}
   if(!res) res=await c.match(url);
   if(!res) return new Response('',{status:404});
   const raw=new Uint8Array(await res.arrayBuffer());

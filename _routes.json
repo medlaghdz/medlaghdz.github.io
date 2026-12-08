@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/__auth", "/mod/*", "/of2/*", "/cours/*", "/oimg2.json.x", "/tmpimg.json.x"], "exclude": [] }

@@ -1022,7 +1022,14 @@ window.__fbSignIn=()=>signInWithPopup(auth,prov()).catch(e=>{
       'auth/operation-not-supported-in-this-environment'].includes(e.code)) signInWithRedirect(auth,prov());
 });
 const clearK=()=>{ try{ localStorage.removeItem('mt_auth'); for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste)$/.test(k)) localStorage.removeItem(k); }catch(e){} try{ caches.open('mt-keys').then(c=>c.delete('/__mt_keys')); }catch(e){} };
-window.__fbSignOut=()=>signOut(auth).then(()=>{ clearK(); location.reload(); });
+window.__fbSignOut=()=>signOut(auth).then(async()=>{ clearK(); try{ await fetch('/__auth',{method:'DELETE'}); }catch(e){} location.reload(); });
+/* Laissez-passer signé (Cloudflare) : valable 1 h, renouvelé automatiquement. Sans effet hors de Cloudflare. */
+async function mlPass(force){ const u=auth.currentUser; if(!u) return false;
+  try{ const t=await u.getIdToken(!!force); const r=await fetch('/__auth',{method:'POST',headers:{Authorization:'Bearer '+t},credentials:'same-origin'});
+    if(r.ok){ window.__mlPassAt=Date.now(); return true; } }catch(e){} return false; }
+window.__mlPass=mlPass;
+if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.t==='mlpass') mlPass(true); });
+setInterval(()=>{ if(auth.currentUser) mlPass(true); }, 45*60*1000);
 const MAXS=48*3600*1000;   // l'étudiant doit se reconnecter toutes les 48 h
 /* connexion sans Google (tablettes et téléphones Huawei sans services Google) */
 window.__fbEmail=async(mode,email,pw,remember,name)=>{ try{ await setPersistence(auth,remember===false?browserSessionPersistence:browserLocalPersistence); }catch(e){}
@@ -1039,6 +1046,7 @@ onAuthStateChanged(auth, async u=>{
   if(!last||Date.now()-last>MAXS){ clearK(); try{ localStorage.setItem('mt_exp','1'); }catch(e){} try{ await signOut(auth); }catch(e){} return; }
   try{ localStorage.removeItem('mt_exp'); }catch(e){}
   let tok=null; try{ tok=await u.getIdToken(); }catch(e){}
+  await mlPass();
   window.__onauth && window.__onauth({uid:u.uid,email:u.email||'',name:u.displayName||'',last},tok);
 });
 </script>
@@ -1318,7 +1326,8 @@ function openEditor(q){
 async function loadMod(id){                    // télécharge et déchiffre un module
   const m=MOD[id]; if(!m) return;
   if(!MCACHE[id]){
-    const r=await fetch('mod/'+id+'.enc?v='+BUILDV,{cache:'no-cache'});
+    let r=await fetch('mod/'+id+'.enc?v='+BUILDV,{cache:'no-cache'});
+    if((r.status===401||r.status===403)&&window.__mlPass){ await window.__mlPass(true); r=await fetch('mod/'+id+'.enc?v='+BUILDV,{cache:'no-cache'}); }
     if(!r.ok) throw new Error('module '+r.status);
     const raw=B64((await r.text()).trim());
     let pt; try{ pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,m.kc),raw.slice(12)); }
