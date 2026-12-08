@@ -512,11 +512,15 @@ body.hh .sb{top:0;height:100dvh}
 .tl .ti{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;margin-bottom:4px}
 .tl b{font-size:1.05rem;font-weight:900;line-height:1.1} .tl>span:last-child{font-size:.74rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rdw{max-width:1180px}
-.rdbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;position:sticky;top:52px;z-index:5;box-shadow:var(--shadow)}
+.rdbar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 6px;position:sticky;top:52px;z-index:5;box-shadow:var(--shadow);transition:transform .2s ease-out,opacity .2s ease-out}
 body.hh .rdbar{top:8px}
-.rdt{flex:1;min-width:140px;line-height:1.2} .rdt b{display:block;font-size:.95rem} .rdt span{font-size:.75rem;color:var(--muted)}
-.rdn{font-weight:800;font-size:.85rem;min-width:4.5em;text-align:center}
-.rdbar .btn{padding:.45em .65em}
+.rdbar.rdoff{transform:translateY(calc(-100% - 70px));opacity:0;pointer-events:none;transition-timing-function:ease-in}
+.rdt{flex:1;min-width:120px;line-height:1.15} .rdt b{display:block;font-size:.85rem} .rdt span{font-size:.7rem;color:var(--muted)}
+.rdn{font-weight:800;font-size:.8rem;min-width:4em;text-align:center}
+.rdbar .btn{padding:.3em .55em;font-size:.82rem;min-height:34px}
+.rdbar .btn svg{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){.rdbar{transition:none}}
+@media (max-width:600px){.rdt span{display:none}.rdt{min-width:90px}.rdbar .btn{min-height:32px;padding:.25em .5em}}
 .rdpage{overflow:auto;margin-top:6px;border-radius:12px}
 .rdcv{position:relative;margin:0 auto;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:6px;overflow:hidden}
 .rdcv canvas{display:block}
@@ -1154,7 +1158,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261208213000';   // version du build (remplacée à la compilation)
+const BUILDV='20261208214500';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2482,7 +2486,7 @@ function render(keep){
     $.innerHTML=(S.view==='years'?vYears():S.view==='mods'?vMods():vLoading())
       .replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:'');
     return; }
-  setTimeout(()=>{ if(S.view==='courses'&&S.cq) cfilter(); },0);
+  setTimeout(()=>{ if(S.view==='courses'&&S.cq) cfilter(); if(S.view==='reader') rdBar(true); },0);
   const y=scrollY; let h=S.view==='home'?vHome():S.view==='quiz'?vQuiz():S.view==='stats'?vStats():S.view==='courses'?vCourses():S.view==='drive'?vDrive():S.view==='plan'?vPlan():S.view==='notes'?vNotes():S.view==='flash'?vFlash():S.view==='mastery'?vMastery():S.view==='docs'?vDocs():S.view==='search'?vSearch():S.view==='reader'?vReader():S.view==='sessions'?vSessions():S.view==='account'?vAccount():vEnd(); if(S.view==='quiz') h+=kbdHTML();
   const hd=header(); if(h.startsWith(hd)) h=hd+`<div class="lay ${S.view==='quiz'?'quiz':''}">${sidebar()}<div class="ct">${h.slice(hd.length)}</div></div>`;
   h=h.replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:'');
@@ -2552,6 +2556,15 @@ document.addEventListener('touchend',e=>{ if(!TS) return; const t=e.changedTouch
   if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6||dt>700) return; const sel=window.getSelection(); if(sel&&!sel.isCollapsed) return;
   if(S.view==='quiz'&&S.sess){ if(dx>0) act('prev'); else if(S.sess.i+1<S.sess.ids.length) act('next'); } else if(S.view==='flash'&&S.fl){ act(dx<0?'fnext':'fprev'); } },{passive:true});
 /* en-tête : se cache en descendant, réapparaît en remontant */
+/* barre du lecteur : disparaît en descendant, revient en remontant, se cache seule après 2,5 s */
+let RDY=0, RDHT=0;
+function rdBar(show){ const b=document.querySelector('.rdbar'); if(!b) return; clearTimeout(RDHT);
+  if(show){ b.classList.remove('rdoff'); RDHT=setTimeout(()=>{ const bb=document.querySelector('.rdbar'); if(!bb||bb.matches(':hover')||bb.contains(document.activeElement)||(S.rd&&S.rd.hl)||scrollY<80) return; bb.classList.add('rdoff'); },2500); }
+  else b.classList.add('rdoff'); }
+window.addEventListener('scroll',()=>{ if(S.view!=='reader') return; const y=scrollY;
+  if(y<80) rdBar(true); else if(y>RDY+6) rdBar(false); else if(y<RDY-6) rdBar(true); RDY=y; },{passive:true});
+document.addEventListener('pointerover',e=>{ if(S.view==='reader'&&e.target.closest&&e.target.closest('.rdbar')) clearTimeout(RDHT); });
+document.addEventListener('pointerout',e=>{ if(S.view==='reader'&&e.target.closest&&e.target.closest('.rdbar')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.rdbar'))) rdBar(true); });
 let LY=0; window.addEventListener('scroll',()=>{ const y=scrollY, b=document.body; if(y<60||S.sbOpen) b.classList.remove('hh'); else if(y>LY+8) b.classList.add('hh'); else if(y<LY-8) b.classList.remove('hh'); LY=y; },{passive:true});
 window.addEventListener('popstate',()=>{ if(S.zoom){ S.zoom=null; render(true); } });
 function go(i){ const s=S.sess; s.i=Math.max(0,Math.min(s.ids.length-1,i)); s.qstart=Date.now(); S.open=new Set(); S.caseQ={}; S.shownote=false; save(); render(); focusQ(); }
