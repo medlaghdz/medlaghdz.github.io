@@ -1149,7 +1149,7 @@ function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q])
 const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:272,nex:5,ntip:101,ncard:0},
- {id:'endo',y:5,kc:'endo',solo:1,name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:137,nex:6,ntip:137,ncard:0},
+ {id:'endo',y:5,kc:'endo',solo:1,name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:82,ncard:0},
  {id:'ste', y:6,kc:'6',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
@@ -1166,7 +1166,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261209190000';   // version du build (remplacée à la compilation)
+const BUILDV='20261209170500';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1406,7 +1406,7 @@ const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="kw">$1</span>').replace(/\*\*(.+?)\*\*/g,'<span class="bn">$1</span>');
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
-const isRF=q=>/\((C?RF)\)|\bRF\b|inexacte|est fausse|sauf|n.appartient pas|ne constitue pas|n.est pas|moins spécifique|moins directement|n.oriente pas/i.test(q.stem);
+const isRF=q=>/fausse/i.test(q.fmt||'')||/\((C?RF)\)|\bRF\b|inexacte|est fausse|r[ée]ponses? fausses?|sauf|n.appartient pas|ne constitue pas|n.est pas|moins spécifique|moins directement|n.oriente pas/i.test(q.stem);
 const S={caseQ:{}, caseAuto:LS.get('mt_caseauto',true), view:'home', theme:LS.get('mt_theme',null), sound:LS.get('mt_sound',true), by:LS.get('mt_by2','cours'), fcs:LS.get('mt_fcs',[]), fy:LS.get('mt_fy',''), fe:LS.get('mt_fe2','2026c'), ft:LS.get('mt_ft','all'),
   mode:LS.get('mt_mode','rev'), dur:LS.get('mt_dur',0), order:LS.get('mt_order2','annee'), eorder:LS.get('mt_eorder','exam'), hist:LS.get('mt_hist',{}), fav:new Set(LS.get('mt_fav',[])), notes:LS.get('mt_notes',{}),
   drop:null, dq:'', zoom:null, sess:LS.get('mt_last',null), open:new Set(), hideT:new Set(), shownote:false, hl:LS.get('mt_hl',{}), noside:LS.get('mt_noside',false), sbOpen:false, sbMini:LS.get('mt_sbmini',false), pen:null, hlbar:false, hlc:LS.get('mt_hlc','#ffe066'), flk:LS.get('mt_flk',{}), fdeck:LS.get('mt_fdeck','exam'), fdir:LS.get('mt_fdir','num'), fl:null};
