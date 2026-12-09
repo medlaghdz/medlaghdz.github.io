@@ -66,10 +66,11 @@ const DB  = 'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'
 const MODS_A = [
   {id:'gygy', n:'Gynéco-Obstétrique', s:'Gynéco', y:5},
   {id:'pedia', n:'Pédiatrie', s:'Pédiatrie', y:5},
+  {id:'endo', n:'Endocrinologie', s:'Endocrino', y:5, solo:1},
   {id:'ste', n:'Médecine du travail', s:'Méd. travail', y:6},
   {id:'sys', n:'Maladies de système', s:'Mal. système', y:6}
 ];
-const MODL = [['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
+const MODL = [['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
 
 const auth=getAuth(initializeApp(CFG));
 const $=s=>document.querySelector(s);
@@ -94,6 +95,7 @@ const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','
 const expA=(v,y)=>{ const e=v&&v.exp&&v.exp[y]; return typeof e==='number'?e:null; };
 const trialA=(v,id)=>{ const t=v&&v.trial&&v.trial[id]; return typeof t==='number'?t:null; };
 const grantA=(v,id)=>{ const g=v&&v.mods; const m=MODS_A.find(x=>x.id===id), now=Date.now(); const e=m&&expA(v,m.y), t=trialA(v,id);
+  if(m&&m.solo) return (t!==null&&t>now)||!!(g&&typeof g==='object'&&g[id]===true);
   if((e!==null&&e>now)||(t!==null&&t>now)) return true; if(e!==null||t!==null) return false;
   if(g&&typeof g==='object') return g[id]===true;
   return !!(v&&v.acc&&v.acc[m.y]===true); };
@@ -150,7 +152,7 @@ async function render(u){
    ${err?`<div class="warn"><b>${esc(err)}</b></div>`:''}
    ${modcard}
    <div class="card"><h2>Clés par module (essai gratuit d'un seul module)</h2>
-     <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code> et <code>secret/sys</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
+     <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code>, <code>secret/sys</code> et <code>secret/endo</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
      <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
    <div class="card"><h2>Réparer Médecine du travail</h2>
      <p class="sm muted" style="margin-top:0">À faire une seule fois, <b>sur l'appareil où Médecine du travail s'ouvre encore</b>. Retrouve la clé du module gardée par ce navigateur, vérifie qu'elle ouvre le module, puis l'enregistre dans Firebase (<code>secret/ste</code>).</p>
@@ -158,7 +160,7 @@ async function render(u){
    <div class="card"><h2>Chiffrer un module</h2>
      <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
      <div class="row"><input type="file" id="encf" accept=".json,application/json">
-       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option></select>
+       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option><option value="endo">Endocrinologie (secret/endo)</option></select>
        <button class="navy" id="encgo">Chiffrer et télécharger</button></div></div>
    <div class="card"><h2>Accès groupé · Maladies de système</h2>
      <p class="sm muted" style="margin-top:0">Donne « Maladies de système » à tous les étudiants qui ont déjà « Médecine du travail » (même année).</p>
@@ -191,7 +193,7 @@ async function render(u){
       const ikm=new Uint8Array([...b64(k5),...b64(k6)]);
       const base=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);
       const out={};
-      for(const n of ['pedia','sys']){
+      for(const n of ['pedia','sys','endo']){
         const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new TextEncoder().encode('MedLagh'),info:new TextEncoder().encode(n)},base,256));
         const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
         const raw=b64((await (await fetch('mod/'+n+'.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
@@ -200,7 +202,7 @@ async function render(u){
         let s=''; bits.forEach(c=>s+=String.fromCharCode(c)); out[n]=btoa(s);
       }
       for(const n in out) await api('/secret/'+n+'.json','PUT',out[n]);
-      toast('✓ Clés installées : secret/pedia et secret/sys');
+      toast('✓ Clés installées : secret/pedia, secret/sys et secret/endo');
     }catch(e){ toast(e.message); }
   };
   $('#fixste').onclick=async()=>{
@@ -209,7 +211,7 @@ async function render(u){
       const cand=new Set();
       try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)){ const v=localStorage.getItem(k); if(v&&v.length>=40&&v.length<=48) cand.add(v.replace(/"/g,'')); } }catch(e){}
       try{ const all=await api('/secret.json'); if(all&&typeof all==='object') for(const n in all) if(typeof all[n]==='string') cand.add(all[n].replace(/"/g,'')); }catch(e){}
-      for(const n of ['k','ste','6','5','sys','pedia']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
+      for(const n of ['k','ste','6','5','sys','pedia','endo']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
       const raw=b64((await (await fetch('mod/ste.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
       let ok=null;
       for(const v of cand){ try{ const key=await crypto.subtle.importKey('raw',b64(v),'AES-GCM',false,['decrypt']);
