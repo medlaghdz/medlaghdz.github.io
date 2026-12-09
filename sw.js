@@ -2,7 +2,7 @@
    Les captures, cours et PDF sont stockés chiffrés (fichier + ".x").
    Ce service worker les déchiffre à la volée avec la clé de l'année,
    reçue de Firebase après connexion (jamais présente dans le dépôt). */
-const C='medlagh-v13', KC='mt-keys', KU='/__mt_keys';
+const C='medlagh-v14', KC='mt-keys', KU='/__mt_keys';
 const PROT=/^\/(mod\/[^/]+\/.+|cours\/.+|of2\/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$/;
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',
   pdf:'application/pdf',json:'application/json',mp4:'video/mp4',txt:'text/plain'};
