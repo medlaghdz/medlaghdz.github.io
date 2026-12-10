@@ -1034,7 +1034,7 @@ window.__fbSignIn=()=>signInWithPopup(auth,prov()).catch(e=>{
   if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request',
       'auth/operation-not-supported-in-this-environment'].includes(e.code)) signInWithRedirect(auth,prov());
 });
-const clearK=()=>{ try{ localStorage.removeItem('mt_auth'); for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo)$/.test(k)) localStorage.removeItem(k); }catch(e){} try{ caches.open('mt-keys').then(c=>c.delete('/__mt_keys')); }catch(e){} };
+const clearK=()=>{ try{ localStorage.removeItem('mt_auth'); for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo|neuro)$/.test(k)) localStorage.removeItem(k); }catch(e){} try{ caches.open('mt-keys').then(c=>c.delete('/__mt_keys')); }catch(e){} };
 window.__fbSignOut=()=>signOut(auth).then(()=>{ clearK(); location.reload(); });
 const MAXS=48*3600*1000;   // l'étudiant doit se reconnecter toutes les 48 h
 /* connexion sans Google (tablettes et téléphones Huawei sans services Google) */
@@ -1079,6 +1079,7 @@ const RES={
   gygy:{drive:{"comm": "1XZkvCpj0EBGRwxA8XZtZEmJO4RJunptW", "sf": "15ZsYKuj7ksqoPYmnV5LMifEjeU7rq0bI", "amen": "19xzTrxkIz7gZY9ixr_pxw5x9rFntO8lQ", "contra": "1pqZxouwU0IIaWdG71yNS4_Uf7X4vike4", "deliv": "1nc0Rut5nW92chMREFlm2kPBCYd920T6B", "suites": "1nc0Rut5nW92chMREFlm2kPBCYd920T6B", "defl": "1FkNI_unjDxBalRSNNeUF2x3J3b9FXbYk", "meca": "1FwlDxdhPnBMsqn3F2xhmFn4pYauzKpRJ", "geu": "1Rw-hguuZtQyhQdl_bM47th0GMTmgvyHi", "bassin": "1n-37rRrw4tbGYVgxxCz55lTFmFI8PjTs", "mole": "1Pl6X6G-yaXMv-Ys07gReCQjrkd0Xthh0", "ovaire": "1z8y9BuVmGHP8Uo1Ov7Bgpq_K2oxuNKFy", "siege": "1zgSoqFqO5uGrb3gPhHAwoNE8EgA6iiPl", "fibrome": "1uKHb8Mws4dY0zWEg-5Ejxbwmft9LhTVJ", "cycle": "19S_HMFG5FNzn5799qBu0luC6aZGKZc_r", "grossesse": "1sykqvCgft9Cn4ya3ONfOD8S-HUlPvIZy", "endomet": "1dSzWIHJ6pJrRy4MwloRCQfXJvNOVrR1P", "infg": "1fjMmsSdN_--_GRV-PqCTiZ-zonea5Y0D", "rhesus": "1AgWtvmendf5RHZ-J4Z0pDeVNAffLlG7M", "avort": "134FQvnOqP621ok96QBX-g9d61UAlnW4g", "prema": "1Rok2dCqRMIm__AAVxLlFd5m6NkS_EvBw"},local:{"diab": "mod/gygy/cours/diab.pdf", "hta": "mod/gygy/cours/hta.pdf", "col": "mod/gygy/cours/col.pdf", "infert": "mod/gygy/cours/infert.pdf", "igh": "mod/gygy/cours/igh.pdf", "meno": "mod/gygy/cours/meno.pdf", "h3t": "mod/gygy/cours/h3t.pdf", "sein": "mod/gygy/cours/sein.pdf", "endom": "mod/gygy/cours/endom.pdf"},auth:{"sein": "Dr FRARMA", "endom": "Dr F. BENBAKAI"},dauth:'Pr OUZIRI',poly:'',polysub:'',pdfs:[],folder:'1DmmitrSkUE17ugCJ2hniEsCYz4WrDkvG'},
   pedia:{drive:{},local:{"ira": "mod/pedia/cours/ira.pdf", "bronchio": "mod/pedia/cours/ira.pdf", "pneumo": "mod/pedia/cours/ira.pdf", "rsp": "mod/pedia/cours/rsp.pdf", "vaccin": "mod/pedia/cours/vaccin.pdf", "obesite": "mod/pedia/cours/obesite.pdf", "rachi": "mod/pedia/cours/rachi.pdf", "tumeurs": "mod/pedia/cours/tumeurs.pdf", "puberte": "mod/pedia/cours/puberte.pdf", "croissance": "mod/pedia/cours/croissance.pdf", "ortho": "mod/pedia/cours/ortho.pdf", "adapt": "mod/pedia/cours/adapt.pdf", "erupt": "mod/pedia/cours/erupt.pdf", "derm": "mod/pedia/cours/derm.pdf", "allait": "mod/pedia/cours/allait.pdf", "inbp": "mod/pedia/cours/inbp.pdf", "hematurie": "mod/pedia/cours/hematurie.pdf", "bucco": "mod/pedia/cours/bucco.pdf", "diarrhee": "mod/pedia/cours/diarrhee.pdf", "dyspnee": "mod/pedia/cours/dyspnee.pdf", "rciu": "mod/pedia/cours/rciu.pdf", "prema": "mod/pedia/cours/prema.pdf", "dpm": "mod/pedia/cours/dpm.pdf", "hemorr": "mod/pedia/cours/hemorr.pdf", "choc": "mod/pedia/cours/choc.pdf", "transf": "mod/pedia/cours/transf.pdf", "malaise": "mod/pedia/cours/malaise.pdf", "handicap": "mod/pedia/cours/handicap.pdf", "coma": "mod/pedia/cours/coma.pdf", "enuresie": "mod/pedia/cours/enuresie.pdf", "iu": "mod/pedia/cours/iu.pdf", "acr": "mod/pedia/cours/acr.pdf", "maltrait": "mod/pedia/cours/maltrait.pdf", "fievre": "mod/pedia/cours/fievre.pdf", "constip": "mod/pedia/cours/constip.pdf", "tlt": "mod/pedia/cours/tlt.pdf", "diet": "mod/pedia/cours/diet.pdf", "morbi": "mod/pedia/cours/morbi.pdf", "deshy": "mod/pedia/cours/deshy.pdf", "raa": "mod/pedia/cours/raa.pdf", "aji": "mod/pedia/cours/aji.pdf", "gna": "mod/pedia/cours/gna.pdf", "detresse": "mod/pedia/cours/detresse.pdf", "cyanose": "mod/pedia/cours/cyanose.pdf", "convuls": "mod/pedia/cours/convuls.pdf", "asthme": "mod/pedia/cours/asthme.pdf", "douleur": "mod/pedia/cours/douleur.pdf", "thyro": "mod/pedia/cours/thyro.pdf", "diabete": "mod/pedia/cours/diabete.pdf", "mening": "mod/pedia/cours/mening.pdf", "ictere": "mod/pedia/cours/ictere.pdf", "anemie": "mod/pedia/cours/anemie.pdf", "sn": "mod/pedia/cours/sn.pdf", "souffle": "mod/pedia/cours/souffle.pdf", "tb": "mod/pedia/cours/tb.pdf", "vomiss": "mod/pedia/cours/vomiss.pdf", "diarrheec": "mod/pedia/cours/diarrheec.pdf"},auth:{"ira": "Dr BOURAHLA · 2026-2027", "bronchio": "Dr BOURAHLA · 2026-2027", "pneumo": "Dr BOURAHLA · 2026-2027", "rsp": "Dr LOUCIF · 2026-2027", "vaccin": "Dr LOUCIF · 2026-2027", "obesite": "Dr LOUCIF · 2026-2027", "rachi": "Dr LOUCIF · 2026-2027", "tumeurs": "Dr LOUCIF · 2026-2027", "puberte": "Dr LOUCIF · 2026-2027", "croissance": "Dr LOUCIF · 2026-2027", "ortho": "Dr LOUCIF · 2026-2027", "adapt": "Dr LOUCIF · 2026-2027", "erupt": "Dr LOUCIF · 2026-2027", "derm": "Dr LOUCIF · 2026-2027", "allait": "Dr LOUCIF · 2026-2027", "inbp": "Dr LOUCIF · 2026-2027", "hematurie": "Dr LOUCIF · 2026-2027", "bucco": "Dr LOUCIF · 2026-2027", "diarrhee": "Dr LOUCIF · 2026-2027", "dyspnee": "Dr LOUCIF · 2026-2027", "rciu": "Dr KADI · 2026-2027", "prema": "Dr KADI · 2026-2027", "dpm": "Dr KADI · 2026-2027", "hemorr": "Dr KADI · 2026-2027", "choc": "Dr KADI · 2026-2027", "transf": "Dr KADI · 2026-2027", "malaise": "Dr KADI · 2026-2027", "handicap": "Dr KADI · 2026-2027", "coma": "Dr KADI · 2026-2027", "enuresie": "Dr KADI · 2026-2027", "iu": "Dr KADI · 2026-2027", "acr": "Dr KADI · 2026-2027", "maltrait": "Dr KADI · 2026-2027", "fievre": "Dr KADI · 2026-2027", "constip": "Dr KADI · 2026-2027", "tlt": "Dr KADI · 2026-2027", "diet": "Dr KADI · 2026-2027", "morbi": "Dr KADI · 2026-2027", "deshy": "Dr BENALIA · 2026-2027", "raa": "Dr HAMADOUCHE · 2026-2027", "aji": "Dr GHERBI · 2026-2027", "gna": "Pr BOUCENA · 2026-2027", "detresse": "Dr GHILENE · 2026-2027", "cyanose": "Dr GHILENE · 2026-2027", "convuls": "Pr MELZI · 2026-2027", "asthme": "Pr SAKFALI · 2026-2027", "douleur": "Pr BENALIOUA · 2026-2027", "thyro": "Dr BOURAHLA · 2026-2027", "diabete": "Dr BOURAHLA · 2026-2027", "mening": "Dr BENALIA · 2026-2027", "ictere": "Dr BENALIA · 2026-2027", "anemie": "Dr BENALIA · 2026-2027", "sn": "Dr BENALIA · 2026-2027", "souffle": "Dr GHILENE · 2026-2027", "tb": "Pr SAKFALI · 2026-2027", "vomiss": "Dr MANSOURI · 2026-2027", "diarrheec": "Pr BOUKHEDOUMA · 2026-2027"},dauth:'Pédiatrie · 2026-2027',poly:'',polysub:'',pdfs:[['mod/pedia/cours/ira.pdf','IRA hautes et basses de l’enfant','Cours Dr BOURAHLA · 2026-2027 · PDF']],folder:'1MU0w7_0FB5VyDuycACLip_E3nUqOVoE_'},
   endo:{drive:{},local:{"controle": "mod/endo/cours/controle.pdf", "classif": "mod/endo/cours/classif.pdf", "prevention": "mod/endo/cours/prevention.pdf", "insuline": "mod/endo/cours/insuline.pdf", "ado": "mod/endo/cours/ado.pdf", "metab": "mod/endo/cours/metab.pdf", "obesite": "mod/endo/cours/obesite.pdf", "diet": "mod/endo/cours/diet.pdf", "compchr": "mod/endo/cours/compchr.pdf", "compaig": "mod/endo/cours/compaig.pdf", "lipides": "mod/endo/cours/lipides.pdf", "physthy": "mod/endo/cours/physthy.pdf", "goitre": "mod/endo/cours/goitre.pdf", "hypothy": "mod/endo/cours/hypothy.pdf", "hyperthy": "mod/endo/cours/hyperthy.pdf", "cancerthy": "mod/endo/cours/cancerthy.pdf", "phospho": "mod/endo/cours/phospho.pdf", "hypopara": "mod/endo/cours/hypopara.pdf", "hyperpara": "mod/endo/cours/hyperpara.pdf", "tumhyp": "mod/endo/cours/tumhyp.pdf", "iah": "mod/endo/cours/iah.pdf", "surrenale": "mod/endo/cours/surrenale.pdf", "insurr": "mod/endo/cours/insurr.pdf", "cushing": "mod/endo/cours/cushing.pdf", "insipide": "mod/endo/cours/insipide.pdf", "hyperandro": "mod/endo/cours/hyperandro.pdf", "htaendo": "mod/endo/cours/htaendo.pdf", "hypogona": "mod/endo/cours/hypogona.pdf", "tp_ado": "mod/endo/cours/tp_ado.pdf", "tp_prevcomp": "mod/endo/cours/tp_prevcomp.pdf", "tp_nodule": "mod/endo/cours/tp_nodule.pdf", "tp_amen": "mod/endo/cours/tp_amen.pdf", "tp_gyneco": "mod/endo/cours/tp_gyneco.pdf", "tp_grossesse": "mod/endo/cours/tp_grossesse.pdf"},auth:{},dauth:'Dr H. BOUDINA · Endocrinologie',poly:'',polysub:'',pdfs:[]},
+  neuro:{drive:{},local:{},auth:{mot:'Dr F. BENMEDIOUNI',par:'Dr F. BENMEDIOUNI',nc:'Pr A. BACHIR CHERIF',alg:'Pr A. TALEB',sensex:'Dr B. BENZIANE',senstr:'Dr B. BENZIANE',coord:'Dr F. BENLABIDI',cut:'Dr F. BENLABIDI',loco:'Dr M. HAMMACHE',cons:'Dr L. BENSAKHRIA',hic:'Dr L. BENSAKHRIA',lcr:'Dr BELAHADJI',enz:'Pr RAAF',img:'Dr BOUDIA',oss:'Dr N. BOUALI'},dauth:'UEI 2 · 3e année',poly:'',polysub:'',pdfs:[]},
   sys:{drive:{},local:{},auth:{les:'Dr M. HAMMACHE',sapl:'Dr M. HAMMACHE',vasc:'Dr M. HAMMACHE',mai:'Dr M. HAMMACHE',sib:'Dr M. HAMMACHE',sgs:'Dr F. BENLABIDI',amy:'Dr F. BENLABIDI',trt:'Pr B. BENZIANE',rares:'Pr F. BENMEDIOUNI',scs:'Pr F. BENMEDIOUNI',aan:'Pr F. BENMEDIOUNI',behcet:'Dr W. MESMOUS',mainf:'Pr S. CHEMALI'},dauth:'',poly:'',polysub:'',pdfs:[]}
 };
 const R=()=>RES[CUR]||RES.ste;
@@ -1150,6 +1151,7 @@ const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:272,nex:5,ntip:101,ncard:0},
  {id:'endo',y:5,kc:'endo',solo:1,name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:82,ncard:0},
+ {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:187,nex:3,ntip:18,ncard:0},
  {id:'ste', y:6,kc:'6',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
@@ -1166,7 +1168,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261209182000';   // version du build (remplacée à la compilation)
+const BUILDV='20261210140000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1221,7 +1223,7 @@ const SY={
 const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function swKeys(){                       // copie des clés de l'appareil pour le service worker
   if(!('caches' in window)) return;
-  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo)$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
+  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo|neuro)$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
     const c=await caches.open('mt-keys');
     if(Object.keys(o).length) await c.put('/__mt_keys',new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
     else await c.delete('/__mt_keys'); }catch(e){}
@@ -1387,7 +1389,7 @@ async function onAuth(u,tok){
     if(c&&c.uid===u.uid&&c.ok&&Date.now()-c.at<GRACE){ AU.state='in'; AU.acc=c.acc||[]; AU.node={mods:c.mods,acc:c.yacc}; SY.st='off'; }
     else { AU.state='nonet'; AU.err=String(e.message||e); }
   }
-  if(AU.state!=='in'){ try{ for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo)$/.test(k)) localStorage.removeItem(k); }catch(e){} swKeys(); }
+  if(AU.state!=='in'){ try{ for(const k of Object.keys(localStorage)) if(/^mt_k(\d+s?|pedia|sys|gygy|ste|endo|neuro)$/.test(k)) localStorage.removeItem(k); }catch(e){} swKeys(); }
   if(AU.state==='in'){ YEAR=AU.acc.length===1?AU.acc[0]:(AU.acc.includes(LS.get('mt_year',0))?LS.get('mt_year',0):0); S.view=YEAR?'mods':'years'; }
   render();
   if(SY.ready()) setTimeout(()=>SY.run(),200);
@@ -1716,6 +1718,13 @@ const PLAN_GROUPS={sys:[
  ['Vascularites',['vasc','behcet']],
  ['Auto-inflammation, granulomatoses, amyloses, maladies rares',['mainf','granu','amy','rares']],
  ['Transversal',['trt','sib','dip','thromb','ped']]],
+ neuro:[
+ ['Motricité',['mot','par','ext']],
+ ['Nerfs crâniens et algies',['nc','alg']],
+ ['Sensibilité',['sensex','senstr']],
+ ['Coordination et conscience',['coord','cons']],
+ ['Locomoteur et peau',['loco','cut']],
+ ['Physiopathologie, biochimie, imagerie',['hic','lcr','enz','img','oss']]],
  endo:[
  ['Diabète sucré',['classif','prevention','insuline','ado','diet','compaig','compchr','tp_ado','tp_prevcomp']],
  ['Nutrition et lipides',['metab','obesite','lipides']],
@@ -1862,7 +1871,9 @@ function actCard(){
 const EXAM_T=Date.UTC(2026,11,5,7,0,0);   /* examen théorique : samedi 5 décembre 2026, 8 h (UTC+1) */
 const EXAM_TS={sys:Date.UTC(2026,10,26,13,0,0),   /* maladies de système : jeudi 26 novembre 2026, 14 h (UTC+1) */
                pedia:Date.UTC(2026,11,12,7,0,0),   /* pédiatrie : samedi 12 décembre 2026, 8 h (UTC+1) */
-               endo:Date.UTC(2027,0,3,7,0,0)};   /* endocrinologie : dimanche 3 janvier 2027, 8 h (UTC+1) */
+               endo:Date.UTC(2027,0,3,7,0,0),
+               neuro:Date.UTC(2027,0,14,7,0,0)};   /* UEI 2 neuro-sensorielle : jeudi 14 janvier 2027, 8 h (UTC+1) */
+   /* endocrinologie : dimanche 3 janvier 2027, 8 h (UTC+1) */
 function cdHTML(){ const s=Math.floor(Math.max(0,(EXAM_TS[CUR]||EXAM_T)-Date.now())/1000);
   const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
   const b=(v,l)=>`<div class="cdb"><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`;
@@ -2069,7 +2080,7 @@ function snippet(text,w){ const t=String(text).replace(/\*\*|\[\[|\]\]/g,''); co
   for(const x of w){ const nn=norm(sn); let out='', k=0, j; const src=sn; let res=''; let last=0; let idx=nn.indexOf(x);
     if(idx<0) continue; res=''; last=0; while(idx>=0){ res+=esc(src.slice(last,idx))+'<mark class="sm">'+esc(src.slice(idx,idx+x.length))+'</mark>'; last=idx+x.length; idx=nn.indexOf(x,last); } res+=esc(src.slice(last)); h=res; break; }
   return h; }
-const KWS={endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
+const KWS={neuro:['Babinski','Romberg','Brown-Séquard','Wallenberg','Glasgow','HIC'],endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
 const kwList=()=>(KWS[CUR]||KWS.ste).join(', ');
 const QL=qid=>QI[qid]?`${QI[qid].label} · Q${QI[qid].n}`:qid;
 function bookSearch(term){ const w=norm(term).split(/\s+/).filter(x=>x.length>1); if(!w.length) return []; return (BOOK||[]).filter(p=>w.every(x=>norm(p.t).includes(x))).map(p=>({p,w})); }
@@ -2359,7 +2370,7 @@ function vQuiz(){
       const ci=([src,pg,cs])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="${cs?esc(cs)+', diapo '+pg:'Livre en poche, page '+pg}">`;
       h+=`<div class="cap">`;
       if(kb.length) h+=`<div class="lbl" style="margin-top:12px">§book§ Rappel du livre « ${esc((MOD[CUR]||{}).book||'Livre en poche')} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${kb.map(x=>'p. '+x[1]).join(', ')} · toucher pour agrandir</span></div>${kb.map(ci).join('')}`;
-      if(ksl.length) h+=`<div class="lbl" style="margin-top:12px">§book§ ${esc(ksl[0][2])} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${ksl.map(x=>'diapo '+x[1]).join(', ')} · toucher pour agrandir</span></div>${ksl.map(ci).join('')}`;
+      if(ksl.length) [...new Set(ksl.map(x=>x[2]))].forEach(lb=>{ const g=ksl.filter(x=>x[2]===lb); h+=`<div class="lbl" style="margin-top:12px">§book§ ${esc(lb)} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(g.map(x=>'diapo '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${g.map(ci).join('')}`; });
       h+=`</div>`; }
     if((q.v||[]).length) h+=`<div class="cap">${[...new Set(q.v.map(x=>x[1]))].map(t=>`<div class="lbl" style="margin-top:12px">§play§ Vidéo de révision « ${esc(t)} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· toucher pour agrandir</span></div>${q.v.filter(x=>x[1]===t).map(([src])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="Capture de la vidéo ${esc(t)}">`).join('')}`).join('')}</div>`;
     if((q.s||[]).length) h+=`<details class="cap poly" ${(q.o||[]).length?'':'open'}><summary class="lbl" style="margin-top:12px;cursor:pointer">§pdf§ Résumé · polycopié ${esc((MOD[CUR]||{}).sub||'')} ▾</summary>${q.s.map(k=>CAPS['s:'+k]?`<img loading="lazy" src="${cimg('s:'+k)}" data-a="zoom" data-v="s:${k}" alt="Extrait du polycopié">`:'').join('')}</details>`;

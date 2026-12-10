@@ -1,13 +1,13 @@
 """MedLagh : chiffre les contenus protégés (captures, cours, PDF) avant chaque commit.
 fichier -> fichier.x (IV 12 octets + AES-GCM), le fichier en clair est supprimé.
 Une clé par module (mêmes valeurs que Firebase) : gygy -> secret/5, pedia -> secret/pedia,
-ste et fichiers à la racine -> secret/6, sys -> secret/sys.
-Les clés ne sont JAMAIS dans le dépôt : variables d'environnement MEDLAGH_K5, MEDLAGH_KPEDIA, MEDLAGH_K6, MEDLAGH_KSYS.
+ste et fichiers à la racine -> secret/6, sys -> secret/sys, endo -> secret/endo, neuro -> secret/neuro.
+Les clés ne sont JAMAIS dans le dépôt : variables d'environnement MEDLAGH_K5, MEDLAGH_KPEDIA, MEDLAGH_K6, MEDLAGH_KSYS, MEDLAGH_KENDO, MEDLAGH_KNEURO.
 Usage : MEDLAGH_K5=... MEDLAGH_KPEDIA=... MEDLAGH_K6=... MEDLAGH_KSYS=... python3 tools/protect.py ."""
 import os,re,sys,base64
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-K={n:base64.b64decode(os.environ['MEDLAGH_K'+n.upper()]) for n in ('5','pedia','6','sys') if os.environ.get('MEDLAGH_K'+n.upper())}
-KEYN={'gygy':'5','pedia':'pedia','ste':'6','sys':'sys'}
+K={n:base64.b64decode(os.environ['MEDLAGH_K'+n.upper()]) for n in ('5','pedia','6','sys','endo','neuro') if os.environ.get('MEDLAGH_K'+n.upper())}
+KEYN={'gygy':'5','pedia':'pedia','endo':'endo','neuro':'neuro','ste':'6','sys':'sys'}
 PROT=re.compile(r'^(mod/[^/]+/.+|cours/.+|of2/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$')
 root=sys.argv[1] if len(sys.argv)>1 else '.'; n=0
 for dp,dn,fn in os.walk(root):

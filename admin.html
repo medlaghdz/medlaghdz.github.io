@@ -66,11 +66,12 @@ const DB  = 'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'
 const MODS_A = [
   {id:'gygy', n:'Gynéco-Obstétrique', s:'Gynéco', y:5},
   {id:'pedia', n:'Pédiatrie', s:'Pédiatrie', y:5},
+  {id:'neuro', n:'Neuro-sensorielle (UEI 2)', s:'Neuro UEI2', y:3},
   {id:'endo', n:'Endocrinologie', s:'Endocrino', y:5, solo:1},
   {id:'ste', n:'Médecine du travail', s:'Méd. travail', y:6},
   {id:'sys', n:'Maladies de système', s:'Mal. système', y:6}
 ];
-const MODL = [['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
+const MODL = [['neuro','Neuro-sensorielle (UEI 2) · 3ᵉ année'],['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
 
 const auth=getAuth(initializeApp(CFG));
 const $=s=>document.querySelector(s);
@@ -160,7 +161,7 @@ async function render(u){
    <div class="card"><h2>Chiffrer un module</h2>
      <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
      <div class="row"><input type="file" id="encf" accept=".json,application/json">
-       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option><option value="endo">Endocrinologie (secret/endo)</option></select>
+       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option><option value="endo">Endocrinologie (secret/endo)</option><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option></select>
        <button class="navy" id="encgo">Chiffrer et télécharger</button></div></div>
    <div class="card"><h2>Accès groupé · Maladies de système</h2>
      <p class="sm muted" style="margin-top:0">Donne « Maladies de système » à tous les étudiants qui ont déjà « Médecine du travail » (même année).</p>
