@@ -2065,7 +2065,8 @@ function restoreProgress(){ const i=document.createElement('input'); i.type='fil
 /* ---------- installer comme application (PWA) ---------- */
 let BIP=null;
 const STANDALONE=()=>{ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true; }catch(e){ return false; } };
-const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);   // l'iPad (iPadOS) se présente comme un Mac
+const IPAD=IOS&&!/iphone|ipod/i.test(navigator.userAgent);
 function installInner(side){ if(STANDALONE()||(!BIP&&!IOS)) return '';
   return side?`<button class="it" data-a="install" title="Installer l'application">${ico('down')}<span>Installer l'application</span></button>`
              :`<button class="ginst" data-a="install">${ico('down',18)} Installer l'application</button>`; }
@@ -2080,7 +2081,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
 }
 async function doInstall(){
   if(BIP){ BIP.prompt(); try{ await BIP.userChoice; }catch(e){} BIP=null; paintInstall(); return; }
-  if(IOS){ toast("Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil »."); return; }
+  if(IOS){ toast(IPAD?"Sur iPad, dans Safari : touchez le bouton Partager (en haut à droite), puis « Sur l'écran d'accueil ».":"Sur iPhone, dans Safari : touchez le bouton Partager, puis « Sur l'écran d'accueil »."); return; }
   toast("Dans le menu du navigateur, choisissez « Installer l'application »."); }
 function toast(m){ let t=document.getElementById('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; document.body.appendChild(t); } t.textContent=m; t.className='show'; clearTimeout(t._h); t._h=setTimeout(()=>t.className='',3800); }
 function saveBanner(){ if(!needSave()) return ''; const L=LS.get('mt_lastsave',null);
