@@ -155,6 +155,11 @@ async function render(u){
    <div class="card"><h2>Clés par module (essai gratuit d'un seul module)</h2>
      <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code>, <code>secret/sys</code> et <code>secret/endo</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
      <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
+   <div class="card"><h2>Installer la clé d'un nouveau module</h2>
+     <p class="sm muted" style="margin-top:0">Collez la clé donnée par Claude. Elle est d'abord testée sur le fichier du module ; si elle l'ouvre, elle est enregistrée dans Firebase (<code>secret/&lt;module&gt;</code>).</p>
+     <div class="row"><select id="nkm" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option></select>
+       <input id="nkv" placeholder="Clé (base64)" style="flex:1;min-width:14em;font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)">
+       <button class="navy" id="nkgo">Tester et installer</button></div></div>
    <div class="card"><h2>Réparer Médecine du travail</h2>
      <p class="sm muted" style="margin-top:0">À faire une seule fois, <b>sur l'appareil où Médecine du travail s'ouvre encore</b>. Retrouve la clé du module gardée par ce navigateur, vérifie qu'elle ouvre le module, puis l'enregistre dans Firebase (<code>secret/ste</code>).</p>
      <div class="row"><button class="navy" id="fixste">Réparer Médecine du travail</button></div></div>
@@ -221,6 +226,20 @@ async function render(u){
       await api('/secret/ste.json','PUT',ok);
       toast('✓ Médecine du travail réparée : clé enregistrée dans secret/ste');
     }catch(e){ toast(e.message); }
+  };
+  $('#nkgo').onclick=async()=>{
+    const n=$('#nkm').value, k=($('#nkv').value||'').replace(/\s+/g,'').replace(/^"|"$/g,'');
+    if(!k){ toast('Collez la clé'); return; }
+    try{
+      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+      const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+      const raw=b64((await (await fetch('mod/'+n+'.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
+      try{ await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); }
+      catch(e){ throw new Error('Cette clé n\'ouvre pas le module '+n+' : rien n\'a été enregistré.'); }
+      await api('/secret/'+n+'.json','PUT',k);
+      if((await api('/secret/'+n+'.json'))!==k) throw new Error('Écriture non confirmée par Firebase');
+      $('#nkv').value=''; toast('✓ Clé installée et vérifiée : secret/'+n);
+    }catch(e){ toast(e.message||String(e)); }
   };
   $('#encgo').onclick=async()=>{
     const f=$('#encf').files[0], y=$('#ency').value; if(!f){ toast('Choisissez le fichier .json'); return; }
