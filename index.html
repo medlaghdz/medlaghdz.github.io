@@ -1235,6 +1235,20 @@ async function swKeys(){                       // copie des clés de l'appareil 
     if(Object.keys(o).length) await c.put('/__mt_keys',new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
     else await c.delete('/__mt_keys'); }catch(e){}
 }
+/* Secours Safari / iPad : si le service worker ne sert pas une capture ou un cours chiffré, la page le déchiffre elle-même */
+const PURL={};
+function protMod(path){ const m=path.match(/^mod\/([^/]+)\//); const id=m?m[1]:'ste'; return MODS.find(x=>x.id===id)||{y:6,kc:'6'}; }
+function protURL(path){ path=path.replace(/^\.?\//,'').split('?')[0]; if(PURL[path]) return PURL[path];
+  return PURL[path]=(async()=>{ const r=await fetch(path+'.x',{cache:'no-cache'}); if(!r.ok) throw new Error('fichier '+r.status);
+    const raw=new Uint8Array(await r.arrayBuffer()); const m=protMod(path);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,m.kc||m.y),raw.slice(12));
+    const ext=(path.split('.').pop()||'').toLowerCase();
+    const ty={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',pdf:'application/pdf'}[ext]||'application/octet-stream';
+    return URL.createObjectURL(new Blob([pt],{type:ty})); })().catch(e=>{ delete PURL[path]; throw e; }); }
+const PROTIMG=/^\.?\/?(mod\/[^/]+\/|of2\/|cours\/).+\.(jpe?g|png|webp|gif)(\?.*)?$/i;
+document.addEventListener('error',e=>{ const im=e.target; if(!im||im.tagName!=='IMG'||im.dataset.pf) return;
+  const src=im.getAttribute('src')||''; if(!PROTIMG.test(src)) return; im.dataset.pf='1';
+  protURL(src).then(u=>{ im.src=u; }).catch(()=>{}); },true);
 async function yearKey(y,c,fresh){ c=c||y;                     // une clé de déchiffrement par année
   let k=null; if(!fresh){ try{ k=localStorage.getItem('mt_k'+c); }catch(e){} }
   if(!k){
@@ -2153,7 +2167,8 @@ function pdfDoc(c){ const key=MP()+c; if(!PDFS[key]) PDFS[key]=(async()=>{ const
     if(c==='poche'&&m.benc){ const r=await fetch(MP()+'cours/poche.enc?v='+BUILDV,{cache:'no-cache'}); if(!r.ok) throw new Error('livre '+r.status);
       const raw=B64((await r.text()).trim()); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,m.kc),raw.slice(12));
       return L.getDocument({data:new Uint8Array(pt)}).promise; }
-    return L.getDocument(MP()+'cours/'+c+'.pdf').promise; })().catch(e=>{ delete PDFS[key]; throw e; });
+    try{ return await L.getDocument(MP()+'cours/'+c+'.pdf').promise; }
+    catch(e){ return L.getDocument({data:new Uint8Array(await (await fetch(await protURL(MP()+'cours/'+c+'.pdf'))).arrayBuffer())}).promise; } })().catch(e=>{ delete PDFS[key]; throw e; });
   return PDFS[key]; }
 async function openReader(){ const R=S.rd; try{ const doc=await pdfDoc(R.c); R.n=doc.numPages; R.tgt=R.w&&R.w.length?R.pg:0; layoutReader(); }
   catch(e){ const m=document.getElementById('rdmsg'); if(m) m.innerHTML=R.c==='poche'?'Impossible d’afficher le livre : vérifiez votre connexion puis réessayez.':'Impossible d’afficher le cours ici. <a href="'+clink(R.c)+'" target="_blank" rel="noopener">Ouvrir dans Drive ↗</a> puis allez à la page '+R.pg+'.'; } }
