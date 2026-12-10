@@ -885,6 +885,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .h2i{padding:.55em;min-width:44px;min-height:44px;display:grid;place-items:center}.h2i svg{width:20px;height:20px}
 
 @media(max-width:820px){.hero2{grid-template-columns:1fr;gap:18px}}
+.hero1{grid-template-columns:1fr}
 .hero{display:grid;grid-template-columns:1fr minmax(240px,340px);gap:20px;align-items:center;padding:20px 22px;border-radius:20px;margin-bottom:18px;color:#fff;
   background:linear-gradient(118deg,#221f66 0%,#4a37c4 55%,#e8742a 135%);box-shadow:0 10px 28px rgba(45,42,120,.28)}
 .hero .hk{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a}
@@ -1652,14 +1653,8 @@ function vHome(){
 }
 /* bandeau du haut de l'accueil : examen théorique + compte à rebours + planning */
 function heroHTML(){
-  const P=planOf(), st=planState(); let tot=0, done=0;
-  P.groups.forEach(g=>g.rows.forEach(r=>{ const a=st[g.t+'|'+(r.k||r.n)]||[]; tot+=PLAN_STEPS.length; done+=PLAN_STEPS.filter((_,j)=>a[j]).length; }));
-  const pct=tot?Math.round(done*100/tot):0;
-  return `<div class="card hero2">
-   <div class="h2a"><p class="sec">§clock§ Examen dans</p><div class="cd cdsm" id="cd">${cdHTML()}</div></div>
-   <div class="h2b"><div class="h2r"><div><p class="lbl" style="margin:0">Mon planning</p><span class="muted" style="font-size:.84rem">${done}/${tot} étapes</span></div>
-     <div class="h2p"><span class="h2n">${pct}<small>%</small></span><button class="btn h2i" data-a="nav" data-v="plan" aria-label="Ouvrir le planning" title="Ouvrir le planning">§cal§</button></div></div>
-     <div class="pbar" style="margin:10px 0 0"><i style="width:${pct}%"></i></div></div></div>`;
+  return `<div class="card hero2 hero1">
+   <div class="h2a"><p class="sec">§clock§ Examen dans</p><div class="cd cdsm" id="cd">${cdHTML()}</div></div></div>`;
 }
 function homeSideOld(){
   const P=planOf(), st=planState(); let tot=0, done=0;
@@ -1762,10 +1757,11 @@ function vPlan(){
   const info=r=>{ if(P.fixed) return `<td>${r.ty}</td><td>${esc(r.en)}</td><td>${esc(r.d)}</td>`;
     const c=CR[r.k]; if(!c||!c.tot) return '<td class="muted">—</td>';
     const p=Math.round(c.done*100/c.tot); return `<td><div class="pq"><span>${c.done}/${c.tot}</span><i><b style="width:${p}%"></b></i></div></td>`; };
-  return `${header()}<div class="wrap"><div class="row back"><button class="btn" data-a="home">← Accueil</button><span class="muted" style="font-size:.85rem;margin-left:auto">${done}/${tot} étapes · ${pct} %</span></div>
+  return `${header()}<div class="wrap"><div class="row back"><button class="btn" data-a="home">← Accueil</button></div>
   <div class="card"><p class="sec">§cal§ Planning · ${esc((MOD[CUR]||{}).name||'module')}</p>
-   <p class="muted" style="font-size:.85rem;margin:-4px 0 10px">${P.note} Cochez chaque case une fois la couche, le QCM ou l'ECOS terminé.</p>
-   <div class="pbar"><i style="width:${pct}%"></i></div>
+   <div class="h2r ptop"><div><p class="lbl" style="margin:0">Mon planning</p><span class="muted" style="font-size:.84rem">${done}/${tot} étapes</span></div><span class="h2n">${pct}<small>%</small></span></div>
+   <div class="pbar" style="margin:10px 0 14px"><i style="width:${pct}%"></i></div>
+   <p class="muted" style="font-size:.85rem;margin:0 0 10px">${P.note} Cochez chaque case une fois la couche, le QCM ou l'ECOS terminé.</p>
    <div class="tw"><table class="ptab"><thead><tr>${head}${PLAN_STEPS.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>
    ${P.groups.map(g=>{ const gd=g.rows.reduce((s,r)=>s+PLAN_STEPS.filter((_,j)=>(st[keyOf(g,r)]||[])[j]).length,0), gt=g.rows.length*PLAN_STEPS.length;
      return `<tr class="pgrp"><td colspan="${ncol}">${esc(g.t)} (${g.rows.length}) <span class="pgp">${Math.round(gd*100/gt)} %</span></td></tr>`+g.rows.map(r=>{ const k=keyOf(g,r), a=st[k]||[], all=PLAN_STEPS.every((_,j)=>a[j]);
