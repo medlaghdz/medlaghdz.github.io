@@ -1154,17 +1154,19 @@ let COURSES=[], CN={}, EXAMS=[], EN={}, REALEX=[], CAPS={}, TMPC=[];
 function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q]));
   COURSES=d.courses||[]; CN=Object.fromEntries(COURSES);
   EXAMS=d.exams||[]; EN=Object.fromEntries(EXAMS); REALEX=EXAMS.filter(e=>!e[0].startsWith('blanc'));
+  if(CUR&&Q.length) try{ const c=JSON.parse(localStorage.getItem('ml_cnt')||'{}'); c[CUR]={nq:Q.length,nex:REALEX.length}; localStorage.setItem('ml_cnt',JSON.stringify(c)); }catch(e){}
   CAPS=d.caps||{}; TMPC=d.cards||[]; BOOK=d.book||[]; SIDX=null; IMGD=null; IMGL=false;
   CTXT=[]; for(const [c,L] of Object.entries(d.ctext||{})) for(const [pg,t] of L) CTXT.push({c,pg,t,n:norm(t)}); CTXT_ERR=false; }
 /* ---------- catalogue des modules ---------- */
 const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
- {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:385,nex:7,ntip:185,ncard:0},
+ {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:436,nex:8,ntip:185,ncard:0},
  {id:'endo',y:5,kc:'endo',solo:1,name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:82,ncard:0},
  {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:187,nex:3,ntip:18,ncard:0},
  {id:'ste', y:6,kc:'6',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
+const mcnt=m=>{ try{ const c=JSON.parse(localStorage.getItem('ml_cnt')||'{}')[m.id]; if(c&&c.nq) return {nq:Math.max(c.nq,0),nex:c.nex||m.nex}; }catch(e){} return {nq:m.nq,nex:m.nex}; };
 const MIDS=MODS.map(m=>m.id), MOD=Object.fromEntries(MODS.map(m=>[m.id,m]));
 const YEARS=[...new Set(MODS.map(m=>m.y))].sort();
 /* ouverture des modules décidée dans l'admin : /mods/<id> = false pour fermer ; absent = ouvert */
@@ -1522,21 +1524,21 @@ const TEASE=[];
 function vMods(){
   const ms=MODS.filter(m=>m.y===YEAR&&isOpen(m)&&grantOf(AU.node,m.id)), lock=MODS.filter(m=>m.y===YEAR&&!ms.includes(m));
   return mshell('Vos modules',ord(YEAR)+' année · Faculté de médecine de Laghouat',
-   `<div class="mcards">${ms.map(m=>{ const p=mprog(m.id), pc=m.nq?Math.round(p.n*100/m.nq):0;
+   `<div class="mcards">${ms.map(m=>{ const p=mprog(m.id), pc=mcnt(m).nq?Math.round(p.n*100/mcnt(m).nq):0;
       return `<button class="mcard" data-a="openmod" data-v="${m.id}">
         <div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
-        <div class="mcs">${m.nq} questions · ${m.nex} examens</div>
+        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div>
         <div class="mbar"><i style="width:${pc}%"></i></div>
         <div class="mcp">${p.n?`${p.n} question${p.n>1?'s':''} faites · ${p.n?Math.round(p.ok*100/p.n):0} % de réussite`:'Jamais ouvert'}</div>
         <span class="mgo">${pc?'Reprendre':'Commencer'} §next§</span></button>`; }).join('')}
     ${lock.map(m=>`<div class="mcard off"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)} · ${ord(m.y)} année</span></div>
-        <div class="mcs">${m.nq} questions · ${m.nex} examens</div>
+        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div>
         <div class="mcp">§lock§ ${isOpen(m)?'Non inclus dans votre accès':'Module pas encore ouvert'}</div></div>`).join('')}</div>
     ${(()=>{ const oth=MODS.filter(m=>m.y!==YEAR).concat(TEASE.filter(t=>t.y!==YEAR));
       if(!oth.length) return ''; const ys=[...new Set(oth.map(m=>m.y))].sort();
       return ys.map(y=>`<p class="msec">Aussi sur MedLagh · ${ord(y)} année</p><div class="mcards">${oth.filter(m=>m.y===y).map(m=>MOD[m.id]&&isOpen(m)&&grantOf(AU.node,m.id)?`<button class="mcard" data-a="openmody" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)} · ${ord(m.y)} année</span></div>
-        <div class="mcs">${m.nq} questions · ${m.nex} examens</div><span class="mgo">Ouvrir §next§</span></button>`:`<div class="mcard off"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)} · ${ord(m.y)} année</span></div>
-        <div class="mcs">${m.nq} questions · ${m.nex} examens</div>
+        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div><span class="mgo">Ouvrir §next§</span></button>`:`<div class="mcard off"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)} · ${ord(m.y)} année</span></div>
+        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div>
         <div class="mcp">§lock§ Réservé à la ${ord(m.y)} année</div></div>`).join('')}</div>`).join(''); })()}`,
    AU.acc.length>1?`<button class="lnk" data-a="years">Changer d'année</button>`:'');
 }
@@ -1679,13 +1681,13 @@ function heroHTML(){
   const m=MOD[CUR]||{}, caps=new Set(); let tips=0;
   Q.forEach(q=>{ (q.gimg||[]).forEach(x=>caps.add(x)); (q.timg||[]).forEach(x=>caps.add(x)); if(q.tip&&String(q.tip).trim()) tips++; });
   const D=[['Cours',COURSES.length],['Examens',REALEX.length],['Questions',Q.length],['Captures',caps.size],['Astuces',tips]];
-  const anim=!MSTAT_DONE[CUR]; if(anim){ MSTAT_DONE[CUR]=1; setTimeout(animStats,60); }
+  const anim=!MSTAT_DONE[CUR]; if(anim){ MSTAT_DONE[CUR]=1; setTimeout(animModStats,60); }
   return `<div class="card hero2 hero1">
    <div class="h2a"><div class="cdt"><p class="sec" style="margin:0">§book§ Module de ${esc((m.name||'').replace(/^./,c=>c.toLowerCase()))}</p><span class="cdpill">${esc([(m.sub||'').length<=22?m.sub:'',YEAR?ord(YEAR)+' année':''].filter(Boolean).join(' · '))}</span></div>
    <div class="mst">${D.map(([l,v])=>`<div><b class="${anim?'msn':''}" data-v="${v}">${anim?0:v}</b><span>${l}</span></div>`).join('')}</div></div></div>`;
 }
 const MSTAT_DONE={};
-function animStats(){ const els=[...document.querySelectorAll('.msn')]; if(!els.length) return;
+function animModStats(){ const els=[...document.querySelectorAll('.msn')]; if(!els.length) return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){ els.forEach(e=>{ e.textContent=e.dataset.v; e.classList.remove('msn'); }); return; }
   const t0=performance.now(), T=1400;
   (function f(t){ const p=Math.min(1,(t-t0)/T), e=1-Math.pow(1-p,3);
