@@ -1679,7 +1679,7 @@ function vHome(){
 /* bandeau du haut de l'accueil : examen théorique + compte à rebours + planning */
 function heroHTML(){
   const m=MOD[CUR]||{}, caps=new Set(); let tips=0;
-  Q.forEach(q=>{ (q.gimg||[]).forEach(x=>caps.add(x)); (q.timg||[]).forEach(x=>caps.add(x)); if(q.tip&&String(q.tip).trim()) tips++; });
+  Q.forEach(q=>{ ['o','k','v'].forEach(f=>(q[f]||[]).forEach(x=>caps.add(Array.isArray(x)?x[0]:x))); (q.gimg||[]).forEach(x=>caps.add(x)); (q.timg||[]).forEach(x=>caps.add(x)); if(q.tip&&String(q.tip).trim()) tips++; });
   const D=[['Cours',COURSES.length],['Examens',REALEX.length],['Questions',Q.length],['Captures',caps.size],['Astuces',tips]];
   const anim=!MSTAT_DONE[CUR]; if(anim){ MSTAT_DONE[CUR]=1; setTimeout(animModStats,60); }
   return `<div class="card hero2 hero1">
