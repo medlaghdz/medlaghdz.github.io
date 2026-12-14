@@ -683,7 +683,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .astuce{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--bn);border-radius:12px;padding:11px 14px 12px;background:linear-gradient(180deg,rgba(125,125,190,.075),rgba(125,125,190,.025))}
 .astuce .ah{display:flex;align-items:center;gap:7px;color:var(--bn);font-size:.9rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;margin-bottom:5px}
 .astuce .ah svg{width:17px;height:17px;flex:0 0 auto}
-.astuce .at{font-size:1rem;line-height:1.62}
+.astuce .at{font-size:1rem;line-height:1.62;white-space:pre-line}
 :root[data-theme="dark"] .astuce{background:rgba(255,255,255,.045)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .astuce{background:rgba(255,255,255,.045)}}
 @media(max-width:860px){.astuce{padding:10px 12px}.astuce .at{font-size:.97rem}}
@@ -1182,7 +1182,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261214123000';   // version du build (remplacée à la compilation)
+const BUILDV='20261214123001';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
