@@ -2785,7 +2785,7 @@ function act(a,v,el,ev){
     case 'home': S.view='home'; S.drop=null; render(); scrollTo(0,0); return;
     case 'opt': { const q=cur(); if(showCorr()&&s.ans[q.id]) return; if(s.mode==='exam'&&s.finished) return;
       const sel=s.sel[q.id]=s.sel[q.id]||{ch:[]}; const st=new Set(sel.ch||[]);
-      if(q.type==='multi') st.has(v)?st.delete(v):st.add(v); else { if(st.has(v)) st.clear(); else { st.clear(); st.add(v); } }
+      if(q.type==='multi'||(q.cb&&q.cb.length)) st.has(v)?st.delete(v):st.add(v); else { if(st.has(v)) st.clear(); else { st.clear(); st.add(v); } }
       sel.ch=[...st]; if(s.mode==='exam') delete s.ans[q.id]; save(); render(true); return; }
     case 'mpick': { const q=cur(); if(showCorr()&&s.ans[q.id]) return; const [L,k]=v.split('|'); const sel=s.sel[q.id]=s.sel[q.id]||{m:{}}; sel.m=sel.m||{};
       const multi=Object.values(q.corr).some(x=>x.length>1); let g=new Set(sel.m[L]||[]);
