@@ -148,6 +148,23 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dur button.on{background:var(--orange);border-color:var(--orange);color:#1b1300}
 .go{width:100%;margin-top:16px;border:0;border-radius:14px;padding:.85em;font-weight:900;font-size:1.08rem;color:#fff;background:linear-gradient(90deg,var(--navy2),var(--acc3));box-shadow:0 8px 20px var(--accsh)}
 .go[disabled]{opacity:.5}
+.go.golaunch{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.6em;border-radius:18px;background:linear-gradient(100deg,#4933B5,#7149E8);box-shadow:0 6px 16px rgba(73,51,181,.28),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.14);transition:transform .12s ease,box-shadow .2s ease,filter .2s ease}
+.go.golaunch::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.go.golaunch:not([disabled]):hover{box-shadow:0 8px 22px rgba(113,73,232,.38),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.14);filter:brightness(1.05)}
+.go.golaunch:not([disabled]):hover::after{transform:translateX(120%)}
+.go.golaunch:not([disabled]):active{transform:translateY(2px) scale(.985);box-shadow:0 3px 8px rgba(73,51,181,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.golaunch .gl-play{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:rgba(255,255,255,.18)}
+.golaunch .gl-play .ii{width:.8em;height:.8em;margin-left:.1em;fill:currentColor;vertical-align:0}
+.golaunch .gl-arr{display:inline-flex}
+.golaunch .gl-arr .ii{vertical-align:0}
+.go.golaunch:not([disabled]) .gl-arr{animation:glArr 1.6s ease-in-out infinite}
+@keyframes glArr{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.gl-cover{position:fixed;z-index:9999;background:linear-gradient(100deg,#4933B5,#7149E8);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font-weight:800;font-size:1.02rem;pointer-events:none;transition:top .45s cubic-bezier(.7,0,.2,1),left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),height .45s cubic-bezier(.7,0,.2,1),border-radius .45s ease,opacity .3s ease}
+.gl-cover .gl-msg{opacity:0;transition:opacity .25s ease .3s;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gl-cover.full .gl-msg{opacity:1}
+.gl-cover .gl-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:glSpin .8s linear infinite}
+@keyframes glSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.go.golaunch:not([disabled]) .gl-arr{animation:none}.go.golaunch::after{display:none}}
 .btn{border:0;border-radius:10px;padding:.55em 1em;font-weight:700;display:inline-flex;align-items:center;gap:.45em;justify-content:center;background:var(--surface2);border:1px solid var(--line)}
 .btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.green{background:#2e9d46;color:#fff;border-color:#2e9d46}
@@ -1666,7 +1683,7 @@ function vHome(){
       ?`<div class="seg">${[['annee','§cal§ Par année'],['cours','§book§ Par cours'],['rand','§shuffle§ Aléatoire']].map(([k,n])=>`<button data-a="order" data-v="${k}" class="${S.order===k?'on':''}">${n}</button>`).join('')}</div>`
       :`<div class="seg">${[['exam',"Comme à l'examen"],['cours','§book§ Par cours'],['rand','§shuffle§ Aléatoire']].map(([k,n])=>`<button data-a="eorder" data-v="${k}" class="${S.eorder===k?'on':''}">${n}</button>`).join('')}</div>`}
     <p class="muted hint" style="font-size:.78rem;margin:.4em 0 0">Les questions d'un même cas clinique restent toujours groupées.</p>
-    <button class="go" data-a="go" ${p.length?'':'disabled'}>Commencer · ${p.length} question${p.length>1?'s':''}</button>
+    <button class="go golaunch" data-a="go" ${p.length?'':'disabled'} aria-label="Lancer ma session · ${p.length} question${p.length>1?'s':''}"><span class="gl-play">§play§</span><span class="gl-txt">Lancer ma session</span><span class="gl-arr">§next§</span></button>
    </div>
    <div style="display:flex;flex-direction:column;gap:16px">${last}
     <div class="card"><p class="sec">Révisions rapides</p><div class="tools5">
@@ -2611,6 +2628,19 @@ function paintZone(z){
       const m=document.createElement('mark'); m.className='hl'; m.style.background=c; m.dataset.hk=z.dataset.hk; m.dataset.i=i; t.parentNode.insertBefore(m,t); m.appendChild(t); }
   });
 }
+/* animation « Immersive Launch » du bouton Lancer ma session : purement visuelle, ne retarde pas newSession() */
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.golaunch'); if(!b||b.disabled) return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const r=b.getBoundingClientRect(), c=document.createElement('div'); c.className='gl-cover';
+  Object.assign(c.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+  c.innerHTML='<div class="gl-msg"><div class="gl-spin"></div><div>Préparation de votre session...</div></div>';
+  document.body.appendChild(c); c.getBoundingClientRect();
+  requestAnimationFrame(()=>{ c.classList.add('full'); Object.assign(c.style,{top:'0px',left:'0px',width:'100vw',height:'100vh',borderRadius:'0px'}); });
+  const t0=performance.now(); let gone=false;
+  const out=()=>{ if(gone) return; gone=true; c.style.opacity='0'; setTimeout(()=>c.remove(),320); };
+  (function wait(){ if(gone) return; const el=performance.now()-t0;
+    if(el>=700 && (typeof S==='undefined'||S.view==='quiz'||el>2500)) out(); else requestAnimationFrame(wait); })();
+},true);
 function paintAll(){ document.querySelectorAll('.hlz').forEach(paintZone); document.body.classList.toggle('erasing',S.pen==='erase'); }
 document.addEventListener('selectionchange',()=>{ const s=window.getSelection(); if(s&&!s.isCollapsed&&s.rangeCount&&zoneOf(s.anchorNode)) LASTR=s.getRangeAt(0).cloneRange(); });
 /* double-clic sur un mot : surligne avec la couleur par défaut, ou efface s'il est déjà surligné */
