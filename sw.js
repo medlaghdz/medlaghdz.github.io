@@ -6,7 +6,7 @@ const C='medlagh-v37', KC='mt-keys', KU='/__mt_keys';
 const PROT=/^\/(mod\/[^/]+\/.+|cours\/.+|of2\/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$/;
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',
   pdf:'application/pdf',json:'application/json',mp4:'video/mp4',txt:'text/plain'};
-const KEYN={pharma:'pharma',gygy:'5',pedia:'pedia',endo:'endo',neuro:'neuro',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
+const KEYN={anapath:'anapath',pharma:'pharma',gygy:'5',pedia:'pedia',endo:'endo',neuro:'neuro',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
 const yearOf=p=>{ const m=p.match(/^\/mod\/([^/]+)\//); return (m&&KEYN[m[1]])||'6'; };
 
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./logo-w.webp','./logo-wd.webp']).catch(()=>{}))); });

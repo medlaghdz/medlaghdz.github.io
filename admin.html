@@ -68,11 +68,12 @@ const MODS_A = [
   {id:'pedia', n:'Pédiatrie', s:'Pédiatrie', y:5},
   {id:'neuro', n:'Neuro-sensorielle (UEI 2)', s:'Neuro UEI2', y:3},
   {id:'pharma', n:'Pharmacologie', s:'Pharmaco', y:3},
+  {id:'anapath', n:'Anatomie pathologique', s:'Anapath', y:3},
   {id:'endo', n:'Endocrinologie', s:'Endocrino', y:5, solo:1},
   {id:'ste', n:'Médecine du travail', s:'Méd. travail', y:6},
   {id:'sys', n:'Maladies de système', s:'Mal. système', y:6}
 ];
-const MODL = [['neuro','Neuro-sensorielle (UEI 2) · 3ᵉ année'],['pharma','Pharmacologie · 3ᵉ année'],['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
+const MODL = [['neuro','Neuro-sensorielle (UEI 2) · 3ᵉ année'],['pharma','Pharmacologie · 3ᵉ année'],['anapath','Anatomie pathologique · 3ᵉ année'],['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
 
 const auth=getAuth(initializeApp(CFG));
 const $=s=>document.querySelector(s);
@@ -158,7 +159,7 @@ async function render(u){
      <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
    <div class="card"><h2>Installer la clé d'un nouveau module</h2>
      <p class="sm muted" style="margin-top:0">Collez la clé donnée par Claude. Elle est d'abord testée sur le fichier du module ; si elle l'ouvre, elle est enregistrée dans Firebase (<code>secret/&lt;module&gt;</code>).</p>
-     <div class="row"><select id="nkm" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option><option value="pharma">Pharmacologie 3e année (secret/pharma)</option></select>
+     <div class="row"><select id="nkm" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option><option value="pharma">Pharmacologie 3e année (secret/pharma)</option><option value="anapath">Anatomie pathologique 3e année (secret/anapath)</option></select>
        <input id="nkv" placeholder="Clé (base64)" style="flex:1;min-width:14em;font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)">
        <button class="navy" id="nkgo">Tester et installer</button></div></div>
    <div class="card"><h2>Réparer Médecine du travail</h2>
