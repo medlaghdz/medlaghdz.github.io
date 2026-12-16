@@ -148,7 +148,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dur button.on{background:var(--orange);border-color:var(--orange);color:#1b1300}
 .go{width:100%;margin-top:16px;border:0;border-radius:14px;padding:.85em;font-weight:900;font-size:1.08rem;color:#fff;background:linear-gradient(90deg,var(--navy2),var(--acc3));box-shadow:0 8px 20px var(--accsh)}
 .go[disabled]{opacity:.5}
-.go.golaunch{display:flex;align-items:center;justify-content:center;gap:.7em;border-radius:18px;padding:.6em .85em;color:#fff;background:linear-gradient(100deg,#f59e0b,#fbbf24);box-shadow:0 6px 16px rgba(245,158,11,.3);transition:transform .12s ease,filter .2s ease}
+.go.golaunch{display:flex;align-items:center;justify-content:center;gap:.7em;border-radius:18px;padding:.6em .85em;color:#fff;background:linear-gradient(100deg,#e06a00,#f08c00);box-shadow:0 6px 16px rgba(224,106,0,.3);transition:transform .12s ease,filter .2s ease}
 .go.golaunch:not([disabled]):hover{filter:brightness(1.04)}
 .go.golaunch:not([disabled]):active{transform:translateY(2px) scale(.985)}
 .golaunch .gl-rkw{display:inline-flex}
@@ -156,9 +156,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .golaunch .gl-txt b{font-weight:900;font-size:1.08rem}
 .golaunch .gl-txt small{font-weight:700;font-size:.78rem;opacity:.92}
 .golaunch .gl-arr{display:inline-flex}
-.gl-fly{position:fixed;z-index:9999;color:#f59e0b;pointer-events:none;animation:glFly .85s cubic-bezier(.5,0,.75,0) forwards}
-.gl-fly svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-@keyframes glFly{0%{transform:translate(0,0) rotate(0);opacity:1}15%{transform:translate(-2px,3px) rotate(-4deg)}100%{transform:translate(55vw,-70vh) rotate(8deg) scale(1.6);opacity:0}}
+.gl-cover{position:fixed;z-index:9999;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.7em;color:#fff;border-radius:18px;background:linear-gradient(100deg,#e06a00,#f08c00);pointer-events:none;transform-origin:center;transition:top .45s cubic-bezier(.7,0,.2,1),left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),height .45s cubic-bezier(.7,0,.2,1),border-radius .45s ease,opacity .3s ease}
+.gl-cover.press{animation:glPress .12s ease}
+@keyframes glPress{50%{transform:translateY(2px) scale(.975)}}
+.gl-cover>span{transition:opacity .2s ease}
+.gl-cover.full>span:not(.gl-rkw){opacity:0}
+.gl-cover .gl-rkw{display:inline-flex;animation:glUp .5s cubic-bezier(.5,0,.75,0) .08s forwards}
+@keyframes glUp{0%{transform:translate(0,0)}20%{transform:translate(-1px,2px) rotate(-4deg)}100%{transform:translate(14px,-60px) rotate(6deg);opacity:0}}
 .btn{border:0;border-radius:10px;padding:.55em 1em;font-weight:700;display:inline-flex;align-items:center;gap:.45em;justify-content:center;background:var(--surface2);border:1px solid var(--line)}
 .btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.green{background:#2e9d46;color:#fff;border-color:#2e9d46}
@@ -2622,12 +2626,14 @@ function paintZone(z){
       const m=document.createElement('mark'); m.className='hl'; m.style.background=c; m.dataset.hk=z.dataset.hk; m.dataset.i=i; t.parentNode.insertBefore(m,t); m.appendChild(t); }
   });
 }
-/* fusée du bouton « Lancer ma session » : décolle au clic, purement visuel ; la session s'ouvre immédiatement via data-a="go" */
+/* bouton « Lancer ma session » : s'enfonce, la fusée décolle vers le haut du bouton, puis le bouton s'agrandit jusqu'à tout l'écran ; purement visuel, la session s'ouvre immédiatement via data-a="go" */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.golaunch'); if(!b||b.disabled) return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const rk=b.querySelector('.gl-rk'); if(!rk) return; const r=rk.getBoundingClientRect(), f=document.createElement('div'); f.className='gl-fly';
-  Object.assign(f.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'}); f.innerHTML=rk.outerHTML;
-  document.body.appendChild(f); setTimeout(()=>f.remove(),950);
+  const r=b.getBoundingClientRect(), cs=getComputedStyle(b), c=document.createElement('div'); c.className='gl-cover golaunch press';
+  Object.assign(c.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px',font:cs.font,padding:cs.padding});
+  c.innerHTML=b.innerHTML; document.body.appendChild(c); c.getBoundingClientRect();
+  setTimeout(()=>{ c.classList.add('full'); Object.assign(c.style,{top:'0px',left:'0px',width:'100vw',height:'100vh',borderRadius:'0px'}); },130);
+  setTimeout(()=>{ c.style.opacity='0'; setTimeout(()=>c.remove(),320); },700);
 },true);
 function paintAll(){ document.querySelectorAll('.hlz').forEach(paintZone); document.body.classList.toggle('erasing',S.pen==='erase'); }
 document.addEventListener('selectionchange',()=>{ const s=window.getSelection(); if(s&&!s.isCollapsed&&s.rangeCount&&zoneOf(s.anchorNode)) LASTR=s.getRangeAt(0).cloneRange(); });
