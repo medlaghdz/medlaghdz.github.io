@@ -1092,6 +1092,7 @@ const RES={
   neuro:{drive:{},local:{},auth:{mot:'Dr F. BENMEDIOUNI',par:'Dr F. BENMEDIOUNI',nc:'Pr A. BACHIR CHERIF',alg:'Pr A. TALEB',sensex:'Dr B. BENZIANE',senstr:'Dr B. BENZIANE',coord:'Dr F. BENLABIDI',cut:'Dr F. BENLABIDI',loco:'Dr M. HAMMACHE',cons:'Dr L. BENSAKHRIA',hic:'Dr L. BENSAKHRIA',lcr:'Dr BELAHADJI',enz:'Pr RAAF',img:'Dr BOUDIA',oss:'Dr N. BOUALI'},dauth:'UEI 2 · 3e année',poly:'',polysub:'',pdfs:[]},
   pharma:{drive:{},local:{},auth:{},dauth:'Pharmacologie · 3e année',poly:'',polysub:'',pdfs:[]},
   anapath:{drive:{},local:{},auth:{intro:'Dr A. BENAIDJA',lesions:'Dr A. BENAIDJA',mort:'Dr A. BENAIDJA',metab:'Dr A. BENAIDJA',mec:'Dr A. OGAB',vasc:'Dr A. OGAB',carcino:'Dr A. OGAB'},dauth:'Anatomie pathologique · 3e année',poly:'',polysub:'',pdfs:[]},
+  immuno:{drive:{},local:{},auth:{tech1:'Dr H.M.I. SIGA',tech2:'Dr H.M.I. SIGA',pps:'Dr H.M.I. SIGA',hs1:'Dr H.M.I. SIGA',hs2:'Dr H.M.I. SIGA',hs3:'Dr H.M.I. SIGA',hs4:'Dr H.M.I. SIGA',hla:'Dr H.M.I. SIGA',mai:'Dr H.M.I. SIGA',dip:'Dr H.M.I. SIGA',gamma:'Dr H.M.I. SIGA',thera:'Dr H.M.I. SIGA'},dauth:'Immunologie · 3e année',poly:'',polysub:'',pdfs:[]},
   sys:{drive:{},local:{},auth:{les:'Dr M. HAMMACHE',sapl:'Dr M. HAMMACHE',vasc:'Dr M. HAMMACHE',mai:'Dr M. HAMMACHE',sib:'Dr M. HAMMACHE',sgs:'Dr F. BENLABIDI',amy:'Dr F. BENLABIDI',trt:'Pr B. BENZIANE',rares:'Pr F. BENMEDIOUNI',scs:'Pr F. BENMEDIOUNI',aan:'Pr F. BENMEDIOUNI',behcet:'Dr W. MESMOUS',mainf:'Pr S. CHEMALI'},dauth:'',poly:'',polysub:'',pdfs:[]}
 };
 const R=()=>RES[CUR]||RES.ste;
@@ -1167,6 +1168,7 @@ const MODS=[
  {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:187,nex:3,ntip:18,ncard:0},
  {id:'pharma',y:3,kc:'pharma',name:'Pharmacologie',book:'Pharmaco en bolus',sub:'Pharmacologie générale et SNA · 3e année',nq:130,nex:2,ntip:129,ncard:0},
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
+ {id:'immuno',y:3,kc:'immuno',name:'Immunologie',book:'Immuno en poche',sub:'Immunologie clinique · 3e année',nq:100,nex:3,ntip:55,ncard:0},
  {id:'ste', y:6,kc:'6',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
@@ -2121,7 +2123,7 @@ function snippet(text,w){ const t=String(text).replace(/\*\*|\[\[|\]\]/g,''); co
   for(const x of w){ const nn=norm(sn); let out='', k=0, j; const src=sn; let res=''; let last=0; let idx=nn.indexOf(x);
     if(idx<0) continue; res=''; last=0; while(idx>=0){ res+=esc(src.slice(last,idx))+'<mark class="sm">'+esc(src.slice(idx,idx+x.length))+'</mark>'; last=idx+x.length; idx=nn.indexOf(x,last); } res+=esc(src.slice(last)); h=res; break; }
   return h; }
-const KWS={anapath:['amylose','granulome','infarctus','métaplasie','apoptose','mélanome'],pharma:['cytochrome P450','curare','atropine','bêta-bloquant','DL50','stupéfiants'],neuro:['Babinski','Romberg','Brown-Séquard','Wallenberg','Glasgow','HIC'],endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
+const KWS={immuno:['Coombs','Mancini','Arthus','HLA','Bruton','Waldenström'],anapath:['amylose','granulome','infarctus','métaplasie','apoptose','mélanome'],pharma:['cytochrome P450','curare','atropine','bêta-bloquant','DL50','stupéfiants'],neuro:['Babinski','Romberg','Brown-Séquard','Wallenberg','Glasgow','HIC'],endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
 const kwList=()=>(KWS[CUR]||KWS.ste).join(', ');
 const QL=qid=>QI[qid]?`${QI[qid].label} · Q${QI[qid].n}`:qid;
 function bookSearch(term){ const w=norm(term).split(/\s+/).filter(x=>x.length>1); if(!w.length) return []; return (BOOK||[]).filter(p=>w.every(x=>norm(p.t).includes(x))).map(p=>({p,w})); }
