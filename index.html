@@ -148,16 +148,18 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dur button.on{background:var(--orange);border-color:var(--orange);color:#1b1300}
 .go{width:100%;margin-top:16px;border:0;border-radius:14px;padding:.85em;font-weight:900;font-size:1.08rem;color:#fff;background:linear-gradient(90deg,var(--navy2),var(--acc3));box-shadow:0 8px 20px var(--accsh)}
 .go[disabled]{opacity:.5}
-.go.golaunch{display:flex;align-items:center;justify-content:center;gap:.7em;border-radius:18px;padding:.6em .85em;color:#fff;background:linear-gradient(100deg,#e06a00,#f08c00);box-shadow:0 6px 16px rgba(224,106,0,.3);transition:transform .12s ease,filter .2s ease}
-.go.golaunch:not([disabled]):hover{filter:brightness(1.04)}
-.go.golaunch:not([disabled]):active{transform:translateY(2px) scale(.985)}
-.golaunch .gl-rkw{display:inline-flex}
-.golaunch .gl-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.go.golaunch{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.6em;border-radius:999px;padding:.8em 1.2em;color:#141414;background:#f39c0b;box-shadow:0 5px 0 #c27803,0 8px 18px rgba(0,0,0,.18);transition:transform .12s ease,box-shadow .12s ease,filter .2s ease}
+.go.golaunch::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.go.golaunch:not([disabled]):hover{filter:brightness(1.05)}
+.go.golaunch:not([disabled]):hover::after{transform:translateX(120%)}
+.go.golaunch:not([disabled]):active{transform:translateY(4px);box-shadow:0 1px 0 #c27803,0 3px 8px rgba(0,0,0,.18)}
+.golaunch .gl-txt{display:inline-flex;align-items:baseline;gap:.35em;flex-wrap:wrap;justify-content:center}
 .golaunch .gl-txt b{font-weight:900;font-size:1.08rem}
-.golaunch .gl-txt small{font-weight:700;font-size:.78rem;opacity:.92}
+.golaunch .gl-txt small{font-weight:700;font-size:.9rem}
 .golaunch .gl-arr{display:inline-flex}
-.go.golaunch:not([disabled]):active .gl-rkw{animation:glUp .45s cubic-bezier(.5,0,.75,0) forwards}
-@keyframes glUp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(12px,-40px) rotate(8deg);opacity:0}}
+.go.golaunch:not([disabled]) .gl-arr{animation:glArr 1.4s ease-in-out infinite}
+@keyframes glArr{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.go.golaunch:not([disabled]) .gl-arr{animation:none}.go.golaunch::after{display:none}}
 .btn{border:0;border-radius:10px;padding:.55em 1em;font-weight:700;display:inline-flex;align-items:center;gap:.45em;justify-content:center;background:var(--surface2);border:1px solid var(--line)}
 .btn.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.green{background:#2e9d46;color:#fff;border-color:#2e9d46}
@@ -1676,7 +1678,7 @@ function vHome(){
       ?`<div class="seg">${[['annee','§cal§ Par année'],['cours','§book§ Par cours'],['rand','§shuffle§ Aléatoire']].map(([k,n])=>`<button data-a="order" data-v="${k}" class="${S.order===k?'on':''}">${n}</button>`).join('')}</div>`
       :`<div class="seg">${[['exam',"Comme à l'examen"],['cours','§book§ Par cours'],['rand','§shuffle§ Aléatoire']].map(([k,n])=>`<button data-a="eorder" data-v="${k}" class="${S.eorder===k?'on':''}">${n}</button>`).join('')}</div>`}
     <p class="muted hint" style="font-size:.78rem;margin:.4em 0 0">Les questions d'un même cas clinique restent toujours groupées.</p>
-    <button class="go golaunch" data-a="go" ${p.length?'':'disabled'}><span class="gl-rkw"><svg class="gl-rk" viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"/><path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"/><path d="M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></span><span class="gl-txt"><b>Lancer ma session</b><small>${p.length} question${p.length>1?'s':''}</small></span><span class="gl-arr"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+    <button class="go golaunch" data-a="go" ${p.length?'':'disabled'}><span class="gl-txt"><b>Lancer ma session</b> <small>(${p.length} question${p.length>1?'s':''})</small></span><span class="gl-arr"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
    </div>
    <div style="display:flex;flex-direction:column;gap:16px">${last}
     <div class="card"><p class="sec">Révisions rapides</p><div class="tools5">
