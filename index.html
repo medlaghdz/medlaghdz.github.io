@@ -1196,7 +1196,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261215223000';   // version du build (remplacée à la compilation)
+const BUILDV='20261217103000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1208,7 +1208,7 @@ const grantOf=(j,id)=>{ const m0=MODS.find(x=>x.id===id), now=Date.now(); const 
   const m=MODS.find(x=>x.id===id); return !!(m&&j&&j.acc&&j.acc[m.y]===true); };
 const accOf=j=>YEARS.filter(y=>MODS.some(m=>m.y===y&&grantOf(j,m.id)));   // années où au moins un module est accordé   // load | out | pending | blocked | in | nonet
 const SY={
-  st:'idle', last:LS.get('mt_sync',0), t:null, busy:false,
+  st:'idle', last:LS.get('mt_sync',0), t:null, busy:false, pulled:false,
   on(){ return FB.url.indexOf('__')<0 && FB.url.length>8; },
   ready(){ return this.on() && AU.state==='in' && !!AU.u; },
   b(){ return FB.url.replace(/\/$/,''); },
@@ -1224,23 +1224,23 @@ const SY={
   async push(beacon){
     const o={method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.dump())};
     if(beacon) o.keepalive=true;
-    const r=await fetch(this.b()+'/data/'+AU.u.uid+'.json'+this.q(),o);
+    const r=await fetch(this.b()+'/data/'+AU.u.uid+'.json'+this.q()+(this.q()?'&':'?')+'print=silent',o);
     if(!r.ok) throw new Error('write '+r.status);
     const H=LS.get('mt_hist',{});
-    fetch(this.b()+'/users/'+AU.u.uid+'/seen.json'+this.q(),{method:'PUT',headers:{'Content-Type':'application/json'},
+    fetch(this.b()+'/users/'+AU.u.uid+'/seen.json'+this.q()+(this.q()?'&':'?')+'print=silent',{method:'PUT',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({at:Date.now(),n:Object.keys(H).length,ok:Object.values(H).filter(x=>x&&x.ok).length})}).catch(()=>{});
     this.last=Date.now(); LS.set('mt_sync',this.last);
   },
-  async run(beacon){
+  async run(beacon,force){
     if(!this.ready()||this.busy) return; this.busy=true; this.st='sync'; this.paint();
     if(window.__fbToken){ try{ AU.tok=await window.__fbToken(); }catch(e){} }
-    try{ const ch=await this.pull(); await this.push(beacon); this.st='ok';
+    try{ const ch=(this.pulled&&!force)?false:await this.pull(); this.pulled=true; await this.push(beacon); this.st='ok';
          if(ch&&!beacon){ S.hist=LS.get('mt_hist',{}); S.notes=LS.get('mt_notes',{}); S.hl=LS.get('mt_hl',{});
                           S.fav=new Set(LS.get('mt_fav',[])); S.flk=LS.get('mt_flk',{}); render(true); } }
     catch(e){ this.st='off'; }
     this.busy=false; this.paint();
   },
-  touch(){ if(!this.ready()) return; clearTimeout(this.t); this.st='wait'; this.paint(); this.t=setTimeout(()=>this.run(),4000); },
+  touch(){ if(!this.ready()) return; clearTimeout(this.t); this.st='wait'; this.paint(); this.t=setTimeout(()=>this.run(),60000); },
   flush(){ if(!this.ready()) return; clearTimeout(this.t); this.run(true); },
   paint(){ const e=document.getElementById('syb'); if(!e) return;
     const m={idle:['cloud','Synchronisé'],wait:['cloud','Modifications en attente'],sync:['cloud','Synchronisation…'],
@@ -2693,7 +2693,7 @@ function act(a,v,el,ev){
     case 'selfg': { const s=S.sess, q=cur(), a=s.ans[q.id]; if(!a) return; a.ok=v==='1'; a.self=1; histSet(q.id,a.ok); LS.set('mt_hist',S.hist); play(a.ok?'ok':'ko'); save(); render(true); return; }
     case 'recheck': AU.state='load'; render(); onAuth(AU.u,AU.tok); return;
     case 'account': S.view='account'; S.sbOpen=false; render(); return;
-    case 'syncnow': SY.run().then(()=>{ toast(SY.st==='off'?'Pas de connexion pour l’instant':'✓ Synchronisé'); render(true); }); return;
+    case 'syncnow': SY.run(false,true).then(()=>{ toast(SY.st==='off'?'Pas de connexion pour l’instant':'✓ Synchronisé'); render(true); }); return;
     case 'sound': S.sound=!S.sound; LS.set('mt_sound',S.sound); if(S.sound) play('ok'); render(true); return;
     case 'by': S.by=v; LS.set('mt_by2',v); S.drop=null; render(true); return;
     case 'tile': S.by=v; LS.set('mt_by2',v); S.drop=null; render(true); { const n=document.getElementById('newsess'); if(n) n.scrollIntoView({behavior:'smooth',block:'start'}); } return;
