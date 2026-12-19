@@ -7,7 +7,9 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 <meta name="theme-color" content="#161142"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>MedLagh · Examens</title>
 <link rel="preload" as="image" href="logo-w.webp">
-<style id="ml-intro-css">
+<style id="ml-intro-css">:root{--vh:1vh;--dvh:1dvh;--svh:1svh}
+@media (min-width:1024px) and (pointer:fine){html{zoom:.9}:root{--vh:calc(1vh/.9);--dvh:calc(1dvh/.9);--svh:calc(1svh/.9)}}
+
 /* ===== MedLagh · séquence d'ouverture (≈1,1 s) ===== */
 #ml-intro{--ib:#eef0f7;--ig:#c5a079;--in:#1d1b4f;--eo:cubic-bezier(.16,1,.3,1);--ei:cubic-bezier(.7,0,.84,0);
   position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:var(--ib);
@@ -56,7 +58,7 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 .qedb{float:right;font-size:.8rem;padding:.3em .8em}
 .qupd{font-size:.78rem;color:var(--good);font-weight:700;margin:-4px 0 8px}
 .qed{position:fixed;inset:0;z-index:200;background:#0b0d1fcc;display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
-.qe-box{width:100%;max-width:760px;background:var(--card,#fff);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.qe-box{width:100%;max-width:760px;background:var(--card,#fff);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;max-height:calc(calc(100*var(--vh)) - 32px)}
 .qe-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line,#e2e4ee)}.qe-h .muted{font-size:.85rem;flex:1}
 .qe-b{padding:12px 16px;overflow:auto}
 .qe-f{display:flex;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line,#e2e4ee);flex-wrap:wrap}
@@ -97,7 +99,7 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
   --sel:#3a3112; --selb:#f2b705; --kw:#ff5c86; --bn:#5cb6ff; --vio:#a78bfa; --t1:#5a4512; --t2:#0f4a3a; --t3:#33285e; --t4:#5a2234; --shadow:none; color-scheme:dark;}
 *{box-sizing:border-box}
 html{font-size:clamp(16px,0.45vw + 14px,18.5px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif;line-height:1.45;min-height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif;line-height:1.45;min-height:calc(100*var(--dvh))}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* header */
@@ -175,7 +177,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .qz{display:grid;grid-template-columns:1fr;gap:14px;max-width:1180px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right)) 30px max(12px,env(safe-area-inset-left))}
 @media(min-width:900px){.qz{grid-template-columns:150px 1fr}}
 .side{display:none}
-@media(min-width:900px){.side{display:flex;flex-direction:column;position:sticky;top:66px;height:calc(100dvh - 80px);background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}}
+@media(min-width:900px){.side{display:flex;flex-direction:column;position:sticky;top:66px;height:calc(calc(100*var(--dvh)) - 80px);background:var(--surface);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}}
 .side .lst{flex:1;overflow:auto;padding:4px 0}
 .qn{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;padding:.55em .9em;font-weight:700;color:var(--muted);font-size:.95rem;border-left:3px solid transparent}
 .qn.cur{color:var(--sky);background:var(--surface2);border-left-color:var(--sky)}
@@ -417,7 +419,7 @@ table.st td a:hover{text-decoration:underline}
 .fl-prog{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden;margin:8px 0 14px}
 .fl-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ef4444)}
 .flip{perspective:1400px;max-width:820px;margin:0 auto}
-.fcard{position:relative;height:clamp(360px,64vh,660px);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.fcard{position:relative;height:clamp(360px,calc(64*var(--vh)),660px);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
 .fcard.on{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(22,26,51,.16);display:flex;flex-direction:column;overflow:auto}
 .face.front{background:radial-gradient(500px 220px at 80% -10%,rgba(255,255,255,.25),transparent),linear-gradient(135deg,var(--navy2),var(--acc3));color:#fff;align-items:center;justify-content:center;text-align:center}
@@ -435,9 +437,9 @@ table.st td a:hover{text-decoration:underline}
 .fl-done{text-align:center;padding:40px 10px}
 
 /* barre latérale */
-.lay{display:flex;align-items:flex-start;min-height:calc(100dvh - 54px)}
+.lay{display:flex;align-items:flex-start;min-height:calc(calc(100*var(--dvh)) - 54px)}
 .ct{flex:1;min-width:0}
-.sb{flex:none;width:230px;position:sticky;top:54px;height:calc(100dvh - 54px);overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:10px 0 16px;transition:width .2s;scrollbar-width:thin}
+.sb{flex:none;width:230px;position:sticky;top:54px;height:calc(calc(100*var(--dvh)) - 54px);overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:10px 0 16px;transition:width .2s;scrollbar-width:thin}
 .sb.mini{width:64px}
 .sb .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;padding:.62em 1.1em;font-weight:600;font-size:.93rem;color:var(--muted);text-align:left;position:relative;white-space:nowrap}
 .sb .it:hover{background:var(--surface2);color:var(--ink)}
@@ -450,12 +452,12 @@ table.st td a:hover{text-decoration:underline}
 .sb .sep{height:1px;background:var(--line);margin:8px 14px}
 .scrim{display:none}
 @media(max-width:999px){
- .sb{position:fixed;left:0;top:0;height:100dvh;z-index:50;width:268px;transform:translateX(-102%);transition:transform .22s;box-shadow:0 0 40px rgba(0,0,0,.3);padding-top:max(14px,env(safe-area-inset-top))}
+ .sb{position:fixed;left:0;top:0;height:calc(100*var(--dvh));z-index:50;width:268px;transform:translateX(-102%);transition:transform .22s;box-shadow:0 0 40px rgba(0,0,0,.3);padding-top:max(14px,env(safe-area-inset-top))}
  .sb.mini{width:268px} .sb.mini .it span,.sb.mini .it em,.sb.mini .grp{display:revert} .sb.mini .it{justify-content:flex-start;padding:.62em 1.1em}
  .sb.open{transform:none}
  .scrim.open{display:block;position:fixed;inset:0;z-index:45;background:rgba(5,6,20,.45)}
 }
-.lay.quiz .sb{position:fixed;left:0;top:0;height:100dvh;z-index:50;width:268px;transform:translateX(-102%);transition:transform .22s;box-shadow:0 0 40px rgba(0,0,0,.3)}
+.lay.quiz .sb{position:fixed;left:0;top:0;height:calc(100*var(--dvh));z-index:50;width:268px;transform:translateX(-102%);transition:transform .22s;box-shadow:0 0 40px rgba(0,0,0,.3)}
 .lay.quiz .sb.open{transform:none}
 .lay.quiz .sb.mini .it span,.lay.quiz .sb.mini .it em,.lay.quiz .sb.mini .grp{display:revert} .lay.quiz .sb.mini .it{justify-content:flex-start;padding:.62em 1.1em}
 .lay.quiz .scrim.open{display:block;position:fixed;inset:0;z-index:45;background:rgba(5,6,20,.45)}
@@ -493,8 +495,8 @@ mark.sm{background:#ffe066;color:#111;border-radius:3px;padding:0 2px}
 .hdr .tt span{font-size:.66rem!important;line-height:1.1}
 .hbtn{width:32px!important;height:32px!important;border-radius:9px}
 .hbtn svg{width:18px;height:18px}
-.sb{top:44px;height:calc(100dvh - 44px)} .lay{min-height:calc(100dvh - 44px)}
-@media(min-width:900px){.side{top:56px!important;height:calc(100dvh - 68px)!important}}
+.sb{top:44px;height:calc(calc(100*var(--dvh)) - 44px)} .lay{min-height:calc(calc(100*var(--dvh)) - 44px)}
+@media(min-width:900px){.side{top:56px!important;height:calc(calc(100*var(--dvh)) - 68px)!important}}
 @media(max-width:620px){.hdr .tt b{font-size:.74rem!important;overflow:hidden;text-overflow:ellipsis}.hdr .tt span{font-size:.62rem!important}.hbtn{width:30px!important;height:30px!important}.hdr{gap:6px}}
 /* barrer une proposition */
 .stk{flex:none;align-self:center;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--muted);opacity:.55;margin-left:2px}
@@ -516,8 +518,8 @@ table.t tr:nth-child(even) td:not(:first-child){background:var(--acctint)}
 
 .hdr{transition:transform .25s ease}
 body.hh .hdr{transform:translateY(-110%)}
-body.hh .sb{top:0;height:100dvh}
-@media(min-width:900px){body.hh .side{top:12px!important;height:calc(100dvh - 24px)!important}}
+body.hh .sb{top:0;height:calc(100*var(--dvh))}
+@media(min-width:900px){body.hh .side{top:12px!important;height:calc(calc(100*var(--dvh)) - 24px)!important}}
 .poly summary{list-style:none} .poly summary::-webkit-details-marker{display:none}
 .tools5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 10px 9px;text-align:left;min-width:0}
@@ -545,7 +547,7 @@ mark.rduh{position:absolute;background:rgba(255,230,0,.5);border-radius:2px;mix-
 .rdhlmsg{font-size:.82rem;font-weight:700;color:#8a5a00;background:#fff6d6;border-radius:8px;padding:.3em .7em}
 mark.rdhl{position:absolute;background:rgba(255,214,0,.45);border-radius:3px;mix-blend-mode:multiply;outline:2px solid rgba(245,158,11,.9);pointer-events:none}
 .cres{cursor:pointer} a.btn{text-decoration:none;color:inherit} .cres .ssn{color:var(--ink);font-size:.9rem}
-.qz main{min-height:calc(100dvh + 140px)}
+.qz main{min-height:calc(calc(100*var(--dvh)) + 140px)}
 @media(max-width:440px){.nav{gap:6px}.nav .btn{padding:.55em .65em;font-size:.88rem;white-space:nowrap}}
 .hlbar .sw.def{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--orange)}
 
@@ -585,11 +587,11 @@ mark.rdhl{position:absolute;background:rgba(255,214,0,.45);border-radius:3px;mix
 .hdr{padding-top:8px!important;padding-bottom:8px!important;min-height:54px}
 .hdr .logo{width:36px!important;height:36px!important}
 .hdr .tt b{font-size:1rem!important} .hdr .tt span{font-size:.74rem!important}
-.sb{top:54px;height:calc(100dvh - 54px)} .lay{min-height:calc(100dvh - 54px)}
+.sb{top:54px;height:calc(calc(100*var(--dvh)) - 54px)} .lay{min-height:calc(calc(100*var(--dvh)) - 54px)}
 .hdr{transition:transform .18s ease}
 .why{font-size:1rem}
 .gx{font-size:1.06rem}
-.qz main{min-height:calc(100dvh + 24px)}
+.qz main{min-height:calc(calc(100*var(--dvh)) + 24px)}
 @media(max-width:1100px){
  .casebox{font-size:1.04rem;line-height:1.55}
  .casebox summary{font-size:1.02rem}
@@ -603,7 +605,7 @@ mark.rdhl{position:absolute;background:rgba(255,214,0,.45);border-radius:3px;mix
 @media(max-width:620px){
  .hdr{min-height:52px} .hdr .tt b{font-size:.84rem!important} .hdr .tt span{font-size:.68rem!important}
  .hbtn{width:34px!important;height:34px!important}
- .sb{top:52px;height:calc(100dvh - 52px)}
+ .sb{top:52px;height:calc(calc(100*var(--dvh)) - 52px)}
  .gx{font-size:1.04rem} .why{font-size:1rem} .casebox{font-size:1.02rem}
 }
 
@@ -620,7 +622,7 @@ mark.rdhl{position:absolute;background:rgba(255,214,0,.45);border-radius:3px;mix
 .sct{font-size:2rem;font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--bad)}
 .mdl{position:fixed;inset:0;z-index:80;background:rgba(10,12,30,.55);display:grid;place-items:center;padding:16px}
-.mbox{background:var(--surface);color:var(--ink);border-radius:16px;padding:22px;width:min(100%,460px);max-height:92dvh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox{background:var(--surface);color:var(--ink);border-radius:16px;padding:22px;width:min(100%,460px);max-height:calc(92*var(--dvh));overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .mbox h3{margin:0;font-size:1.3rem}
 .btn.mb{display:block;width:100%;margin:8px 0;text-align:center;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:700}
 .btn.mb small{display:block;font-weight:500;opacity:.75;font-size:.78rem}
@@ -786,13 +788,49 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .welc h3{margin:0 0 8px;font-size:1.25rem}.welc p{margin:0 auto;max-width:440px;opacity:.85;line-height:1.5}
 .welc .go{margin-top:18px}.welc .go.nv{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px}
 .wnote{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff6e5;color:#7a4b00;font-size:.92rem;line-height:1.45}
-.splash{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg,#eef0f7)}
+.splash{min-height:calc(100*var(--dvh));display:grid;place-items:center;padding:24px;background:var(--bg,#eef0f7)}
 .splash .sbox{width:min(100%,420px);text-align:center}.splash .sbox img{width:min(70vw,260px);margin:0 auto 18px;display:block}
 .splash .sbox .gcard{background:var(--surface,#fff);border:1px solid var(--line,#e3e5ef);border-radius:22px;padding:22px}
 .spin{width:34px;height:34px;margin:6px auto;border-radius:50%;border:3px solid rgba(29,27,79,.15);border-top-color:#f39c0b;animation:spn .8s linear infinite}
 @keyframes spn{to{transform:rotate(360deg)}}
+.shopw{max-width:1100px}.hello{font-size:1.55rem;font-weight:900;margin:6px 0 16px;text-align:center;color:var(--ink,#1d1b4f)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.tile{display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08);color:#1d1b4f}
+.tile b{font-size:1.1rem}.tile em{margin-left:auto;font-style:normal;font-size:1.7rem;font-weight:900}
+.tile.t1{background:#fff1d6}.tile.t2{background:#c9f5e4}.tile.t3{background:#e3d9fb}
+@media (max-width:640px){.tiles{grid-template-columns:1fr}.tile{padding:12px 16px}}
+.welc{max-width:760px;margin:0 auto}.wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}.wbtns .go{width:auto;min-width:230px;margin:0}
+.welc .go.nv{margin-top:0}
+.empty{max-width:560px;margin:10px auto;text-align:center;padding:34px 24px;border:1.5px dashed var(--line,#d9dcea);border-radius:20px;background:var(--surface,#fff)}
+.empty .eic{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#f3f4fb;color:#8a8fa8}
+.empty h3{margin:0 0 6px}.empty p{color:var(--muted);margin:0}.empty .go{width:auto;padding-left:2em;padding-right:2em}
+.pill{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:.7em 1.4em;font:inherit;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.pill.or{background:#f39c0b;color:#141414;box-shadow:0 6px 16px rgba(243,156,11,.35)}.pill.nv{background:#1d1b4f;color:#fff}
+.pill.ghost{background:transparent;color:var(--ink,#1d1b4f);border:1.5px solid var(--line,#d9dcea);text-transform:none;letter-spacing:0}
+.abh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.abt{font-size:1.25rem;font-weight:800;margin:18px 0 12px}
+.mine{display:grid;gap:8px;margin-bottom:8px}.mrow{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#eafaf1;color:#146c3b}.mrow b{margin-left:auto;font-weight:700}
+.car{position:relative;max-width:520px;margin:0 auto}
+.slide{position:relative;overflow:hidden;min-height:330px;border-radius:12px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
+ background:radial-gradient(circle at 85% 10%,#6d4bf0 0 18%,transparent 19%),radial-gradient(circle at 0% 80%,#5b3fd6 0 22%,transparent 23%),linear-gradient(135deg,#1d1b4f,#2d2a78 60%,#5b3fd6)}
+.slide.off{filter:grayscale(.6);opacity:.75}
+.slide .sp{position:absolute;left:16px;top:14px;font-weight:600;opacity:.9}
+.slide h3{font-size:2.1rem;margin:0 0 4px;font-weight:900}.slide .sd{margin:0;opacity:.8}.slide .sn{font-weight:800;margin:20px 0 26px}
+.carr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.carr.l{left:8px}.carr.r{right:8px}.carr.r svg{transform:none}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cfa77a;opacity:.5;cursor:pointer;padding:0}.dots button.on{background:#f39c0b;opacity:1}
+.actv{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}@media (max-width:820px){.actv{grid-template-columns:1fr}}
+.actl,.acc{background:var(--surface,#fff);border:1px solid var(--line,#e3e5ef);border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.actl .spec{margin:0 0 12px;font-size:.92rem;line-height:1.5}.actl h2{text-align:center;margin:6px 0 4px;font-size:1.55rem}.actl .prc{text-align:center;font-size:1.7rem;font-weight:900;margin:0}
+.actl .exp{text-align:center;margin:4px 0 14px;font-size:.92rem}.actl .cth{font-size:1.1rem;font-weight:700;margin:14px 0 6px}
+.acch{display:flex;align-items:center;gap:10px;font-size:1.05rem;padding-bottom:12px;border-bottom:1px solid var(--line,#e3e5ef);margin-bottom:12px}.acch svg{color:#f39c0b}
+.acc .paybox{border:1.5px dashed var(--line,#d0d3e2)}
+.go.nv2{background:#1d1b4f!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:8px}
+.ct .go{border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;font-weight:800;padding:.95em 1.2em;background:#1d1b4f;color:#fff;box-shadow:0 6px 16px rgba(29,27,79,.22)}
+.ct .go.or{background:#f39c0b;color:#141414;box-shadow:0 6px 16px rgba(243,156,11,.3)}.ct .go:disabled{opacity:.45;box-shadow:none}
+.trw{max-width:760px;margin:0 auto}
 .tghelp{text-align:center;font-size:14px;margin:14px 0 4px;color:var(--mut,#8a8fa8)}.tghelp a{color:#3b82f6;font-weight:600;text-decoration:underline}
-.pickpage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;
+.pickpage{min-height:calc(100*var(--dvh));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;
  background:radial-gradient(900px 500px at 15% -5%,rgba(94,78,214,.12),transparent 65%),var(--bg)}
 .plaque{width:min(100%,880px);background:var(--surface);border:1px solid var(--line);border-radius:26px;
  padding:38px 30px 26px;box-shadow:0 22px 60px rgba(22,26,51,.12);display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -854,7 +892,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .selfg span{flex:1 1 100%;font-size:.86rem;color:var(--muted)}
 
 /* page d'accueil + connexion */
-.land{min-height:100dvh;display:grid;grid-template-columns:1.1fr .9fr}
+.land{min-height:calc(100*var(--dvh));display:grid;grid-template-columns:1.1fr .9fr}
 .lhero{position:relative;overflow:hidden;display:grid;align-items:center;
  background:#161142;color:#fff;padding:48px 46px}
 .lsky{position:absolute;inset:0;pointer-events:none;
@@ -1037,7 +1075,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .gico{width:58px;height:58px;margin:0 auto 14px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2f5fd0,#13185a)}
 .gate .gog{padding:1.1em 1em!important;font-size:1.12rem!important}
 .gico{width:68px!important;height:68px!important}
-@media(min-width:901px){.lpane{position:sticky;top:0;height:100dvh;min-height:0;align-self:start;overflow-y:auto;overflow-x:hidden}}
+@media(min-width:901px){.lpane{position:sticky;top:0;height:calc(100*var(--dvh));min-height:0;align-self:start;overflow-y:auto;overflow-x:hidden}}
 @media(min-width:901px) and (max-height:860px){.lpane{padding:12px 20px}.gate{padding:22px 38px 18px}.gico{width:50px!important;height:50px!important;margin-bottom:6px;border-radius:14px}.gate h2{font-size:1.5rem;margin-bottom:12px}.gate .fl{margin-bottom:13px}.gate .fl input{padding:.75em .9em}.gate .lgbtn{padding:.85em;margin-top:6px}.gate .lgnew{margin-top:8px}.gate .gor{margin:8px 0 4px}.gate .gog{padding:.85em 1em!important}.gate .gn{margin-top:10px;line-height:1.35}}
 @media(min-width:901px) and (max-height:700px){.gate .gn{display:none}.gate .gerr{min-height:0}}
 .ginst{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:.8em 1em;border-radius:12px;border:1.5px dashed #9fb4e8;background:#f4f8ff;color:#13185a;font:inherit;font-weight:800;cursor:pointer}
@@ -1226,6 +1264,8 @@ const IC={down:'<path d="M6 9l6 6 6-6"/>',
  steth:'<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
  check:'<path d="M20 6 9 17l-5-5"/>', stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
  sparkles:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
  play:'<path d="m6 3 14 9-14 9z"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
  full:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
@@ -1278,7 +1318,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261219235000';   // version du build (remplacée à la compilation)
+const BUILDV='20261220003000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1667,7 +1707,7 @@ function sidebar(){
   const wrong=Object.keys(S.hist).filter(k=>QI[k]&&!S.hist[k].ok).length, nn=Object.keys(S.notes).length;
   return `<nav class="sb ${S.sbOpen?'open':''} ${S.sbMini?'mini':''}" aria-label="Menu principal">
    <div class="sbhead"><img src="${LOGO}" alt="" style="width:34px;height:34px;border-radius:50%;background:#fff"> Menu</div>
-   ${it('nav','home','home','Accueil',v==='home')}
+   ${it('nav','home','home','Accueil',v==='home'||v==='shop')}
    ${it('nav','search','search','Rechercher',v==='search')}
    <span class="ginst-slot gside">${installInner(true)}</span>
    <div class="grp">S'entraîner</div>
@@ -1682,6 +1722,8 @@ function sidebar(){
    ${it('nav','favs','mark','Marquées',false,S.fav.size||'')}
    ${it('noted','','note','Mes notes',v==='notes',nn||'')}
    ${SY.ready()?it('account','','key','Mon accès',v==='account'):''}
+   ${SY.on()&&AU.u?it('shopopen','','card','Abonnement',SHOPV.has(v)&&v!=='shop'&&v!=='empty'):''}
+   ${SY.on()&&AU.u&&AU.state!=='in'?it('signout','','out','Se déconnecter',false):''}
    <div class="grp">Ressources</div>
    ${it('nav','courses','book','Drive promo',v==='courses')}
    ${hasDocs()?it('nav','docs','pdf','Documents PDF',v==='docs'):''}
@@ -2591,7 +2633,7 @@ const TG='https://t.me/+FBd2UbkqAoVhYzdk';
 const PAY={ccp:'0029093144',cle:'16',rip:'00799999002909314416'};
 const PACKS={1:{soon:1},2:{soon:1},3:{price:500,trial:1},4:{soon:1},5:{price:500},6:{price:500}};
 const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');    // fin des packs 2026-2027
-const SHOPV=new Set(['shop','packs','pack','pay','trial','trialok']);
+const SHOPV=new Set(['shop','packs','pack','pay','trial','trialok','empty']);
 let CFGS={open:false};
 const fmtD=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const fmtDT=t=>new Date(t).toLocaleString('fr-FR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -2626,78 +2668,99 @@ function packCard(y){ const P=PACKS[y], ms=packMods(y), e=expY(y), p=payOf(y);
     <div class="mcs">${ms.length} module${ms.length>1?'s':''} · ${nq} questions</div>
     <div class="pkp">${P.price} <small>DA</small></div>${st}
     <span class="mgo">${e?'Voir le pack':'Choisir ce pack'} §next§</span></button>`; }
-function shopFoot(back){ return `<p class="tghelp">En cas de problème, <a href="${TG}" target="_blank" rel="noopener">n'hésitez pas à nous contacter</a>.</p>${back?`<button class="lnk" data-a="${back}">Retour</button>`:''}${AU.state==='in'?`<button class="lnk" data-a="shopquit">Mes modules</button>`:''}<button class="lnk" data-a="signout">Se déconnecter</button>`; }
+function shopFoot(){ return `<p class="tghelp">En cas de problème, <a href="${TG}" target="_blank" rel="noopener">n'hésitez pas à nous contacter</a>.</p>`; }
+const ORD=y=>y===1?'1<sup>ère</sup>':y+'<sup>e</sup>';
+const firstName=()=>((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU.u.name)||'').split(' ')[0];
+function shopNotes(){ const t=trialInfo(), n=[];
+  if(t&&!t.on&&!expY(t.m?t.m.y:0)) n.push(`Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, prenez le pack de votre année.`);
+  for(const y of ALLYEARS){ const p=payOf(y); if(!p||expY(y)) continue;
+    if(p.st==='wait') n.push(`Votre reçu pour le pack ${ORD(y)} année est en cours de vérification. Le pack s'ouvrira dès sa validation, en général sous 24 h.`);
+    if(p.st==='no') n.push(`Votre reçu pour le pack ${ORD(y)} année a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Vous pouvez en envoyer un nouveau.`); }
+  return n.map(x=>`<p class="wnote">${x}</p>`).join(''); }
 function vShop(){
-  const t=trialInfo(), v=S.view;
-  if(v==='pack') return vPack(S.py);
-  if(v==='pay') return vPayP(S.py);
-  if(v==='trial') return vTrial();
+  const v=S.view;
   if(v==='trialok') return vTrialOk();
-  if(v==='shop'&&AU.state==='shop') return vWelcome();
-  const note=t&&!t.on&&!expY(t.m?t.m.y:0)?`<div class="shopnote">Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, choisissez le pack de votre année.</div>`:'';
-  return mshell('Abonnement','Choisissez le pack de votre année',`${note}<div class="mcards">${ALLYEARS.map(packCard).join('')}</div>`,shopFoot(AU.state==='shop'?'shopopen':''));
+  const body=v==='pack'||v==='pay'?vPack(S.py):v==='trial'?vTrial():v==='empty'?vEmpty():v==='packs'||AU.state==='in'?vPacks():vWelcome();
+  const hd=header();
+  return hd+`<div class="lay">${sidebar()}<div class="ct"><div class="wrap shopw">${body}${shopFoot()}</div></div></div>`;
 }
-function vWelcome(){ const t=trialInfo(), pre=((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU.u.name)||'').split(' ')[0];
-  const notes=[];
-  if(t&&!t.on) notes.push(`Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, prenez le pack de votre année.`);
-  for(const y of ALLYEARS){ const p=payOf(y); if(!p) continue;
-    if(p.st==='wait') notes.push(`Votre reçu pour le pack ${ord(y)} année est en cours de vérification. Votre pack s'ouvrira dès sa validation, en général sous 24 h.`);
-    if(p.st==='no') notes.push(`Votre reçu pour le pack ${ord(y)} année a été refusé${p.why?` : ${esc(p.why)}`:''}. Vous pouvez en envoyer un nouveau.`); }
-  return mshell(pre?`Bienvenue, ${esc(pre)}`:'Bienvenue sur MedLagh','Faculté de médecine de Laghouat · 2026-2027',
-   `<div class="welc"><div class="wic">${ico('lock',28)}</div><h3>Vous n'avez pas encore d'abonnement</h3>
-     <p>Achetez le pack de votre année pour ouvrir tous ses modules, ou essayez gratuitement un module de 3<sup>e</sup> année pendant 4 jours.</p>
-     <button class="go or" data-a="packs">Voir les packs disponibles</button>
-     ${t?'':`<button class="go nv" data-a="trialgo">Essayer gratuitement</button>`}</div>
-     ${notes.map(n=>`<p class="wnote">${n}</p>`).join('')}`, shopFoot(''));
-}
+/* accueil d'un étudiant sans abonnement : la plateforme, vide, avec la plaque */
+function vWelcome(){ const t=trialInfo(), pre=firstName();
+  return `<h2 class="hello">Bienvenue${pre?' '+esc(pre):''} 👋</h2>
+   <div class="tiles"><div class="tile t1">${ico('exam',26)}<b>Questions</b><em>0</em></div><div class="tile t2">${ico('layers',26)}<b>Examens</b><em>0</em></div><div class="tile t3">${ico('grid',26)}<b>Modules</b><em>0</em></div></div>
+   <div class="welc"><div class="wic">${ico('lock',28)}</div><h3>Vous n'avez pas encore d'abonnement</h3>
+     <p>Vos modules sont vides pour l'instant. Choisissez le pack de votre année pour les remplir${t?'':`, ou essayez gratuitement un module de 3<sup>e</sup> année pendant 4 jours`}.</p>
+     <div class="wbtns"><button class="go or" data-a="packs">Voir les packs disponibles</button>
+     ${t?'':`<button class="go nv" data-a="trialgo">Essayer gratuitement</button>`}</div></div>
+   ${shopNotes()}`; }
+/* outil vide (étudiant sans abonnement) */
+const TOOLN={home:'Accueil',search:'Rechercher',cours:'Session par cours',plan:'Planning',exam:'Session par examen',flash:'Flashcards',sessions:'Mes sessions',mastery:'Ma maîtrise',wrong:'Mes erreurs',favs:'Marquées',notes:'Mes notes',courses:'Drive promo',docs:'Documents PDF',stats:'Statistiques'};
+function vEmpty(){ return `<h2 class="hello">${esc(TOOLN[S.etool]||'MedLagh')}</h2>
+   <div class="empty"><div class="eic">${ico('layers',30)}</div><h3>Rien à afficher pour l'instant</h3>
+   <p>Cet outil se remplit dès que vous avez un module ouvert.</p><button class="go or" data-a="packs">Voir les packs disponibles</button></div>`; }
+/* abonnement : carrousel des années */
+function vPacks(){ const y=S.cy||3, P=PACKS[y]||{}, ms=packMods(y), e=expY(y), on=!P.soon&&ms.length;
+  const mine=ALLYEARS.filter(x=>expY(x));
+  return `<div class="abh"><h2 class="hello" style="margin:0">Abonnement</h2>${mine.length?`<button class="pill nv" data-a="shopquit">${ico('grid',16)} Mes modules</button>`:''}</div>
+   ${mine.length?`<div class="mine">${mine.map(x=>`<div class="mrow">${ico('check',18)}<span>Pack ${ORD(x)} année</span><b>actif jusqu'au ${fmtD(expY(x))}</b></div>`).join('')}</div>`:''}
+   ${shopNotes()}
+   <p class="abt">Acheter un abonnement</p>
+   <div class="car">
+     <button class="carr l" data-a="cy" data-v="${y===1?6:y-1}" aria-label="Année précédente">${ico('prev',26)}</button>
+     <div class="slide${on?'':' off'}"><span class="sp">Médecine</span>
+       <h3>${ORD(y)} année</h3>
+       <p class="sd">${on?'1 pack est disponible :':'Bientôt disponible'}</p>
+       ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>`:''}
+     </div>
+     <button class="carr r" data-a="cy" data-v="${y===6?1:y+1}" aria-label="Année suivante">${ico('next',26)}</button>
+   </div>
+   <div class="dots">${ALLYEARS.map(x=>`<button class="${x===y?'on':''}" data-a="cy" data-v="${x}" aria-label="${x}e année"></button>`).join('')}</div>`; }
+function cpRow(l,v,k){ return `<div class="payrow"><span>${l}</span><b>${esc(v)}</b><button class="btn sm" data-a="cp" data-v="${esc(k||v)}" aria-label="Copier ${l}">Copier</button></div>`; }
+/* détail d'un pack + paiement, comme « Activer abonnement » */
 function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), t=trialInfo();
-  if(!P.price||!ms.length){ S.view='shop'; return vShop(); }
+  if(!P.price||!ms.length){ S.view='packs'; return vPacks(); }
   const nq=ms.reduce((a,m)=>a+mcnt(m).nq,0), nx=ms.reduce((a,m)=>a+mcnt(m).nex,0);
   const canTrial=P.trial&&!e&&!t;
-  const act=e?`<div class="pkst ok big">§check§ Votre pack est actif jusqu'au ${fmtD(e)}</div><button class="go" data-a="shopquit">Ouvrir mes modules</button>`
-    :p&&p.st==='wait'?`<div class="pkst wt big">§clock§ Reçu envoyé le ${fmtD(p.at)} : en cours de vérification</div><p class="pkn">Votre pack s'ouvrira dès que le paiement sera vérifié, en général sous 24 h.</p>`
-    :`<button class="go pkbuy" data-a="paygo" data-v="${y}">Acheter ce pack · ${P.price} DA</button>
-      ${canTrial?`<button class="btn pktry" data-a="trialgo">${ico('sparkles',18)} Essai gratuit · 4 jours</button>`:''}
+  let right;
+  if(e) right=`<div class="pkst ok big">§check§ Votre pack est actif jusqu'au ${fmtD(e)}</div><button class="go" data-a="shopquit">Ouvrir mes modules</button>`;
+  else if(p&&p.st==='wait') right=`<div class="pkst wt big">§clock§ Reçu envoyé le ${fmtD(p.at)} : en cours de vérification</div><p class="pkn">Votre pack s'ouvrira dès que le paiement sera vérifié, en général sous 24 h.</p>`;
+  else right=`<div class="acc"><div class="acch">${ico('card',22)}<b>Virement par CCP ou BaridiMob</b></div>
+      <div class="accb">
+       <ol class="paysteps"><li><b>1</b><span>Envoyez <b>${P.price} DA</b> par CCP ou par BaridiMob.</span></li>
+        <li><b>2</b><span>Prenez en photo le reçu, ou faites une capture du virement BaridiMob.</span></li>
+        <li><b>3</b><span>Envoyez la photo ici. Votre pack s'ouvre dès la vérification, en général sous 24 h.</span></li></ol>
+       <div class="paybox">${cpRow('CCP',PAY.ccp)}${cpRow('Clé',PAY.cle)}${cpRow('RIP (BaridiMob)',PAY.rip)}</div>
+       ${p&&p.st==='no'?`<div class="shopnote bad">Votre dernier reçu a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Envoyez-en un nouveau.</div>`:''}
+       <label class="rcp${S.rimg?' has':''}" for="rcf">${S.rimg?`<img src="${S.rimg}" alt="Reçu choisi">`:`<span>${ico('clip',26)}</span><b>Cliquez ici pour ajouter votre reçu</b><small>JPG ou PNG, depuis la galerie ou l'appareil photo</small>`}</label>
+       <input type="file" id="rcf" accept="image/*" hidden>
+       ${S.rimg?`<button class="lnk" data-a="rclear">Choisir une autre photo</button>`:''}
+       <p class="gerr" id="payerr" role="alert">${esc(S.payerr||'')}</p>
+       <button class="go or" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div></div>
+      ${canTrial?`<button class="go nv2" data-a="trialgo">${ico('sparkles',18)} Essai gratuit · 4 jours</button>`:''}
       ${P.trial&&t&&t.on?`<p class="pkn">Essai en cours : <b>${esc(t.m?t.m.name:'')}</b>, il reste ${left(t.end)}.</p>`:''}`;
-  return mshell(`Pack ${ord(y)} année`,'Faculté de médecine de Laghouat · 2026-2027',
-   `<div class="pkbox"><div class="pkp big">${P.price} <small>DA</small></div><p class="pkexp">Valable jusqu'au ${fmtD(PACK_END)}</p>
-     <ul class="pkl"><li>§check§ ${ms.length} module${ms.length>1?'s':''}</li><li>§check§ ${nx} examens corrigés</li><li>§check§ ${nq} questions expliquées avec les cours</li></ul>
-     <p class="msec" style="margin:14px 0 8px">Contenu du pack</p>
+  return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
+   <div class="actv"><div class="actl">
+     <p class="spec">Spécialité : Médecine<br>Année universitaire : ${ORD(y)} année</p>
+     <h2>Pack Laghouat ${ORD(y)} année 2027</h2><p class="prc">${P.price} DZD</p><p class="exp">Expire le ${fmtD(PACK_END)}</p>
+     <p class="cth">Contenu du pack :</p>
+     <ul class="pkl"><li>§check§ ${ms.length} module${ms.length>1?'s':''}</li><li>§check§ ${nx} examens</li><li>§check§ ${nq} questions classées</li></ul>
+     <p class="cth">Détail :</p>
      <ul class="pkl pkm">${ms.map(m=>`<li>§check§ <span><b>${esc(m.name)}</b><small>${mcnt(m).nq} questions · ${mcnt(m).nex} examens</small></span></li>`).join('')}</ul>
-     ${p&&p.st==='no'?`<div class="shopnote bad">Votre dernier reçu a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Vous pouvez en envoyer un nouveau.</div>`:''}
-     ${act}</div>`, shopFoot('packs'));
-}
-function cpRow(l,v,k){ return `<div class="payrow"><span>${l}</span><b>${esc(v)}</b><button class="btn sm" data-a="cp" data-v="${esc(k||v)}" aria-label="Copier ${l}">Copier</button></div>`; }
-function vPayP(y){ const P=PACKS[y]||{}, p=payOf(y);
-  if(!P.price||expY(y)||(p&&p.st==='wait')){ S.view='pack'; return vPack(y); }
-  const code=pcode(AU.u&&AU.u.uid);
-  return mshell(`Paiement · Pack ${ord(y)} année`,`${P.price} DA · valable jusqu'au ${fmtD(PACK_END)}`,
-   `<div class="pkbox">
-     <ol class="paysteps"><li><b>1</b><span>Envoyez <b>${P.price} DA</b> par CCP (bureau de poste) ou par BaridiMob.</span></li>
-       <li><b>2</b><span>Prenez en photo le reçu, ou faites une capture d'écran du virement BaridiMob.</span></li>
-       <li><b>3</b><span>Envoyez la photo ici. Votre pack s'ouvre dès que le paiement est vérifié, en général sous 24 h.</span></li></ol>
-     <div class="paybox"><p class="msec" style="margin:0 0 8px">Virement par CCP ou BaridiMob</p>
-       ${cpRow('CCP',PAY.ccp)}${cpRow('Clé',PAY.cle)}${cpRow('RIP (BaridiMob)',PAY.rip)}</div>
-     <label class="rcp${S.rimg?' has':''}" for="rcf">${S.rimg?`<img src="${S.rimg}" alt="Reçu choisi">`:`<span>${ico('clip',26)}</span><b>Choisir la photo du reçu</b><small>JPG ou PNG, depuis la galerie ou l'appareil photo</small>`}</label>
-     <input type="file" id="rcf" accept="image/*" hidden>
-     ${S.rimg?`<button class="lnk" data-a="rclear">Choisir une autre photo</button>`:''}
-     <p class="gerr" id="payerr" role="alert">${esc(S.payerr||'')}</p>
-     <button class="go or" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div>`, shopFoot('pack'));
-}
+   </div><div class="actr">${right}</div></div>`; }
 function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y].trial&&isOpen(m));
   let body;
   if(t) body=`<div class="shopnote">Vous avez déjà utilisé votre essai gratuit (<b>${esc(t.m?t.m.name:t.mod)}</b>${t.on?`, il reste ${left(t.end)}`:`, terminé le ${fmtD(t.end)}`}). Un seul essai par compte.</div>`;
   else if(!CFGS.open) body=`<div class="shopnote">Les essais gratuits sont fermés pour le moment. Vous pouvez acheter le pack directement.</div>`;
   else if(AU.u&&!AU.u.ev) body=`<div class="shopnote">Pour activer l'essai, confirmez d'abord votre adresse e-mail : un lien a été envoyé à <b>${esc(AU.u.email)}</b> (regardez aussi dans les spams).</div>
      <p class="gerr" id="everr" role="alert">${esc(S.everr||'')}</p>
-     <button class="go" data-a="evdone">J'ai confirmé mon e-mail</button><button class="btn" style="width:100%;margin-top:8px" data-a="evsend">Renvoyer l'e-mail</button>`;
-  else body=`<p class="pkn" style="text-align:center;margin:0 0 4px">Choisissez <b>un seul module</b>. Il s'ouvre tout de suite, pendant <b>4 jours</b>. Vous ne pourrez pas changer de module ensuite.</p>
+     <div class="wbtns"><button class="go" data-a="evdone">J'ai confirmé mon e-mail</button><button class="go or" data-a="evsend">Renvoyer l'e-mail</button></div>`;
+  else body=`<p class="pkn">Choisissez <b>un seul module</b>. Il s'ouvre tout de suite, pendant <b>4 jours</b>. Vous ne pourrez pas changer de module ensuite.</p>
      <div class="mcards">${ms.map(m=>`<button class="mcard${S.tsel===m.id?' sel':''}" data-a="tsel" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
      <p class="gerr" id="trerr" role="alert">${esc(S.trerr||'')}</p>
-     <button class="go" data-a="trialok" ${S.tsel&&!S.trbusy?'':'disabled'}>${S.trbusy?'Activation…':S.tsel?`Activer l'essai : ${esc(MOD[S.tsel].name)}`:'Choisissez un module'}</button>`;
-  return mshell('Essai gratuit','4 jours · un seul module · 3ᵉ année',`<div class="pkbox wide">${body}</div>`,shopFoot('pack'));
-}
+     <button class="go or" data-a="trialok" ${S.tsel&&!S.trbusy?'':'disabled'}>${S.trbusy?'Activation…':S.tsel?`Activer l'essai : ${esc(MOD[S.tsel].name)}`:'Choisissez un module'}</button>`;
+  return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
+   <h2 class="hello">Essai gratuit · 4 jours</h2><p class="pkn" style="margin-top:-6px">Un seul module de 3<sup>e</sup> année, un seul essai par compte.</p><div class="trw">${body}</div>`; }
 function vTrialOk(){ const t=trialInfo();
   return `<div class="celeb"><div class="celc">${confetti()}<svg class="cchk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
     <h2>Essai activé</h2><p><b>${esc(t&&t.m?t.m.name:'')}</b> est ouvert pendant 4 jours,<br>jusqu'au ${t?fmtDT(t.end):''}.</p>
@@ -2720,12 +2783,13 @@ function showCeleb(){ if(AU.state!=='in'||!AU.u||document.getElementById('celeb'
   if(!y) return; const d=document.createElement('div'); d.innerHTML=celebHTML(y); document.body.appendChild(d.firstElementChild); }
 async function shopAct(a,v){
   switch(a){
-    case 'pack': S.py=+v; S.view='pack'; S.payerr=''; render(); scrollTo(0,0); return true;
+    case 'pack': S.py=+v; S.cy=+v; S.view='pack'; S.rimg=null; S.payerr=''; render(); scrollTo(0,0); return true;
     case 'shop': S.view='shop'; render(); scrollTo(0,0); return true;
-    case 'packs': S.view='packs'; render(); scrollTo(0,0); return true;
-    case 'shopopen': S.view=AU.state==='shop'?'shop':'packs'; render(); scrollTo(0,0); return true;
+    case 'packs': S.view='packs'; S.sbOpen=false; render(); scrollTo(0,0); return true;
+    case 'cy': S.cy=+v; render(true); return true;
+    case 'shopopen': S.sbOpen=false; S.view='packs'; render(); scrollTo(0,0); return true;
     case 'shopquit': S.view=AU.acc.length>1&&!YEAR?'years':'mods'; if(!YEAR&&AU.acc.length===1) YEAR=AU.acc[0]; render(); scrollTo(0,0); return true;
-    case 'paygo': S.py=+v; S.view='pay'; S.rimg=null; S.payerr=''; render(); scrollTo(0,0); return true;
+    case 'paygo': S.py=+v; S.view='pack'; S.rimg=null; S.payerr=''; render(); scrollTo(0,0); return true;
     case 'rclear': S.rimg=null; render(); return true;
     case 'cp': try{ await navigator.clipboard.writeText(v); toast('✓ Copié : '+v); }catch(e){ toast(v); } return true;
     case 'paysend': { const y=+v; if(!S.rimg||S.paybusy) return true; S.paybusy=true; S.payerr=''; render();
@@ -2810,7 +2874,7 @@ function vAccount(){
 function render(keep){
   { const cc=document.getElementById('calc'); if(cc&&S.view!=='quiz') cc.classList.remove('show'); }
   if(AU.state==='shop'&&!SHOPV.has(S.view)) S.view='shop';
-  if(SY.on()&&(AU.state==='in'||AU.state==='shop')&&SHOPV.has(S.view)){ $.innerHTML=vShop().replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:''); afterShop(); return; }
+  if(SY.on()&&(AU.state==='in'||AU.state==='shop')&&SHOPV.has(S.view)){ const _y=scrollY; $.innerHTML=vShop().replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg class="ii" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:''); afterShop(); if(keep) scrollTo(0,_y); return; }
   if(SY.on()&&AU.state!=='in'){ $.innerHTML=vGate().replace(/§(\w+)§/g,(m,k)=>IC[k]?`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`:''); requestAnimationFrame(animStats); return; }
   if(S.view==='years'||S.view==='mods'||S.view==='loading'){
     $.innerHTML=(S.view==='years'?vYears():S.view==='mods'?vMods():vLoading())
@@ -2899,8 +2963,9 @@ let LY=0; window.addEventListener('scroll',()=>{ const y=scrollY, b=document.bod
 window.addEventListener('popstate',()=>{ if(S.zoom){ S.zoom=null; render(true); } });
 function go(i){ const s=S.sess; s.i=Math.max(0,Math.min(s.ids.length-1,i)); s.qstart=Date.now(); S.open=new Set(); S.caseQ={}; S.shownote=false; save(); render(); focusQ(); }
 function focusQ(){ const c=document.querySelector('.qz main > .card'); if(!c){ scrollTo(0,0); return; } const y=c.getBoundingClientRect().top+scrollY-8; if(y>40){ document.body.classList.add('hh'); scrollTo(0,y); LY=scrollY; } else scrollTo(0,0); }
-const SHOPA=new Set(['pack','packs','shop','shopopen','shopquit','paygo','rclear','cp','paysend','trialgo','tsel','trialok','trialenter','evsend','evdone','celok']);
+const SHOPA=new Set(['pack','packs','cy','shop','shopopen','shopquit','paygo','rclear','cp','paysend','trialgo','tsel','trialok','trialenter','evsend','evdone','celok']);
 function act(a,v,el,ev){
+  if(AU.state==='shop'&&(a==='nav'||a==='noted'||a==='home'||a==='mods')){ S.sbOpen=false; S.view=a==='nav'&&v==='home'||a==='home'?'shop':'empty'; S.etool=a==='noted'?'notes':v; render(); scrollTo(0,0); return; }
   if(SHOPA.has(a)){ shopAct(a,v); return; }
   const s=S.sess;
   switch(a){
