@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration — MedLagh</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#eef0f7;--surface:#fff;--surface2:#f4f5fb;--ink:#161a33;--muted:#5f6584;--line:#dfe2ee;
+ --navy:#1d1b4f;--navy2:#2d2a78;--orange:#f59e0b;--orange2:#c77700;--good:#1f8b3a;--bad:#d32f2f;--shadow:0 2px 6px rgba(22,26,51,.06),0 10px 24px rgba(22,26,51,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0e1c;--surface:#161a31;--surface2:#1d2240;--ink:#eceefe;--muted:#a2a8cc;--line:#2b3157;--navy:#120f3a;--navy2:#3a35a0;--orange2:#ffb444;--good:#3ecf6b;--bad:#ff6b6b;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,-apple-system,sans-serif;line-height:1.45}
+.hdr{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hdr b{font-weight:900;flex:1}.hdr .who{font-size:.78rem;color:#c9c6ff;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr button{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 80px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:.5em .9em;font-weight:700;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.ok{background:var(--good);border-color:var(--good);color:#fff}.no{color:var(--bad)}.navy{background:var(--navy2);border-color:var(--navy2);color:#fff}
+input,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:.55em .8em;background:var(--surface2);color:var(--ink);outline:none;width:100%}
+.muted{color:var(--muted)}.sm{font-size:.84rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats div{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.6rem;font-weight:900;line-height:1.1}.stats span{font-size:.76rem;color:var(--muted)}
+.stats .hot{background:rgba(245,158,11,.16)}
+.sw{position:relative;width:48px;height:27px;border-radius:99px;background:#c6c9d6;border:0;padding:0;flex:none}
+.sw.on{background:var(--good)}.sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.15s}.sw.on i{left:24px}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.swrow:last-child{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:.12em .6em;font-size:.74rem;font-weight:800}
+.p-ok{background:rgba(31,139,58,.14);color:var(--good)}.p-wt{background:rgba(245,158,11,.18);color:var(--orange2)}.p-no{background:rgba(211,47,47,.12);color:var(--bad)}
+.req{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--surface2)}
+.req .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.req .nm{font-weight:900}.req .code{font-family:ui-monospace,monospace;font-weight:800}
+.req img{display:block;max-width:100%;max-height:70vh;border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+.req .acts{display:flex;gap:8px;margin-top:10px}.req .acts button{flex:1;padding:.75em}
+.stu{border-bottom:1px solid var(--line);padding:12px 0}.stu:last-child{border-bottom:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border-radius:9px;padding:.34em .65em;font-size:.8rem;font-weight:800;white-space:nowrap}
+.chip.on{background:var(--good);border-color:var(--good);color:#fff}
+.warn{background:rgba(245,158,11,.14);border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
+.center{min-height:70vh;display:grid;place-items:center;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#161a33;color:#fff;padding:.7em 1.1em;border-radius:12px;font-weight:700;font-size:.9rem;transition:.25s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--muted);font-size:.9rem;margin:4px 0}
+</style></head><body>
+<div class="hdr"><b>MedLagh · Administration</b><span class="who" id="who"></span><button id="rf" hidden>Actualiser</button><button id="out" hidden>Sortir</button></div>
+<div class="wrap" id="app"><div class="center"><div>
+  <h2 style="justify-content:center">Administration</h2>
+  <p class="muted sm">Connectez-vous avec le compte Google administrateur.</p>
+  <button class="navy" id="in">Se connecter avec Google</button>
+</div></div></div>
+<div id="toast"></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const CFG={apiKey:'AIzaSyCWcePXd3noM9gcT7W60yU1_PcAAvBgH5Y',authDomain:'medlagh-v2.firebaseapp.com',projectId:'medlagh-v2'};
+const DB='https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app';
+const ADMIN='zakariababaaissa@gmail.com';
+const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');
+const YRS=[3,5,6];
+const MODS=[['neuro','Neuro-sensorielle (UEI 2)',3],['pharma','Pharmacologie',3],['anapath','Anatomie pathologique',3],['immuno','Immunologie',3],
+  ['gygy','Gynécologie-Obstétrique',5],['pedia','Pédiatrie',5],['endo','Endocrinologie',5],['ste','Médecine du travail',6],['sys','Maladies de système',6]];
+const MN=Object.fromEntries(MODS.map(m=>[m[0],m[1]]));
+const TRIAL_MS=4*86400000;
+const REFUS=['Reçu illisible','Montant incorrect','Reçu déjà utilisé','Paiement introuvable sur le compte CCP'];
+const auth=getAuth(initializeApp(CFG));
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',3200)};
+const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const fd=t=>t?new Date(t).toLocaleDateString('fr-FR'):'—';
+const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
+const ago=t=>{ if(!t) return 'jamais'; const d=(Date.now()-t)/86400000; return d<1/24?'à l\'instant':d<1?Math.floor(d*24)+' h':d<2?'hier':Math.floor(d)+' j'; };
+function pcode(uid){ let h=2166136261; for(const c of uid||'') h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<5;i++){ s+=A[h%31]; h=Math.floor(h/31); } return 'ML-'+s; }
+let TOK=null, U={}, CF={}, MS={}, Q='', OPEN=new Set(), IMG={};
+async function api(path,method,body){
+  TOK=await auth.currentUser.getIdToken();
+  const o={method:method||'GET'}; if(body!==undefined){ o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(body); }
+  const r=await fetch(DB+path+'.json?auth='+TOK,o);
+  if(!r.ok) throw new Error(r.status===401||r.status===403?'Accès refusé : règles Firebase non installées, ou compte non administrateur.':'Erreur '+r.status);
+  return r.json(); }
+onAuthStateChanged(auth,async u=>{
+  if(!u) return;
+  $('#who').textContent=u.email; $('#out').hidden=false; $('#rf').hidden=false;
+  if((u.email||'').toLowerCase()!==ADMIN){ $('#app').innerHTML=`<div class="warn">Ce compte (${esc(u.email)}) n'est pas administrateur.</div>`; return; }
+  load();
+});
+$('#in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>toast(e.message));
+$('#out').onclick=()=>signOut(auth).then(()=>location.reload());
+$('#rf').onclick=()=>load();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&auth.currentUser) load(true); });
+async function load(quiet){
+  try{ [U,CF,MS]=await Promise.all([api('/users'),api('/cfg'),api('/mods')]); U=U||{}; CF=CF||{}; MS=MS||{}; draw(); if(!quiet) toast('✓ À jour'); }
+  catch(e){ $('#app').innerHTML=`<div class="warn"><b>${esc(e.message)}</b></div>`; }
+}
+const L=()=>Object.entries(U).map(([uid,v])=>({uid,v,p:v.profile||{},code:pcode(uid)}));
+const expA=(v,y)=>{ const e=v&&v.exp&&v.exp[y]; return typeof e==='number'&&e>Date.now()?e:null; };
+const trA=v=>{ const t=v&&v.trial; if(!t||typeof t.at!=='number') return null; return {mod:t.mod,end:t.at+TRIAL_MS,on:t.at+TRIAL_MS>Date.now()}; };
+function draw(){
+  const all=L(), now=Date.now();
+  const reqs=[]; all.forEach(x=>{ for(const [k,p] of Object.entries(x.v.pay||{})) if(p&&p.st==='wait') reqs.push({x,y:+k.slice(1),p}); });
+  reqs.sort((a,b)=>(a.p.at||0)-(b.p.at||0));
+  const trials=all.filter(x=>{ const t=trA(x.v); return t&&t.on; }).length;
+  const paid=y=>all.filter(x=>expA(x.v,y)).length;
+  const active=all.filter(x=>x.v.seen&&now-x.v.seen.at<7*86400000).length;
+  const q=Q.trim().toLowerCase();
+  const list=all.filter(x=>!q||[x.p.name,x.p.email,x.p.user,x.code].some(s=>(s||'').toLowerCase().includes(q)))
+    .sort((a,b)=>((b.v.seen&&b.v.seen.at)||b.p.at||0)-((a.v.seen&&a.v.seen.at)||a.p.at||0)).slice(0,q?200:60);
+  $('#app').innerHTML=`
+  <div class="card"><div class="stats">
+    <div class="${reqs.length?'hot':''}"><b>${reqs.length}</b><span>reçus à vérifier</span></div>
+    <div><b>${all.length}</b><span>inscrits</span></div>
+    <div><b>${trials}</b><span>essais en cours</span></div>
+    ${YRS.map(y=>`<div><b>${paid(y)}</b><span>pack ${y}ᵉ année</span></div>`).join('')}
+    <div><b>${active}</b><span>actifs (7 jours)</span></div></div></div>
+  <div class="card"><div class="swrow"><div><b>Essais gratuits ouverts</b><div class="sm muted">Fermez quand vous atteignez votre limite. Les achats restent toujours possibles.</div></div>
+    <button class="sw ${CF.open===true?'on':''}" data-open aria-label="Ouvrir ou fermer les essais"><i></i></button></div></div>
+  <div class="card"><h2>Reçus à vérifier ${reqs.length?`<span class="pill p-wt">${reqs.length}</span>`:''}</h2>
+    ${reqs.length?reqs.map(({x,y,p})=>{ const id=x.uid+'|'+y;
+      return `<div class="req"><div class="top"><div><div class="nm">${esc(x.p.name||x.p.email||'—')}</div><div class="sm muted">${esc(x.p.email)}</div></div>
+        <div style="text-align:right"><div><b>Pack ${y}ᵉ année</b> · ${p.amt||'?'} DA</div><div class="sm muted">envoyé ${fdt(p.at)} · <span class="code">${esc(p.code||x.code)}</span></div></div></div>
+        ${OPEN.has(id)?(IMG[id]?`<img src="${IMG[id]}" alt="Reçu">`:'<p class="sm muted">Chargement du reçu…</p>'):''}
+        <div class="acts"><button data-see="${id}">${OPEN.has(id)?'Masquer':'Voir le reçu'}</button>
+          <button class="ok" data-acc="${id}">Accepter</button><button class="no" data-ref="${id}">Refuser</button></div></div>`; }).join('')
+      :'<p class="empty">Aucun reçu en attente.</p>'}</div>
+  <div class="card"><h2>Étudiants</h2>
+    <input id="q" placeholder="Rechercher : nom, e-mail ou code ML-…" value="${esc(Q)}">
+    <div style="margin-top:6px">${list.map(x=>{ const t=trA(x.v), bl=x.v.blocked===true;
+      return `<div class="stu"><div class="row" style="justify-content:space-between"><div><b>${esc(x.p.name||'—')}</b> ${bl?'<span class="pill p-no">bloqué</span>':''}
+          <div class="sm muted">${esc(x.p.email)} · <span class="code">${x.code}</span> · vu ${ago(x.v.seen&&x.v.seen.at)}${x.v.seen&&x.v.seen.n?` · ${x.v.seen.n} QCM faits`:''}</div></div></div>
+        <div class="chips">${YRS.map(y=>{ const e=expA(x.v,y), p=x.v.pay&&x.v.pay['y'+y];
+          return `<button class="chip ${e?'on':''}" data-pk="${x.uid}|${y}" title="${e?'Retirer':'Donner'} le pack ${y}ᵉ année">${y}ᵉ ${e?'→ '+fd(e):p&&p.st==='no'?': refusé':p&&p.st==='wait'?': en attente':': —'}</button>`; }).join('')}
+          ${t?`<button class="chip ${t.on?'on':''}" data-rt="${x.uid}" title="Réinitialiser l'essai (l'étudiant pourra en refaire un)">Essai ${esc(MN[t.mod]||t.mod)} : ${t.on?'fin '+fdt(t.end):'terminé'} ✕</button>`:'<span class="chip muted">pas d\'essai</span>'}
+          <button class="chip ${bl?'no':''}" data-bl="${x.uid}">${bl?'Débloquer':'Bloquer'}</button></div></div>`; }).join('')||'<p class="empty">Personne.</p>'}</div>
+    ${!q&&all.length>60?`<p class="sm muted">60 plus récents affichés : utilisez la recherche pour les autres.</p>`:''}</div>
+  <div class="card"><h2>Modules visibles</h2><p class="sm muted" style="margin-top:0">Un module fermé n'apparaît à personne (par exemple pendant une mise à jour).</p>
+    ${MODS.map(([id,n,y])=>{ const on=MS[id]!==false; return `<div class="swrow"><div><b>${n}</b> <span class="sm muted">${y}ᵉ année</span></div><button class="sw ${on?'on':''}" data-mod="${id}" aria-label="${on?'Fermer':'Ouvrir'} ${n}"><i></i></button></div>`; }).join('')}</div>`;
+  $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Clés des modules</h2>
+    <p class="sm muted" style="margin-top:0">Pour ajouter ou corriger un module dans une nouvelle discussion avec Claude : téléchargez les clés et joignez le fichier à la discussion. Ne les publiez jamais ailleurs.</p>
+    <div class="row"><button id="kdl">Télécharger les clés</button></div>
+    <p class="sm muted" style="margin:14px 0 6px">Installer la clé d'un nouveau module (fichier <code>cles-…json</code> donné par Claude) :</p>
+    <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div></div>`);
+  $('#kdl').onclick=async()=>{ try{ const k=await api('/secret'); const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(k||{},null,1)],{type:'application/json'})); a.download='cles-medlagh.json'; a.click(); }catch(e){ toast(e.message); } };
+  $('#kgo').onclick=async()=>{ const f=$('#kup').files[0]; if(!f) return toast('Choisissez le fichier de clés');
+    try{ const o=JSON.parse(await f.text()); const ks=Object.entries(o).filter(([k,v])=>/^t?[a-z0-9]{1,16}$/.test(k)&&typeof v==='string'&&v.length===44);
+      if(!ks.length) throw new Error('Aucune clé valide dans ce fichier');
+      const cur=(await api('/secret'))||{}; const rep=ks.filter(([k,v])=>cur[k]&&cur[k]!==v).map(([k])=>k);
+      if(!confirm(`Installer ${ks.length} clé(s) : ${ks.map(x=>x[0]).join(', ')} ?${rep.length?`\n\nAttention : ${rep.join(', ')} remplace(nt) une clé existante.`:''}`)) return;
+      for(const [k,v] of ks) await api('/secret/'+k,'PUT',v); toast('✓ Clés installées'); }catch(e){ toast(e.message); } };
+  const qi=$('#q'); qi.oninput=()=>{ Q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(()=>{ draw(); const n=$('#q'); n.focus(); n.setSelectionRange(Q.length,Q.length); },250); };
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b||!auth.currentUser) return; const d=b.dataset;
+  try{
+    if('open' in d){ const v=CF.open!==true; await api('/cfg/open','PUT',v); CF.open=v; draw(); toast(v?'✓ Essais gratuits ouverts':'Essais gratuits fermés'); }
+    else if(d.mod){ const on=MS[d.mod]!==false; await api('/mods/'+d.mod,'PUT',on?false:null); if(on) MS[d.mod]=false; else delete MS[d.mod]; draw(); }
+    else if(d.see){ if(OPEN.has(d.see)){ OPEN.delete(d.see); draw(); return; } OPEN.add(d.see); draw();
+      const [uid,y]=d.see.split('|'); IMG[d.see]=await api('/rcpt/'+uid+'/y'+y); draw(); }
+    else if(d.acc){ const [uid,y]=d.acc.split('|'); const x=U[uid], nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
+      if(!confirm(`Accepter le paiement de ${nm} et ouvrir le Pack ${y}ᵉ année jusqu'au ${fd(PACK_END)} ?`)) return; b.disabled=true;
+      await api('/users/'+uid,'PATCH',{['exp/'+y]:PACK_END,['pay/y'+y+'/st']:'ok',['pay/y'+y+'/ok']:{'.sv':'timestamp'}});
+      x.exp=Object.assign(x.exp||{},{[y]:PACK_END}); x.pay['y'+y].st='ok'; draw(); toast('✓ Pack '+y+'ᵉ année ouvert pour '+nm); }
+    else if(d.ref){ const [uid,y]=d.ref.split('|'); const x=U[uid];
+      const w=prompt('Motif du refus (l\'étudiant le verra) :\n'+REFUS.map((r,i)=>(i+1)+'. '+r).join('\n')+'\n\nTapez un numéro ou votre propre motif.',''); if(w===null) return;
+      const why=(REFUS[+w-1]||w.trim()||'Reçu non valide').slice(0,280);
+      await api('/users/'+uid+'/pay/y'+y,'PATCH',{st:'no',why}); x.pay['y'+y].st='no'; x.pay['y'+y].why=why; draw(); toast('Reçu refusé'); }
+    else if(d.pk){ const [uid,y]=d.pk.split('|'); const x=U[uid], on=!!expA(x,+y), nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
+      if(!confirm(on?`Retirer le Pack ${y}ᵉ année à ${nm} ?`:`Donner le Pack ${y}ᵉ année à ${nm} jusqu'au ${fd(PACK_END)} (sans reçu) ?`)) return;
+      await api('/users/'+uid+'/exp/'+y,'PUT',on?null:PACK_END); x.exp=x.exp||{}; if(on) delete x.exp[y]; else x.exp[y]=PACK_END; draw(); }
+    else if(d.rt){ const x=U[d.rt]; if(!confirm('Réinitialiser l\'essai ? L\'étudiant pourra choisir un nouvel essai de 4 jours.')) return;
+      await api('/users/'+d.rt+'/trial','DELETE'); delete x.trial; draw(); }
+    else if(d.bl){ const x=U[d.bl], bl=x.blocked===true; if(!confirm(bl?'Débloquer cet étudiant ?':'Bloquer cet étudiant ? Il perd l\'accès à tous les modules.')) return;
+      await api('/users/'+d.bl+'/blocked','PUT',bl?null:true); if(bl) delete x.blocked; else x.blocked=true; draw(); }
+  }catch(err){ toast(err.message); b.disabled=false; }
+});
+</script>
+</body></html>

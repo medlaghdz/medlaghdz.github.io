@@ -1,0 +1,2 @@
+Préparation Cloudflare Pages (branche « cloudflare », décembre 2026), gardée ici pour plus tard.
+À reprendre après le 14 janvier 2027.
