@@ -1176,7 +1176,7 @@ const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:436,nex:8,ntip:185,ncard:0},
  {id:'endo',y:5,kc:'endo',solo:1,name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:82,ncard:0},
- {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:226,nex:4,ntip:37,ncard:0},
+ {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:237,nex:4,ntip:44,ncard:0},
  {id:'pharma',y:3,kc:'pharma',name:'Pharmacologie',book:'Pharmaco en bolus',sub:'Pharmacologie générale et SNA · 3e année',nq:130,nex:2,ntip:129,ncard:0},
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
  {id:'immuno',y:3,kc:'immuno',name:'Immunologie',book:'Immuno en poche',sub:'Immunologie clinique · 3e année',nq:100,nex:3,ntip:55,ncard:0},
@@ -1197,7 +1197,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261219180000';   // version du build (remplacée à la compilation)
+const BUILDV='20261219194500';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
