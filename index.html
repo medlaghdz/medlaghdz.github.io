@@ -776,6 +776,21 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 @keyframes cbUp{from{transform:translateY(24px) scale(.96);opacity:0}}
 @keyframes cFall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(calc(var(--x)*.5),260px) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.celeb,.celc,.cfx i{animation:none}.cfx{display:none}.cchk circle,.cchk path{animation:none;stroke-dashoffset:0}}
+.pickpage .go,.splash .go{border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;font-weight:800;padding:.95em 1.2em;background:#1d1b4f;color:#fff;box-shadow:0 6px 16px rgba(29,27,79,.25)}
+.pickpage .go.or,.pickpage .pkbuy{background:#f39c0b!important;color:#141414!important;box-shadow:0 6px 16px rgba(243,156,11,.3)!important}
+.pickpage .go:disabled{opacity:.45;box-shadow:none}
+.pickpage .pktry{border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;padding:.95em 1.2em;background:#1d1b4f!important;color:#fff!important;border:0!important;display:flex;align-items:center;justify-content:center;gap:8px}
+.pickpage .btn{border-radius:999px}
+.welc{text-align:center;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,#1d1b4f,#2d2a78);color:#fff;margin:4px 0 6px}
+.welc .wic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(243,156,11,.18);color:#f39c0b}
+.welc h3{margin:0 0 8px;font-size:1.25rem}.welc p{margin:0 auto;max-width:440px;opacity:.85;line-height:1.5}
+.welc .go{margin-top:18px}.welc .go.nv{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none;margin-top:10px}
+.wnote{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff6e5;color:#7a4b00;font-size:.92rem;line-height:1.45}
+.splash{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg,#eef0f7)}
+.splash .sbox{width:min(100%,420px);text-align:center}.splash .sbox img{width:min(70vw,260px);margin:0 auto 18px;display:block}
+.splash .sbox .gcard{background:var(--surface,#fff);border:1px solid var(--line,#e3e5ef);border-radius:22px;padding:22px}
+.spin{width:34px;height:34px;margin:6px auto;border-radius:50%;border:3px solid rgba(29,27,79,.15);border-top-color:#f39c0b;animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
 .tghelp{text-align:center;font-size:14px;margin:14px 0 4px;color:var(--mut,#8a8fa8)}.tghelp a{color:#3b82f6;font-weight:600;text-decoration:underline}
 .pickpage{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;
  background:radial-gradient(900px 500px at 15% -5%,rgba(94,78,214,.12),transparent 65%),var(--bg)}
@@ -1255,7 +1270,7 @@ const YEARS=[...new Set(MODS.map(m=>m.y))].sort();
 /* ouverture des modules décidée dans l'admin : /mods/<id> = false pour fermer ; absent = ouvert */
 let MODST={}; const isOpen=m=>MODST[m.id]!==false;
 async function loadMods(){ try{ const r=await fetch(FB.url.replace(/\/$/,'')+'/mods.json',{cache:'no-store'}); if(r.ok) MODST=(await r.json())||{}; }catch(e){} }
-let CUR='', YEAR=0;
+let CUR='', YEAR=0, AUTOOPEN=0;
 /* les clés ci-dessous sont propres à chaque module : mt_hist_ste, mt_hist_gygy… */
 const MSCOPE=new Set(['mt_hist','mt_fav','mt_notes','mt_last','mt_hl','mt_flk','mt_sessions','mt_fcs','mt_fy','mt_fe2','mt_fes','mt_plan','mt_ft','mt_by2','mt_fdeck','mt_fdir','mt_lastsave','mt_order2','mt_eorder','mt_chl','mt_ncs']);
 const mk=k=>(CUR&&MSCOPE.has(k))?k+'_'+CUR:k;
@@ -1263,7 +1278,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261219230000';   // version du build (remplacée à la compilation)
+const BUILDV='20261219235000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1505,7 +1520,9 @@ async function onAuth(u,tok){
   if(AU.state!=='in'){ try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)) localStorage.removeItem(k); }catch(e){} swKeys(); }
   else if(AU.node){ try{ for(const m of MODS) if(!grantOf(AU.node,m.id)){ localStorage.removeItem('mt_k'+(m.kc||m.y)); localStorage.removeItem('mt_k'+tk(m)); delete MCACHE[m.id]; } }catch(e){} swKeys(); }   /* essai ou pack terminé : on retire les clés de l'appareil */
   if(AU.state==='shop'&&!SHOPV.has(S.view)) S.view='shop';
-  if(AU.state==='in'){ YEAR=AU.acc.length===1?AU.acc[0]:(AU.acc.includes(LS.get('mt_year',0))?LS.get('mt_year',0):0); S.view=YEAR?'mods':'years'; }
+  if(AU.state==='in'){ YEAR=AU.acc.length===1?AU.acc[0]:(AU.acc.includes(LS.get('mt_year',0))?LS.get('mt_year',0):0); S.view=YEAR?'mods':'years';
+    const lm=LS.get('mt_lastmod',''); if(!AUTOOPEN&&lm&&MOD[lm]&&grantOf(AU.node,lm)&&isOpen(MOD[lm])){ AUTOOPEN=1; YEAR=MOD[lm].y; LS.set('mt_year',YEAR); act('openmod',lm); setTimeout(showCeleb,400); if(SY.ready()) setTimeout(()=>SY.run(),200); return; } }
+  AUTOOPEN=1;
   render(); setTimeout(showCeleb,400);
   if(SY.ready()) setTimeout(()=>SY.run(),200);
 }
@@ -2550,24 +2567,7 @@ function gstats(){ const S4=k=>MODS.reduce((a,m)=>a+(m[k]||0),0);
 }
 const ECG=`<svg class="lecg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
  <path d="M0 45 H210 l18 -30 l16 46 l14 -58 l15 42 H520 l22 -20 l14 34 l12 -46 l13 32 H900 l18 -24 l15 40 l12 -50 l14 34 H1200"/></svg>`;
-function gshell(inner){ return `<div class="land">
-  <div class="lhero"><div class="lsky"></div><div class="lgrid"></div>${ECG}<div class="lin">
-    <div class="lbrand"><img class="lwide" src="${LOGOW}" alt="MedLagh"></div>
-    <h1>1<sup>ère</sup> plateforme de QCM<br><em>100&nbsp;% exclusive à la faculté de Laghouat</em></h1>
-    <p class="lp lpbig">Toutes les questions des examens passés, avec la bonne réponse et la page du cours qui l'explique, tirées des cours officiels de la faculté.</p>
-    <ol class="lben">
-      <li><b>${ico('bookopen',15)}</b><span>Explications tirées des cours officiels</span></li>
-      <li><b>${ico('exam',15)}</b><span>Examens blancs pour vous tester en conditions réelles</span></li>
-      <li><b>${ico('cards',15)}</b><span>Flashcards pour réviser en quelques minutes</span></li>
-      <li><b>${ico('steth',15)}</b><span>Exclusif à la faculté de Laghouat</span></li>
-      <li><b>${ico('cloud',15)}</b><span>Le Drive de chaque année, intégré à l'application</span></li>
-      <li><b>${ico('cloudoff',15)}</b><span>Fonctionne même sans Internet, une fois installée</span></li>
-      <li><b>${ico('check',15)}</b><span>Un design simple et confortable</span></li>
-    </ol>
-    <div class="lst">${gstats().map(([n,l])=>`<div><b data-n="${n}">0</b><span>${l}</span></div>`).join('')}</div>
-  </div></div>
-  <div class="lpane"><div class="lfloat" aria-hidden="true"><span>${ico('steth',30)}</span><span>${ico('bookopen',26)}</span><span>${ico('check',24)}</span><span>${ico('cards',26)}</span></div>
-   <div class="gate"><div class="gico">${ico('steth',30)}</div>${inner}${installBtn()}</div></div></div>`; }
+function gshell(inner){ return `<div class="splash"><div class="sbox"><img src="${LOGOW}" alt="MedLagh"><div class="gcard">${inner}</div></div></div>`; }
 function animStats(){
   document.querySelectorAll('.lst b[data-n]').forEach((el,k)=>{
     const n=+el.dataset.n||0, t0=performance.now()+k*90, D=900;
@@ -2591,7 +2591,7 @@ const TG='https://t.me/+FBd2UbkqAoVhYzdk';
 const PAY={ccp:'0029093144',cle:'16',rip:'00799999002909314416'};
 const PACKS={1:{soon:1},2:{soon:1},3:{price:500,trial:1},4:{soon:1},5:{price:500},6:{price:500}};
 const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');    // fin des packs 2026-2027
-const SHOPV=new Set(['shop','pack','pay','trial','trialok']);
+const SHOPV=new Set(['shop','packs','pack','pay','trial','trialok']);
 let CFGS={open:false};
 const fmtD=t=>new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const fmtDT=t=>new Date(t).toLocaleString('fr-FR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -2633,8 +2633,22 @@ function vShop(){
   if(v==='pay') return vPayP(S.py);
   if(v==='trial') return vTrial();
   if(v==='trialok') return vTrialOk();
+  if(v==='shop'&&AU.state==='shop') return vWelcome();
   const note=t&&!t.on&&!expY(t.m?t.m.y:0)?`<div class="shopnote">Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, choisissez le pack de votre année.</div>`:'';
-  return mshell('Abonnement','Choisissez le pack de votre année',`${note}<div class="mcards">${ALLYEARS.map(packCard).join('')}</div>`,shopFoot(''));
+  return mshell('Abonnement','Choisissez le pack de votre année',`${note}<div class="mcards">${ALLYEARS.map(packCard).join('')}</div>`,shopFoot(AU.state==='shop'?'shopopen':''));
+}
+function vWelcome(){ const t=trialInfo(), pre=((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU.u.name)||'').split(' ')[0];
+  const notes=[];
+  if(t&&!t.on) notes.push(`Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, prenez le pack de votre année.`);
+  for(const y of ALLYEARS){ const p=payOf(y); if(!p) continue;
+    if(p.st==='wait') notes.push(`Votre reçu pour le pack ${ord(y)} année est en cours de vérification. Votre pack s'ouvrira dès sa validation, en général sous 24 h.`);
+    if(p.st==='no') notes.push(`Votre reçu pour le pack ${ord(y)} année a été refusé${p.why?` : ${esc(p.why)}`:''}. Vous pouvez en envoyer un nouveau.`); }
+  return mshell(pre?`Bienvenue, ${esc(pre)}`:'Bienvenue sur MedLagh','Faculté de médecine de Laghouat · 2026-2027',
+   `<div class="welc"><div class="wic">${ico('lock',28)}</div><h3>Vous n'avez pas encore d'abonnement</h3>
+     <p>Achetez le pack de votre année pour ouvrir tous ses modules, ou essayez gratuitement un module de 3<sup>e</sup> année pendant 4 jours.</p>
+     <button class="go or" data-a="packs">Voir les packs disponibles</button>
+     ${t?'':`<button class="go nv" data-a="trialgo">Essayer gratuitement</button>`}</div>
+     ${notes.map(n=>`<p class="wnote">${n}</p>`).join('')}`, shopFoot(''));
 }
 function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), t=trialInfo();
   if(!P.price||!ms.length){ S.view='shop'; return vShop(); }
@@ -2651,7 +2665,7 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
      <p class="msec" style="margin:14px 0 8px">Contenu du pack</p>
      <ul class="pkl pkm">${ms.map(m=>`<li>§check§ <span><b>${esc(m.name)}</b><small>${mcnt(m).nq} questions · ${mcnt(m).nex} examens</small></span></li>`).join('')}</ul>
      ${p&&p.st==='no'?`<div class="shopnote bad">Votre dernier reçu a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Vous pouvez en envoyer un nouveau.</div>`:''}
-     ${act}</div>`, shopFoot('shop'));
+     ${act}</div>`, shopFoot('packs'));
 }
 function cpRow(l,v,k){ return `<div class="payrow"><span>${l}</span><b>${esc(v)}</b><button class="btn sm" data-a="cp" data-v="${esc(k||v)}" aria-label="Copier ${l}">Copier</button></div>`; }
 function vPayP(y){ const P=PACKS[y]||{}, p=payOf(y);
@@ -2663,13 +2677,12 @@ function vPayP(y){ const P=PACKS[y]||{}, p=payOf(y);
        <li><b>2</b><span>Prenez en photo le reçu, ou faites une capture d'écran du virement BaridiMob.</span></li>
        <li><b>3</b><span>Envoyez la photo ici. Votre pack s'ouvre dès que le paiement est vérifié, en général sous 24 h.</span></li></ol>
      <div class="paybox"><p class="msec" style="margin:0 0 8px">Virement par CCP ou BaridiMob</p>
-       ${cpRow('CCP',PAY.ccp)}${cpRow('Clé',PAY.cle)}${cpRow('RIP (BaridiMob)',PAY.rip)}
-       ${cpRow('Motif',code)}<p class="pkn" style="margin:6px 0 0">Si possible, écrivez <b>${code}</b> dans le motif du virement : il identifie votre compte.</p></div>
+       ${cpRow('CCP',PAY.ccp)}${cpRow('Clé',PAY.cle)}${cpRow('RIP (BaridiMob)',PAY.rip)}</div>
      <label class="rcp${S.rimg?' has':''}" for="rcf">${S.rimg?`<img src="${S.rimg}" alt="Reçu choisi">`:`<span>${ico('clip',26)}</span><b>Choisir la photo du reçu</b><small>JPG ou PNG, depuis la galerie ou l'appareil photo</small>`}</label>
      <input type="file" id="rcf" accept="image/*" hidden>
      ${S.rimg?`<button class="lnk" data-a="rclear">Choisir une autre photo</button>`:''}
      <p class="gerr" id="payerr" role="alert">${esc(S.payerr||'')}</p>
-     <button class="go" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div>`, shopFoot('pack'));
+     <button class="go or" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div>`, shopFoot('pack'));
 }
 function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y].trial&&isOpen(m));
   let body;
@@ -2688,13 +2701,13 @@ function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y]
 function vTrialOk(){ const t=trialInfo();
   return `<div class="celeb"><div class="celc">${confetti()}<svg class="cchk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
     <h2>Essai activé</h2><p><b>${esc(t&&t.m?t.m.name:'')}</b> est ouvert pendant 4 jours,<br>jusqu'au ${t?fmtDT(t.end):''}.</p>
-    <button class="go" data-a="trialenter">Commencer</button></div></div>`; }
+    <button class="go or" data-a="trialenter">Commencer</button></div></div>`; }
 function confetti(){ const C=['#f59e0b','#2d2a78','#5b3fd6','#3ecf6b','#ff8a00'];
   return `<div class="cfx" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="--x:${(i*37%100)-50}vw;--r:${i*47%360}deg;--d:${(i%7)*.08}s;background:${C[i%5]}"></i>`).join('')}</div>`; }
 function celebHTML(y){ const e=expY(y);
   return `<div class="celeb" id="celeb"><div class="celc">${confetti()}<svg class="cchk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
     <h2>Félicitations !</h2><p>Votre <b>Pack ${ord(y)} année</b> est activé${e?`<br>jusqu'au ${fmtD(e)}`:''}.<br>Bonnes révisions.</p>
-    <button class="go" data-a="celok" data-v="${y}">Commencer</button></div></div>`; }
+    <button class="go or" data-a="celok" data-v="${y}">Commencer</button></div></div>`; }
 function trialBanner(){ const t=trialInfo(); if(!t||!t.on||!t.m||t.m.y!==YEAR||expY(YEAR)) return '';
   return `<div class="tban">${ico('clock',18)}<span>Essai gratuit · <b>${esc(t.m.name)}</b> · il reste <b>${left(t.end)}</b></span><button class="btn sm navy" data-a="pack" data-v="${YEAR}">Acheter le pack</button></div>`; }
 function afterShop(){
@@ -2709,7 +2722,8 @@ async function shopAct(a,v){
   switch(a){
     case 'pack': S.py=+v; S.view='pack'; S.payerr=''; render(); scrollTo(0,0); return true;
     case 'shop': S.view='shop'; render(); scrollTo(0,0); return true;
-    case 'shopopen': S.view='shop'; render(); scrollTo(0,0); return true;
+    case 'packs': S.view='packs'; render(); scrollTo(0,0); return true;
+    case 'shopopen': S.view=AU.state==='shop'?'shop':'packs'; render(); scrollTo(0,0); return true;
     case 'shopquit': S.view=AU.acc.length>1&&!YEAR?'years':'mods'; if(!YEAR&&AU.acc.length===1) YEAR=AU.acc[0]; render(); scrollTo(0,0); return true;
     case 'paygo': S.py=+v; S.view='pay'; S.rimg=null; S.payerr=''; render(); scrollTo(0,0); return true;
     case 'rclear': S.rimg=null; render(); return true;
@@ -2740,8 +2754,7 @@ async function shopAct(a,v){
 }
 
 function vGate(){
-  if(AU.state==='load') return gshell(`<h2>Connexion</h2>
-   <p class="gs">Vérification de votre accès…</p>`);
+  if(AU.state==='load') return `<div class="splash"><div class="sbox"><img src="${LOGOW}" alt="MedLagh"><div class="spin" role="status" aria-label="Chargement"></div></div></div>`;
   if(AU.state==='out') return gshell(`<h2>${S.emmode==='new'?'Inscription':'Connexion'}</h2>
    ${(()=>{try{return localStorage.getItem('mt_exp')==='1'}catch(e){return false}})()?`<p class="gn" style="color:var(--orange2);font-weight:700">Votre session a expiré : reconnectez-vous (une connexion est demandée toutes les 48 h pour charger les nouveautés).</p>`:''}
    <div class="lgf">
@@ -2886,7 +2899,7 @@ let LY=0; window.addEventListener('scroll',()=>{ const y=scrollY, b=document.bod
 window.addEventListener('popstate',()=>{ if(S.zoom){ S.zoom=null; render(true); } });
 function go(i){ const s=S.sess; s.i=Math.max(0,Math.min(s.ids.length-1,i)); s.qstart=Date.now(); S.open=new Set(); S.caseQ={}; S.shownote=false; save(); render(); focusQ(); }
 function focusQ(){ const c=document.querySelector('.qz main > .card'); if(!c){ scrollTo(0,0); return; } const y=c.getBoundingClientRect().top+scrollY-8; if(y>40){ document.body.classList.add('hh'); scrollTo(0,y); LY=scrollY; } else scrollTo(0,0); }
-const SHOPA=new Set(['pack','shop','shopopen','shopquit','paygo','rclear','cp','paysend','trialgo','tsel','trialok','trialenter','evsend','evdone','celok']);
+const SHOPA=new Set(['pack','packs','shop','shopopen','shopquit','paygo','rclear','cp','paysend','trialgo','tsel','trialok','trialenter','evsend','evdone','celok']);
 function act(a,v,el,ev){
   if(SHOPA.has(a)){ shopAct(a,v); return; }
   const s=S.sess;
@@ -2922,7 +2935,7 @@ function act(a,v,el,ev){
     case 'openmody': { const m=MOD[v]; if(!m) return; YEAR=m.y; LS.set('mt_year',YEAR); return act('openmod',v); }
     case 'openmod': {
       const prev=S.view; S.view='loading'; render();
-      loadMod(v).then(()=>{ S.view='home'; render(); scrollTo(0,0); })
+      loadMod(v).then(()=>{ S.view='home'; LS.set('mt_lastmod',v); render(); scrollTo(0,0); })
         .catch(e=>{ S.view=prev==='loading'?'mods':prev; toast('✗ Impossible d\'ouvrir le module : '+(e.message||e)); render(); });
       return; }
     case 'selfg': { const s=S.sess, q=cur(), a=s.ans[q.id]; if(!a) return; a.ok=v==='1'; a.self=1; histSet(q.id,a.ok); LS.set('mt_hist',S.hist); play(a.ok?'ok':'ko'); save(); render(true); return; }
