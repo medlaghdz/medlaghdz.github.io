@@ -1,312 +1,183 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Accès étudiants — MedLagh</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<title>Administration — MedLagh</title>
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#eef0f7;--surface:#fff;--surface2:#f4f5fb;--ink:#161a33;--muted:#5f6584;--line:#dfe2ee;
- --navy:#1d1b4f;--navy2:#2d2a78;--orange:#f59e0b;--good:#1f8b3a;--bad:#d32f2f;--shadow:0 2px 6px rgba(22,26,51,.08),0 10px 24px rgba(22,26,51,.06)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0e1c;--surface:#161a31;--surface2:#1d2240;--ink:#eceefe;--muted:#a2a8cc;--line:#2b3157;--navy:#120f3a;--navy2:#272263;--good:#3ecf6b;--bad:#ff5c5c;--shadow:none}}
+ --navy:#1d1b4f;--navy2:#2d2a78;--orange:#f59e0b;--orange2:#c77700;--good:#1f8b3a;--bad:#d32f2f;--shadow:0 2px 6px rgba(22,26,51,.06),0 10px 24px rgba(22,26,51,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0e1c;--surface:#161a31;--surface2:#1d2240;--ink:#eceefe;--muted:#a2a8cc;--line:#2b3157;--navy:#120f3a;--navy2:#3a35a0;--orange2:#ffb444;--good:#3ecf6b;--bad:#ff6b6b;--shadow:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif;line-height:1.45}
-.hdr{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.hdr b{font-size:1.05rem;font-weight:900;color:var(--orange);flex:1;min-width:160px}
-.hdr .who{font-size:.82rem;color:#c9c6ff}
-.wrap{max-width:1050px;margin:0 auto;padding:18px 16px 60px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
-h2{margin:0 0 12px;font-size:1.1rem;font-weight:900}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.55em 1em;font-weight:700;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
-button:hover{border-color:var(--navy2)}
-.navy{background:var(--navy2);color:#fff;border-color:var(--navy2)}
-.orange{background:var(--orange);color:#1b1300;border-color:var(--orange)}
-.danger{color:var(--bad)}
-input{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:.55em .8em;background:var(--surface2);color:var(--ink);outline:none}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{padding:.6em .5em;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.sw{position:relative;width:44px;height:25px;border-radius:99px;background:#c6c9d6;border:0;padding:0;transition:.15s}
-.sw.on{background:var(--good)}
-.sw i{position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.15s}
-.sw.on i{left:22px}
-.pill{display:inline-block;border-radius:99px;padding:.15em .6em;font-size:.76rem;font-weight:700}
-.p-ok{background:rgba(31,139,58,.14);color:var(--good)}.p-no{background:rgba(211,47,47,.14);color:var(--bad)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,-apple-system,sans-serif;line-height:1.45}
+.hdr{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.hdr b{font-weight:900;flex:1}.hdr .who{font-size:.78rem;color:#c9c6ff;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr button{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 80px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:.5em .9em;font-weight:700;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.ok{background:var(--good);border-color:var(--good);color:#fff}.no{color:var(--bad)}.navy{background:var(--navy2);border-color:var(--navy2);color:#fff}
+input,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:.55em .8em;background:var(--surface2);color:var(--ink);outline:none;width:100%}
 .muted{color:var(--muted)}.sm{font-size:.84rem}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.uid{font-family:ui-monospace,monospace;font-size:.84rem;background:var(--surface2);padding:.45em .7em;border-radius:8px;word-break:break-all}
-.warn{background:rgba(245,158,11,.14);border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#161a33;color:#fff;padding:.7em 1.1em;border-radius:12px;font-weight:700;font-size:.9rem;transition:.25s;pointer-events:none}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats div{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.6rem;font-weight:900;line-height:1.1}.stats span{font-size:.76rem;color:var(--muted)}
+.stats .hot{background:rgba(245,158,11,.16)}
+.sw{position:relative;width:48px;height:27px;border-radius:99px;background:#c6c9d6;border:0;padding:0;flex:none}
+.sw.on{background:var(--good)}.sw i{position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.15s}.sw.on i{left:24px}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.swrow:last-child{border-bottom:0}
+.pill{display:inline-block;border-radius:99px;padding:.12em .6em;font-size:.74rem;font-weight:800}
+.p-ok{background:rgba(31,139,58,.14);color:var(--good)}.p-wt{background:rgba(245,158,11,.18);color:var(--orange2)}.p-no{background:rgba(211,47,47,.12);color:var(--bad)}
+.req{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--surface2)}
+.req .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.req .nm{font-weight:900}.req .code{font-family:ui-monospace,monospace;font-weight:800}
+.req img{display:block;max-width:100%;max-height:70vh;border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+.req .acts{display:flex;gap:8px;margin-top:10px}.req .acts button{flex:1;padding:.75em}
+.stu{border-bottom:1px solid var(--line);padding:12px 0}.stu:last-child{border-bottom:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border-radius:9px;padding:.34em .65em;font-size:.8rem;font-weight:800;white-space:nowrap}
+.chip.on{background:var(--good);border-color:var(--good);color:#fff}
+.warn{background:rgba(245,158,11,.14);border-left:4px solid var(--orange);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
 .center{min-height:70vh;display:grid;place-items:center;text-align:center}
-.stat{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:4px}
-.stat div b{display:block;font-size:1.7rem;font-weight:900;line-height:1}
-.stat div span{font-size:.78rem;color:var(--muted)}
-.ych{min-width:64px;padding:.34em .6em;margin-right:6px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-weight:800;font-size:.8rem;cursor:pointer;white-space:nowrap}
-.ych.on{background:var(--good);border-color:var(--good);color:#fff}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-@media(max-width:620px){.tw table{min-width:520px}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#161a33;color:#fff;padding:.7em 1.1em;border-radius:12px;font-weight:700;font-size:.9rem;transition:.25s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--muted);font-size:.9rem;margin:4px 0}
 </style></head><body>
-<div class="hdr"><b>Accès étudiants · MedLagh</b><span class="who" id="who"></span>
-  <button id="out" style="display:none">Se déconnecter</button></div>
+<div class="hdr"><b>MedLagh · Administration</b><span class="who" id="who"></span><button id="rf" hidden>Actualiser</button><button id="out" hidden>Sortir</button></div>
 <div class="wrap" id="app"><div class="center"><div>
-  <h2>Tableau de bord</h2>
-  <p class="muted sm">Connectez-vous avec le compte Google propriétaire du projet.</p>
+  <h2 style="justify-content:center">Administration</h2>
+  <p class="muted sm">Connectez-vous avec le compte Google administrateur.</p>
   <button class="navy" id="in">Se connecter avec Google</button>
 </div></div></div>
 <div id="toast"></div>
-
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-
-const CFG = { apiKey:'AIzaSyCmgBrtwDbkjkTbjmufnop41nNl7hfq_pI', authDomain:'annales-ste.firebaseapp.com', projectId:'annales-ste' };
-const DB  = 'https://annales-ste-default-rtdb.europe-west1.firebasedatabase.app';
-/* modules : identifiant, nom, année (5 ou 6) */
-const MODS_A = [
-  {id:'gygy', n:'Gynéco-Obstétrique', s:'Gynéco', y:5},
-  {id:'pedia', n:'Pédiatrie', s:'Pédiatrie', y:5},
-  {id:'neuro', n:'Neuro-sensorielle (UEI 2)', s:'Neuro UEI2', y:3},
-  {id:'pharma', n:'Pharmacologie', s:'Pharmaco', y:3},
-  {id:'anapath', n:'Anatomie pathologique', s:'Anapath', y:3},
-  {id:'immuno', n:'Immunologie', s:'Immuno', y:3},
-  {id:'endo', n:'Endocrinologie', s:'Endocrino', y:5, solo:1},
-  {id:'ste', n:'Médecine du travail', s:'Méd. travail', y:6},
-  {id:'sys', n:'Maladies de système', s:'Mal. système', y:6}
-];
-const MODL = [['neuro','Neuro-sensorielle (UEI 2) · 3ᵉ année'],['pharma','Pharmacologie · 3ᵉ année'],['anapath','Anatomie pathologique · 3ᵉ année'],['immuno','Immunologie · 3ᵉ année'],['gygy','Gynécologie-Obstétrique · 5ᵉ année'],['pedia','Pédiatrie · 5ᵉ année'],['endo','Endocrinologie · 5ᵉ année (accès un par un)'],['ste','Médecine du travail · 6ᵉ année'],['sys','Maladies de système · 6ᵉ année']];
-
+const CFG={apiKey:'AIzaSyCWcePXd3noM9gcT7W60yU1_PcAAvBgH5Y',authDomain:'medlagh-v2.firebaseapp.com',projectId:'medlagh-v2'};
+const DB='https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app';
+const ADMIN='zakariababaaissa@gmail.com';
+const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');
+const YRS=[3,5,6];
+const MODS=[['neuro','Neuro-sensorielle (UEI 2)',3],['pharma','Pharmacologie',3],['anapath','Anatomie pathologique',3],['immuno','Immunologie',3],
+  ['gygy','Gynécologie-Obstétrique',5],['pedia','Pédiatrie',5],['endo','Endocrinologie',5],['ste','Médecine du travail',6],['sys','Maladies de système',6]];
+const MN=Object.fromEntries(MODS.map(m=>[m[0],m[1]]));
+const TRIAL_MS=4*86400000;
+const REFUS=['Reçu illisible','Montant incorrect','Reçu déjà utilisé','Paiement introuvable sur le compte CCP'];
 const auth=getAuth(initializeApp(CFG));
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',3200)};
-let TOK=null, USERS={}, MODST={};
-
-const api=async(path,method,body)=>{
-  const o={method:method||'GET'};
-  if(body!==undefined){ o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(body); }
-  const r=await fetch(DB.replace(/\/$/,'')+path+'?auth='+TOK,o);
-  if(!r.ok) throw new Error(r.status===401||r.status===403
-    ? "Accès refusé : vérifiez les règles Firebase (bloc « mods » et « users »)."
-    : 'Erreur '+r.status);
-  return r.json();
-};
-const dt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
-const ago=t=>{ if(!t) return 'jamais'; const d=(Date.now()-t)/86400000;
-  return d<1?"aujourd'hui":d<2?'hier':d<30?Math.floor(d)+' j':dt(t); };
 const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-
-/* accès d'un étudiant à un module : mods/<id> si la liste existe, sinon ancien accès par année */
-const expA=(v,y)=>{ const e=v&&v.exp&&v.exp[y]; return typeof e==='number'?e:null; };
-const trialA=(v,id)=>{ const t=v&&v.trial&&v.trial[id]; return typeof t==='number'?t:null; };
-const grantA=(v,id)=>{ const g=v&&v.mods; const m=MODS_A.find(x=>x.id===id), now=Date.now(); const e=m&&expA(v,m.y), t=trialA(v,id);
-  if(m&&m.solo) return (t!==null&&t>now)||!!(g&&typeof g==='object'&&g[id]===true);
-  if((e!==null&&e>now)||(t!==null&&t>now)) return true; if(e!==null||t!==null) return false;
-  if(g&&typeof g==='object') return g[id]===true;
-  return !!(v&&v.acc&&v.acc[m.y]===true); };
-
-onAuthStateChanged(auth, async u=>{
-  if(!u){ $('#who').textContent=''; $('#out').style.display='none'; return; }
-  TOK=await u.getIdToken();
-  $('#who').textContent=u.email; $('#out').style.display='';
-  render(u);
+const fd=t=>t?new Date(t).toLocaleDateString('fr-FR'):'—';
+const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
+const ago=t=>{ if(!t) return 'jamais'; const d=(Date.now()-t)/86400000; return d<1/24?'à l\'instant':d<1?Math.floor(d*24)+' h':d<2?'hier':Math.floor(d)+' j'; };
+function pcode(uid){ let h=2166136261; for(const c of uid||'') h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<5;i++){ s+=A[h%31]; h=Math.floor(h/31); } return 'ML-'+s; }
+let TOK=null, U={}, CF={}, MS={}, Q='', OPEN=new Set(), IMG={};
+async function api(path,method,body){
+  TOK=await auth.currentUser.getIdToken();
+  const o={method:method||'GET'}; if(body!==undefined){ o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(body); }
+  const r=await fetch(DB+path+'.json?auth='+TOK,o);
+  if(!r.ok) throw new Error(r.status===401||r.status===403?'Accès refusé : règles Firebase non installées, ou compte non administrateur.':'Erreur '+r.status);
+  return r.json(); }
+onAuthStateChanged(auth,async u=>{
+  if(!u) return;
+  $('#who').textContent=u.email; $('#out').hidden=false; $('#rf').hidden=false;
+  if((u.email||'').toLowerCase()!==ADMIN){ $('#app').innerHTML=`<div class="warn">Ce compte (${esc(u.email)}) n'est pas administrateur.</div>`; return; }
+  load();
 });
 $('#in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>toast(e.message));
 $('#out').onclick=()=>signOut(auth).then(()=>location.reload());
-
-async function render(u){
-  let err='';
-  try{ USERS=(await api('/users.json'))||{}; }catch(e){ err=e.message; USERS={}; }
-  try{ MODST=(await api('/mods.json'))||{}; }catch(e){ err=err||e.message; MODST={}; }
-  const L=Object.entries(USERS).map(([uid,v])=>({uid,v,p:v.profile||{},
-     g:MODS_A.filter(m=>grantA(v,m.id)).map(m=>m.id), blocked:v.blocked===true, seen:v.seen||{}}));
-  const wait=L.filter(x=>!x.g.length&&!x.blocked);
-  const act =L.filter(x=>x.g.length);
-  const off =L.filter(x=>x.blocked&&!x.g.length);
-  const used=act.filter(x=>x.seen.at&&Date.now()-x.seen.at<7*86400000).length;
-  const cnt=id=>L.filter(x=>x.g.includes(id)).length;
-
-  const modcard=`<div class="card"><h2>Modules ouverts aux étudiants</h2>
-     <p class="sm muted" style="margin-top:0">Interrupteur général : un module fermé n'apparaît à personne. Pour donner l'accès à un étudiant, utilisez ses boutons de module plus bas.</p>
-     ${MODL.map(([id,n])=>{ const on=MODST[id]!==false; return `<div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)">
-        <div><b>${n}</b></div>
-        <div class="row"><span class="pill ${on?'p-ok':'p-no'}">${on?'ouvert':'fermé'}</span><button class="sw ${on?'on':''}" data-mod="${id}" title="${on?'Fermer':'Ouvrir'} ce module" aria-label="${on?'Fermer':'Ouvrir'} ${n}"><i></i></button></div></div>`; }).join('')}
-   </div>`;
-
-  const grantBtns=x=>MODS_A.map(m=>`<button class="ych ${x.g.includes(m.id)?'on':''}" data-g="${x.uid}|${m.id}" title="${x.g.includes(m.id)?'Retirer':'Donner'} l'accès : ${esc(m.n)}">${esc(m.s)}</button>`).join('');
-  const YRS=[...new Set(MODS_A.map(m=>m.y))].sort();
-  const subBtns=x=>YRS.map(y=>{ const e=expA(x.v,y), ok=e!==null&&e>Date.now();
-    const t=e===null?`${y}ᵉ : —`:ok?`${y}ᵉ jusqu'au ${new Date(e).toLocaleDateString('fr-FR')}`:`${y}ᵉ : expiré`;
-    return `<button class="ych ${ok?'on':''}" data-sub="${x.uid}|${y}" title="Définir la date de fin d'abonnement (${y}ᵉ année)">${t}</button>`; }).join(' ');
-  const trialBtns=x=>MODS_A.map(m=>{ const t=trialA(x.v,m.id), ok=t!==null&&t>Date.now();
-    const lab=t===null?`${esc(m.s)}`:ok?`${esc(m.s)} → ${new Date(t).toLocaleDateString('fr-FR')}`:`${esc(m.s)} : fini`;
-    return `<button class="ych ${ok?'on':''}" data-tr="${x.uid}|${m.id}" title="Essai gratuit du module ${esc(m.n)} jusqu'à une date">${lab}</button>`; }).join(' ');
-  const line=x=>`<tr>
-     <td><b>${esc(x.p.name)||esc(x.p.email)||'<span class="muted">—</span>'}</b><div class="sm muted">${esc(x.p.email)}</div></td>
-     <td class="sm">${ago(x.seen.at)}</td>
-     <td class="sm">${x.seen.n?`${x.seen.n} faites · ${x.seen.ok||0} justes`:'<span class="muted">—</span>'}</td>
-     <td>${subBtns(x)}</td>
-     <td>${trialBtns(x)}</td>
-     <td>${grantBtns(x)}</td>
-     <td><button class="danger sm" data-del="${x.uid}">Supprimer</button></td></tr>`;
-
-  $('#app').innerHTML=`
-   <div class="card"><h2>Votre identifiant d'administrateur</h2>
-     <p class="sm muted" style="margin-top:0">À coller dans les règles Firebase, à la place de <code>UID_ADMIN</code>.</p>
-     <div class="row"><span class="uid" id="uid">${u.uid}</span><button id="cpuid">Copier</button></div></div>
-   ${err?`<div class="warn"><b>${esc(err)}</b></div>`:''}
-   ${modcard}
-   <div class="card"><h2>Clés par module (essai gratuit d'un seul module)</h2>
-     <p class="sm muted" style="margin-top:0">À faire une seule fois. Crée dans Firebase les clés <code>secret/pedia</code>, <code>secret/sys</code> et <code>secret/endo</code>, calculées ici à partir de vos clés 5ᵉ et 6ᵉ année, puis vérifie qu'elles ouvrent bien les modules avant de les enregistrer.</p>
-     <div class="row"><button class="navy" id="mkkeys">Installer les clés par module</button></div></div>
-   <div class="card"><h2>Installer la clé d'un nouveau module</h2>
-     <p class="sm muted" style="margin-top:0">Collez la clé donnée par Claude. Elle est d'abord testée sur le fichier du module ; si elle l'ouvre, elle est enregistrée dans Firebase (<code>secret/&lt;module&gt;</code>).</p>
-     <div class="row"><select id="nkm" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option><option value="pharma">Pharmacologie 3e année (secret/pharma)</option><option value="anapath">Anatomie pathologique 3e année (secret/anapath)</option><option value="immuno">Immunologie 3e année (secret/immuno)</option></select>
-       <input id="nkv" placeholder="Clé (base64)" style="flex:1;min-width:14em;font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)">
-       <button class="navy" id="nkgo">Tester et installer</button></div></div>
-   <div class="card"><h2>Réparer Médecine du travail</h2>
-     <p class="sm muted" style="margin-top:0">À faire une seule fois, <b>sur l'appareil où Médecine du travail s'ouvre encore</b>. Retrouve la clé du module gardée par ce navigateur, vérifie qu'elle ouvre le module, puis l'enregistre dans Firebase (<code>secret/ste</code>).</p>
-     <div class="row"><button class="navy" id="fixste">Réparer Médecine du travail</button></div></div>
-   <div class="card"><h2>Chiffrer un module</h2>
-     <p class="sm muted" style="margin-top:0">Choisissez le fichier du module en clair (ex. <code>sys.json</code>, jamais dans le dépôt). Il est chiffré ici, dans votre navigateur, avec la clé de l'année lue dans Firebase, puis téléchargé sous le nom <code>sys.enc</code> à mettre dans le dossier <code>mod/</code>.</p>
-     <div class="row"><input type="file" id="encf" accept=".json,application/json">
-       <select id="ency" style="font:inherit;padding:.5em;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)"><option value="6">Médecine du travail (secret/6)</option><option value="sys">Maladies de système (secret/sys)</option><option value="5">Gynéco-Obstétrique (secret/5)</option><option value="pedia">Pédiatrie (secret/pedia)</option><option value="endo">Endocrinologie (secret/endo)</option><option value="neuro">Neuro-sensorielle UEI 2 (secret/neuro)</option></select>
-       <button class="navy" id="encgo">Chiffrer et télécharger</button></div></div>
-   <div class="card"><h2>Accès groupé · Maladies de système</h2>
-     <p class="sm muted" style="margin-top:0">Donne « Maladies de système » à tous les étudiants qui ont déjà « Médecine du travail » (même année).</p>
-     <button class="orange" id="bulksys">Donner l'accès à ${L.filter(x=>x.g.includes('ste')&&!x.g.includes('sys')).length} étudiant(s)</button></div>
-   <div class="card"><div class="stat">
-     <div><b>${wait.length}</b><span>en attente</span></div>
-     <div><b>${act.length}</b><span>avec au moins un module</span></div>
-     ${MODS_A.map(m=>`<div><b>${cnt(m.id)}</b><span>${esc(m.s)}</span></div>`).join('')}
-     <div><b>${used}</b><span>actifs cette semaine</span></div>
-     <div><b>${off.length}</b><span>sans accès</span></div></div></div>
-   ${wait.length?`<div class="card" style="border-color:var(--orange)">
-     <h2>Demandes en attente <span class="pill p-no">${wait.length}</span></h2>
-     <div class="tw"><table><tbody>${wait.map(x=>`<tr>
-       <td><b>${esc(x.p.name)||esc(x.p.email)||'—'}</b><div class="sm muted">${esc(x.p.email)}</div></td>
-       <td class="sm muted">demandé ${ago(x.p.at)}</td>
-       <td style="text-align:right">${MODS_A.map(m=>`<button class="orange" data-ok="${x.uid}|${m.id}">+ ${esc(m.s)}</button>`).join(' ')}
-           <button class="danger sm" data-del="${x.uid}">Refuser</button></td></tr>`).join('')}</tbody></table></div></div>`:''}
-   <div class="card"><h2>Étudiants et modules</h2>
-     ${act.length?`<div class="tw"><table><thead><tr><th>Étudiant</th><th>Activité</th><th>Progression</th><th>Abonnement par année</th><th>Essai gratuit</th><th>Accès aux modules</th><th></th></tr></thead>
-       <tbody>${act.sort((a,b)=>(b.seen.at||0)-(a.seen.at||0)).map(line).join('')}</tbody></table></div>`
-      :'<p class="muted">Personne pour l\'instant.</p>'}</div>
-   ${off.length?`<div class="card"><h2>Sans accès</h2>
-     <div class="tw"><table><tbody>${off.map(line).join('')}</tbody></table></div></div>`:''}`;
-
-  $('#mkkeys').onclick=async()=>{
-    try{
-      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-      const k5=await api('/secret/5.json'), k6=await api('/secret/6.json');
-      if(!k5||!k6) throw new Error('Clé secret/5 ou secret/6 introuvable dans Firebase');
-      const ikm=new Uint8Array([...b64(k5),...b64(k6)]);
-      const base=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);
-      const out={};
-      for(const n of ['pedia','sys','endo']){
-        const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new TextEncoder().encode('MedLagh'),info:new TextEncoder().encode(n)},base,256));
-        const key=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);
-        const raw=b64((await (await fetch('mod/'+n+'.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
-        try{ await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); }
-        catch(e){ throw new Error('La clé calculée n\'ouvre pas le module '+n+' : rien n\'a été enregistré.'); }
-        let s=''; bits.forEach(c=>s+=String.fromCharCode(c)); out[n]=btoa(s);
-      }
-      for(const n in out) await api('/secret/'+n+'.json','PUT',out[n]);
-      toast('✓ Clés installées : secret/pedia, secret/sys et secret/endo');
-    }catch(e){ toast(e.message); }
-  };
-  $('#fixste').onclick=async()=>{
-    try{
-      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-      const cand=new Set();
-      try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)){ const v=localStorage.getItem(k); if(v&&v.length>=40&&v.length<=48) cand.add(v.replace(/"/g,'')); } }catch(e){}
-      try{ const all=await api('/secret.json'); if(all&&typeof all==='object') for(const n in all) if(typeof all[n]==='string') cand.add(all[n].replace(/"/g,'')); }catch(e){}
-      for(const n of ['k','ste','6','5','sys','pedia','endo']){ try{ const v=await api('/secret/'+n+'.json'); if(v) cand.add(v); }catch(e){} }
-      const raw=b64((await (await fetch('mod/ste.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
-      let ok=null;
-      for(const v of cand){ try{ const key=await crypto.subtle.importKey('raw',b64(v),'AES-GCM',false,['decrypt']);
-        await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); ok=v; break; }catch(e){} }
-      if(!ok) throw new Error('Clé introuvable sur cet appareil ('+cand.size+' essayées). Ouvrez admin.html sur le téléphone ou le PC où Médecine du travail s\'ouvre encore.');
-      await api('/secret/ste.json','PUT',ok);
-      toast('✓ Médecine du travail réparée : clé enregistrée dans secret/ste');
-    }catch(e){ toast(e.message); }
-  };
-  $('#nkgo').onclick=async()=>{
-    const n=$('#nkm').value, k=($('#nkv').value||'').replace(/\s+/g,'').replace(/^"|"$/g,'');
-    if(!k){ toast('Collez la clé'); return; }
-    try{
-      const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-      const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
-      const raw=b64((await (await fetch('mod/'+n+'.enc?t='+Date.now(),{cache:'no-store'})).text()).trim());
-      try{ await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)); }
-      catch(e){ throw new Error('Cette clé n\'ouvre pas le module '+n+' : rien n\'a été enregistré.'); }
-      await api('/secret/'+n+'.json','PUT',k);
-      if((await api('/secret/'+n+'.json'))!==k) throw new Error('Écriture non confirmée par Firebase');
-      $('#nkv').value=''; toast('✓ Clé installée et vérifiée : secret/'+n);
-    }catch(e){ toast(e.message||String(e)); }
-  };
-  $('#encgo').onclick=async()=>{
-    const f=$('#encf').files[0], y=$('#ency').value; if(!f){ toast('Choisissez le fichier .json'); return; }
-    try{
-      const txt=await f.text(); JSON.parse(txt);
-      let k=null; try{ k=await api('/secret/'+y+'.json'); }catch(e){} if(!k) k=(prompt('Clé de la '+y+'e année introuvable ou illisible dans Firebase.\nCollez la clé (base64) :')||'').trim(); if(!k) throw new Error('Clé manquante');
-      const raw=Uint8Array.from(atob(k),c=>c.charCodeAt(0));
-      const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
-      const iv=crypto.getRandomValues(new Uint8Array(12));
-      const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(txt)));
-      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct); if(new TextDecoder().decode(pt)!==txt) throw new Error('Vérification échouée');
-      const all=new Uint8Array(12+ct.length); all.set(iv,0); all.set(ct,12);
-      let b=''; for(let i=0;i<all.length;i+=32768) b+=String.fromCharCode.apply(null,all.subarray(i,i+32768));
-      const out=new Blob([btoa(b)],{type:'text/plain'}); const a=document.createElement('a');
-      a.href=URL.createObjectURL(out); a.download=f.name.replace(/\.json$/i,'')+'.enc'; document.body.appendChild(a); a.click(); a.remove();
-      toast('✓ '+a.download+' téléchargé');
-    }catch(e){ toast(e.message||String(e)); }
-  };
-  $('#bulksys').onclick=async()=>{
-    const T=L.filter(x=>x.g.includes('ste')&&!x.g.includes('sys')); if(!T.length){ toast('Personne à ajouter'); return; }
-    if(!confirm('Donner « Maladies de système » à '+T.length+' étudiant(s) ?')) return;
-    try{ for(const x of T) await setGrant(x.uid,'sys',true); toast('✓ Accès donné à '+T.length+' étudiant(s)'); render(u); }catch(e){ toast(e.message); }
-  };
-  $('#cpuid').onclick=()=>{navigator.clipboard.writeText(u.uid);toast('UID copié')};
-  /* écrit toute la liste des modules d'un étudiant (évite de perdre les accès anciens) */
-  const setGrant=async(uid,id,val)=>{
-    const v=(USERS[uid]||{}); const cur={};
-    MODS_A.forEach(m=>cur[m.id]=grantA(v,m.id));
-    cur[id]=val; await api('/users/'+uid+'/mods.json','PUT',cur); };
-  document.querySelectorAll('[data-mod]').forEach(b=>b.onclick=async()=>{ const id=b.dataset.mod, on=MODST[id]!==false;
-    try{ await api('/mods/'+id+'.json','PUT',!on); toast(on?'Module fermé':'Module ouvert'); render(u); }catch(e){ toast(e.message); }});
-  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{
-    const [uid,id]=b.dataset.ok.split('|');
-    try{ await setGrant(uid,id,true); toast('Accès ouvert'); render(u); }catch(e){ toast(e.message); }});
-  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{
-    const [uid,id]=b.dataset.g.split('|'), on=b.classList.contains('on');
-    try{ await setGrant(uid,id,!on); render(u); }catch(e){ toast(e.message); }});
-  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=async()=>{
-    const [uid,y]=b.dataset.sub.split('|'); const cur=expA(USERS[uid],y);
-    const now=new Date(), def=new Date(now.getMonth()>=8?now.getFullYear()+1:now.getFullYear(),7,31);
-    const s=prompt(`Fin de l'abonnement ${y}ᵉ année (jj/mm/aaaa).\nLaissez vide pour retirer l'abonnement.`, new Date(cur||def).toLocaleDateString('fr-FR'));
-    if(s===null) return;
-    try{
-      if(!s.trim()){ await api('/users/'+uid+'/exp/'+y+'.json','DELETE'); toast('Abonnement retiré'); }
-      else{ const m=s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) throw new Error('Date invalide : utilisez jj/mm/aaaa');
-        const t=new Date(+m[3],+m[2]-1,+m[1],23,59,59).getTime();
-        await api('/users/'+uid+'/exp/'+y+'.json','PUT',t); toast('Abonnement '+y+'ᵉ année jusqu\'au '+s.trim()); }
-      render(u);
-    }catch(e){ toast(e.message); }});
-  document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=async()=>{
-    const [uid,id]=b.dataset.tr.split('|'); const m=MODS_A.find(x=>x.id===id); const cur=trialA(USERS[uid],id);
-    const def=new Date(Date.now()+7*86400000);
-    const s=prompt(`Essai gratuit « ${m.n} » jusqu'au (jj/mm/aaaa).\nLaissez vide pour retirer l'essai.`, new Date(cur||def).toLocaleDateString('fr-FR'));
-    if(s===null) return;
-    try{
-      if(!s.trim()){ await api('/users/'+uid+'/trial/'+id+'.json','DELETE'); toast('Essai retiré'); }
-      else{ const d=s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!d) throw new Error('Date invalide : utilisez jj/mm/aaaa');
-        await api('/users/'+uid+'/trial/'+id+'.json','PUT',new Date(+d[3],+d[2]-1,+d[1],23,59,59).getTime()); toast('Essai '+m.s+' jusqu\'au '+s.trim()); }
-      render(u);
-    }catch(e){ toast(e.message); }});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-    const uid=b.dataset.del, nm=((USERS[uid]||{}).profile||{}).email||uid;
-    if(!confirm('Supprimer '+nm+' ?\n\nToute sa progression sera perdue. S\'il se reconnecte, il repartira de zéro et réapparaîtra en attente.')) return;
-    try{ await api('/users/'+uid+'.json','DELETE'); await api('/data/'+uid+'.json','DELETE').catch(()=>{});
-         toast('Supprimé'); render(u); }catch(e){ toast(e.message); }});
+$('#rf').onclick=()=>load();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&auth.currentUser) load(true); });
+async function load(quiet){
+  try{ [U,CF,MS]=await Promise.all([api('/users'),api('/cfg'),api('/mods')]); U=U||{}; CF=CF||{}; MS=MS||{}; draw(); if(!quiet) toast('✓ À jour'); }
+  catch(e){ $('#app').innerHTML=`<div class="warn"><b>${esc(e.message)}</b></div>`; }
 }
-</script></body></html>
+const L=()=>Object.entries(U).map(([uid,v])=>({uid,v,p:v.profile||{},code:pcode(uid)}));
+const expA=(v,y)=>{ const e=v&&v.exp&&v.exp[y]; return typeof e==='number'&&e>Date.now()?e:null; };
+const trA=v=>{ const t=v&&v.trial; if(!t||typeof t.at!=='number') return null; return {mod:t.mod,end:t.at+TRIAL_MS,on:t.at+TRIAL_MS>Date.now()}; };
+function draw(){
+  const all=L(), now=Date.now();
+  const reqs=[]; all.forEach(x=>{ for(const [k,p] of Object.entries(x.v.pay||{})) if(p&&p.st==='wait') reqs.push({x,y:+k.slice(1),p}); });
+  reqs.sort((a,b)=>(a.p.at||0)-(b.p.at||0));
+  const trials=all.filter(x=>{ const t=trA(x.v); return t&&t.on; }).length;
+  const paid=y=>all.filter(x=>expA(x.v,y)).length;
+  const active=all.filter(x=>x.v.seen&&now-x.v.seen.at<7*86400000).length;
+  const q=Q.trim().toLowerCase();
+  const list=all.filter(x=>!q||[x.p.name,x.p.email,x.p.user,x.code].some(s=>(s||'').toLowerCase().includes(q)))
+    .sort((a,b)=>((b.v.seen&&b.v.seen.at)||b.p.at||0)-((a.v.seen&&a.v.seen.at)||a.p.at||0)).slice(0,q?200:60);
+  $('#app').innerHTML=`
+  <div class="card"><div class="stats">
+    <div class="${reqs.length?'hot':''}"><b>${reqs.length}</b><span>reçus à vérifier</span></div>
+    <div><b>${all.length}</b><span>inscrits</span></div>
+    <div><b>${trials}</b><span>essais en cours</span></div>
+    ${YRS.map(y=>`<div><b>${paid(y)}</b><span>pack ${y}ᵉ année</span></div>`).join('')}
+    <div><b>${active}</b><span>actifs (7 jours)</span></div></div></div>
+  <div class="card"><div class="swrow"><div><b>Essais gratuits ouverts</b><div class="sm muted">Fermez quand vous atteignez votre limite. Les achats restent toujours possibles.</div></div>
+    <button class="sw ${CF.open===true?'on':''}" data-open aria-label="Ouvrir ou fermer les essais"><i></i></button></div></div>
+  <div class="card"><h2>Reçus à vérifier ${reqs.length?`<span class="pill p-wt">${reqs.length}</span>`:''}</h2>
+    ${reqs.length?reqs.map(({x,y,p})=>{ const id=x.uid+'|'+y;
+      return `<div class="req"><div class="top"><div><div class="nm">${esc(x.p.name||x.p.email||'—')}</div><div class="sm muted">${esc(x.p.email)}</div></div>
+        <div style="text-align:right"><div><b>Pack ${y}ᵉ année</b> · ${p.amt||'?'} DA</div><div class="sm muted">envoyé ${fdt(p.at)} · <span class="code">${esc(p.code||x.code)}</span></div></div></div>
+        ${OPEN.has(id)?(IMG[id]?`<img src="${IMG[id]}" alt="Reçu">`:'<p class="sm muted">Chargement du reçu…</p>'):''}
+        <div class="acts"><button data-see="${id}">${OPEN.has(id)?'Masquer':'Voir le reçu'}</button>
+          <button class="ok" data-acc="${id}">Accepter</button><button class="no" data-ref="${id}">Refuser</button></div></div>`; }).join('')
+      :'<p class="empty">Aucun reçu en attente.</p>'}</div>
+  <div class="card"><h2>Étudiants</h2>
+    <input id="q" placeholder="Rechercher : nom, e-mail ou code ML-…" value="${esc(Q)}">
+    <div style="margin-top:6px">${list.map(x=>{ const t=trA(x.v), bl=x.v.blocked===true;
+      return `<div class="stu"><div class="row" style="justify-content:space-between"><div><b>${esc(x.p.name||'—')}</b> ${bl?'<span class="pill p-no">bloqué</span>':''}
+          <div class="sm muted">${esc(x.p.email)} · <span class="code">${x.code}</span> · vu ${ago(x.v.seen&&x.v.seen.at)}${x.v.seen&&x.v.seen.n?` · ${x.v.seen.n} QCM faits`:''}</div></div></div>
+        <div class="chips">${YRS.map(y=>{ const e=expA(x.v,y), p=x.v.pay&&x.v.pay['y'+y];
+          return `<button class="chip ${e?'on':''}" data-pk="${x.uid}|${y}" title="${e?'Retirer':'Donner'} le pack ${y}ᵉ année">${y}ᵉ ${e?'→ '+fd(e):p&&p.st==='no'?': refusé':p&&p.st==='wait'?': en attente':': —'}</button>`; }).join('')}
+          ${t?`<button class="chip ${t.on?'on':''}" data-rt="${x.uid}" title="Réinitialiser l'essai (l'étudiant pourra en refaire un)">Essai ${esc(MN[t.mod]||t.mod)} : ${t.on?'fin '+fdt(t.end):'terminé'} ✕</button>`:'<span class="chip muted">pas d\'essai</span>'}
+          <button class="chip ${bl?'no':''}" data-bl="${x.uid}">${bl?'Débloquer':'Bloquer'}</button></div></div>`; }).join('')||'<p class="empty">Personne.</p>'}</div>
+    ${!q&&all.length>60?`<p class="sm muted">60 plus récents affichés : utilisez la recherche pour les autres.</p>`:''}</div>
+  <div class="card"><h2>Modules visibles</h2><p class="sm muted" style="margin-top:0">Un module fermé n'apparaît à personne (par exemple pendant une mise à jour).</p>
+    ${MODS.map(([id,n,y])=>{ const on=MS[id]!==false; return `<div class="swrow"><div><b>${n}</b> <span class="sm muted">${y}ᵉ année</span></div><button class="sw ${on?'on':''}" data-mod="${id}" aria-label="${on?'Fermer':'Ouvrir'} ${n}"><i></i></button></div>`; }).join('')}</div>`;
+  $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Clés des modules</h2>
+    <p class="sm muted" style="margin-top:0">Pour ajouter ou corriger un module dans une nouvelle discussion avec Claude : téléchargez les clés et joignez le fichier à la discussion. Ne les publiez jamais ailleurs.</p>
+    <div class="row"><button id="kdl">Télécharger les clés</button></div>
+    <p class="sm muted" style="margin:14px 0 6px">Installer la clé d'un nouveau module (fichier <code>cles-…json</code> donné par Claude) :</p>
+    <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div></div>`);
+  $('#kdl').onclick=async()=>{ try{ const k=await api('/secret'); const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(k||{},null,1)],{type:'application/json'})); a.download='cles-medlagh.json'; a.click(); }catch(e){ toast(e.message); } };
+  $('#kgo').onclick=async()=>{ const f=$('#kup').files[0]; if(!f) return toast('Choisissez le fichier de clés');
+    try{ const o=JSON.parse(await f.text()); const ks=Object.entries(o).filter(([k,v])=>/^t?[a-z0-9]{1,16}$/.test(k)&&typeof v==='string'&&v.length===44);
+      if(!ks.length) throw new Error('Aucune clé valide dans ce fichier');
+      const cur=(await api('/secret'))||{}; const rep=ks.filter(([k,v])=>cur[k]&&cur[k]!==v).map(([k])=>k);
+      if(!confirm(`Installer ${ks.length} clé(s) : ${ks.map(x=>x[0]).join(', ')} ?${rep.length?`\n\nAttention : ${rep.join(', ')} remplace(nt) une clé existante.`:''}`)) return;
+      for(const [k,v] of ks) await api('/secret/'+k,'PUT',v); toast('✓ Clés installées'); }catch(e){ toast(e.message); } };
+  const qi=$('#q'); qi.oninput=()=>{ Q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(()=>{ draw(); const n=$('#q'); n.focus(); n.setSelectionRange(Q.length,Q.length); },250); };
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b||!auth.currentUser) return; const d=b.dataset;
+  try{
+    if('open' in d){ const v=CF.open!==true; await api('/cfg/open','PUT',v); CF.open=v; draw(); toast(v?'✓ Essais gratuits ouverts':'Essais gratuits fermés'); }
+    else if(d.mod){ const on=MS[d.mod]!==false; await api('/mods/'+d.mod,'PUT',on?false:null); if(on) MS[d.mod]=false; else delete MS[d.mod]; draw(); }
+    else if(d.see){ if(OPEN.has(d.see)){ OPEN.delete(d.see); draw(); return; } OPEN.add(d.see); draw();
+      const [uid,y]=d.see.split('|'); IMG[d.see]=await api('/rcpt/'+uid+'/y'+y); draw(); }
+    else if(d.acc){ const [uid,y]=d.acc.split('|'); const x=U[uid], nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
+      if(!confirm(`Accepter le paiement de ${nm} et ouvrir le Pack ${y}ᵉ année jusqu'au ${fd(PACK_END)} ?`)) return; b.disabled=true;
+      await api('/users/'+uid,'PATCH',{['exp/'+y]:PACK_END,['pay/y'+y+'/st']:'ok',['pay/y'+y+'/ok']:{'.sv':'timestamp'}});
+      x.exp=Object.assign(x.exp||{},{[y]:PACK_END}); x.pay['y'+y].st='ok'; draw(); toast('✓ Pack '+y+'ᵉ année ouvert pour '+nm); }
+    else if(d.ref){ const [uid,y]=d.ref.split('|'); const x=U[uid];
+      const w=prompt('Motif du refus (l\'étudiant le verra) :\n'+REFUS.map((r,i)=>(i+1)+'. '+r).join('\n')+'\n\nTapez un numéro ou votre propre motif.',''); if(w===null) return;
+      const why=(REFUS[+w-1]||w.trim()||'Reçu non valide').slice(0,280);
+      await api('/users/'+uid+'/pay/y'+y,'PATCH',{st:'no',why}); x.pay['y'+y].st='no'; x.pay['y'+y].why=why; draw(); toast('Reçu refusé'); }
+    else if(d.pk){ const [uid,y]=d.pk.split('|'); const x=U[uid], on=!!expA(x,+y), nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
+      if(!confirm(on?`Retirer le Pack ${y}ᵉ année à ${nm} ?`:`Donner le Pack ${y}ᵉ année à ${nm} jusqu'au ${fd(PACK_END)} (sans reçu) ?`)) return;
+      await api('/users/'+uid+'/exp/'+y,'PUT',on?null:PACK_END); x.exp=x.exp||{}; if(on) delete x.exp[y]; else x.exp[y]=PACK_END; draw(); }
+    else if(d.rt){ const x=U[d.rt]; if(!confirm('Réinitialiser l\'essai ? L\'étudiant pourra choisir un nouvel essai de 4 jours.')) return;
+      await api('/users/'+d.rt+'/trial','DELETE'); delete x.trial; draw(); }
+    else if(d.bl){ const x=U[d.bl], bl=x.blocked===true; if(!confirm(bl?'Débloquer cet étudiant ?':'Bloquer cet étudiant ? Il perd l\'accès à tous les modules.')) return;
+      await api('/users/'+d.bl+'/blocked','PUT',bl?null:true); if(bl) delete x.blocked; else x.blocked=true; draw(); }
+  }catch(err){ toast(err.message); b.disabled=false; }
+});
+</script>
+</body></html>

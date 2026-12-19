@@ -14,3 +14,19 @@ Les pages continuent d'utiliser le nom normal (`mod/gygy/of2/o_x.png`) : rien à
 Une clé par module, pour pouvoir offrir l'essai d'un seul module :
 gygy → `secret/5`, pedia → `secret/pedia`, ste et fichiers à la racine → `secret/6`, sys → `secret/sys`.
 Ne jamais mettre une clé dans le dépôt.
+
+## Version 2 (décembre 2026) : deux clés par module
+
+Depuis la V2, chaque module a **deux** clés dans Firebase :
+
+| Clé | Sert à | Exemple |
+|---|---|---|
+| `secret/<nom>` | captures, cours, PDF (`*.x`, service worker) | `secret/neuro`, `secret/5` (gygy), `secret/6` (ste) |
+| `secret/t<nom>` | texte des QCM (`mod/<id>.enc`), livre `poche.enc`, corrections de l'éditeur | `secret/tneuro`, `secret/t5`, `secret/t6` |
+
+Les règles Firebase donnent les deux clés d'un module seulement à : l'administrateur, un abonné
+du pack de l'année (`users/<uid>/exp/<année>`), ou un essai en cours de ce module (`users/<uid>/trial`).
+
+Pour travailler sur un module dans une nouvelle discussion : admin.html → « Télécharger les clés »,
+joindre le fichier à la discussion. Pour un nouveau module : Claude crée les deux clés et donne un
+fichier `cles-<module>.json`, à installer depuis admin.html → « Installer ».
