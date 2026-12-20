@@ -43,3 +43,8 @@ désormais dans le dépôt **annee5** (servi à `medlagh.com/annee5/`), et `mod/
 (`medlagh.com/annee6/`). Les pages gardent les mêmes adresses (`mod/pedia/of2/…`) : c'est le service worker
 (`sw.js`, table `HOST`) qui va chercher le fichier `.x` dans le bon dépôt. Toute nouvelle capture d'un module
 de 5e ou 6e année doit être chiffrée puis envoyée dans annee5 ou annee6, pas ici. La 3e année reste ici.
+
+## 20/12/2026 : module Parasitologie (3e année)
+Module `parasito` (95 QCM, 3 examens, corrections courtes, sans captures ni essai gratuit : `notrial:1`).
+Clés `secret/tparasito` (texte) et `secret/parasito` (captures, inutilisée pour l'instant), installées depuis
+admin.html → « Installer ». Les règles Firebase doivent donner ces clés aux abonnés du Pack 3e année.
