@@ -826,6 +826,13 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .actl .exp{text-align:center;margin:4px 0 14px;font-size:.92rem}.actl .cth{font-size:1.1rem;font-weight:700;margin:14px 0 6px}
 .acch{display:flex;align-items:center;gap:10px;font-size:1.05rem;padding-bottom:12px;border-bottom:1px solid var(--line,#e3e5ef);margin-bottom:12px}.acch svg{color:#f39c0b}
 .acc .paybox{border:1.5px dashed var(--line,#d0d3e2)}
+.btn-trial{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:10px 20px;background-color:#059669;color:#fff;font-size:14px;font-weight:500;font-family:inherit;border-radius:8px;border:1px solid rgba(255,255,255,.12);box-shadow:0 1px 2px rgba(0,0,0,.08);cursor:pointer;transition:background-color 150ms ease,transform 150ms cubic-bezier(.2,0,0,1),box-shadow 150ms ease}
+.btn-trial:hover{background-color:#047857;transform:translateY(-1px);box-shadow:0 4px 12px rgba(5,150,105,.22)}
+.btn-trial:active{transform:translateY(0) scale(.98)}
+.btn-trial::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:trial-shimmer 4s infinite;pointer-events:none}
+@keyframes trial-shimmer{0%,70%{left:-100%}100%{left:200%}}
+.btn-trial .arrow{transition:transform 150ms ease}.btn-trial:hover .arrow{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.btn-trial::after{animation:none}}
 .go.nv2{background:#1d1b4f!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:8px}
 .ct .go{border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;font-weight:800;padding:.95em 1.2em;background:#1d1b4f;color:#fff;box-shadow:0 6px 16px rgba(29,27,79,.22)}
 .ct .go.or{background:#f39c0b;color:#141414;box-shadow:0 6px 16px rgba(243,156,11,.3)}.ct .go:disabled{opacity:.45;box-shadow:none}
@@ -2764,7 +2771,7 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
        ${S.rimg?`<button class="lnk" data-a="rclear">Choisir une autre photo</button>`:''}
        <p class="gerr" id="payerr" role="alert">${esc(S.payerr||'')}</p>
        <button class="go or" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div></div>
-      ${canTrial?`<button class="go nv2" data-a="trialgo">${ico('sparkles',18)} Essai gratuit · 4 jours</button>`:''}
+      ${canTrial?`<button class="btn-trial" data-a="trialgo">${ico('sparkles',16)}<span>Essai gratuit · 4 jours</span><span class="arrow" aria-hidden="true">→</span></button>`:''}
       ${P.trial&&t&&t.on?`<p class="pkn">Essai en cours : <b>${esc(t.m?t.m.name:'')}</b>, il reste ${left(t.end)}.</p>`:''}`;
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
    <div class="actv" style="--pk:${PKC[y]}"><div class="actl">
