@@ -2,11 +2,14 @@
    Les captures, cours et PDF sont stockés chiffrés (fichier + ".x").
    Ce service worker les déchiffre à la volée avec la clé de l'année,
    reçue de Firebase après connexion (jamais présente dans le dépôt). */
-const C='medlagh-v54', KC='mt-keys', KU='/__mt_keys';
+const C='medlagh-v55', KC='mt-keys', KU='/__mt_keys';
 const PROT=/^\/(mod\/[^/]+\/.+|cours\/.+|of2\/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$/;
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',
   pdf:'application/pdf',json:'application/json',mp4:'video/mp4',txt:'text/plain'};
 const KEYN={immuno:'immuno',anapath:'anapath',pharma:'pharma',gygy:'5',pedia:'pedia',endo:'endo',neuro:'neuro',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
+/* fichiers des modules de 5e et 6e année : hébergés dans les dépôts annee5 et annee6 (medlagh.com/annee5/…) */
+const HOST={gygy:'/annee5',pedia:'/annee5',endo:'/annee5',ste:'/annee6',sys:'/annee6'};
+const hostOf=p=>{ const m=p.match(/^\/mod\/([^/]+)\//); return (m&&HOST[m[1]])||''; };
 const yearOf=p=>{ const m=p.match(/^\/mod\/([^/]+)\//); return (m&&KEYN[m[1]])||'6'; };
 
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./logo-w.webp','./logo-wd.webp']).catch(()=>{}))); });
@@ -20,9 +23,10 @@ async function keysFor(n){                              // clé du module d'abor
 }
 const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function openProt(path){
-  const url=path+'.x', c=await caches.open(C);
+  const url=hostOf(path)+path+'.x', c=await caches.open(C);
   let res=null;
   try{ res=await fetch(url,{cache:'no-cache'}); if(res.ok) c.put(url,res.clone()); else res=null; }catch(e){}
+  if(!res&&url!==path+'.x'){ try{ const r2=await fetch(path+'.x',{cache:'no-cache'}); if(r2.ok){ res=r2; c.put(url,r2.clone()); } }catch(e){} }   // secours : ancienne adresse
   if(!res) res=await c.match(url);
   if(!res) return new Response('',{status:404});
   const raw=new Uint8Array(await res.arrayBuffer());

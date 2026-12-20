@@ -36,3 +36,10 @@ fichier `cles-<module>.json`, à installer depuis admin.html → « Installer »
 Toutes les captures, cours et PDF (fichiers `.x`) ont été rechiffrés avec de nouvelles clés (`secret/<nom>`),
 car les anciennes étaient passées dans des conversations. L'historique Git a été remis à zéro pour que les
 anciens fichiers ne soient plus téléchargeables. Les clés ne sont jamais dans le dépôt.
+
+## 20/12/2026 : fichiers de 5e et 6e année dans des dépôts séparés
+GitHub Pages limite chaque site publié à 1 Go. Les dossiers `mod/gygy`, `mod/pedia`, `mod/endo` sont
+désormais dans le dépôt **annee5** (servi à `medlagh.com/annee5/`), et `mod/ste`, `mod/sys` dans **annee6**
+(`medlagh.com/annee6/`). Les pages gardent les mêmes adresses (`mod/pedia/of2/…`) : c'est le service worker
+(`sw.js`, table `HOST`) qui va chercher le fichier `.x` dans le bon dépôt. Toute nouvelle capture d'un module
+de 5e ou 6e année doit être chiffrée puis envoyée dans annee5 ou annee6, pas ici. La 3e année reste ici.
