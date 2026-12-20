@@ -830,13 +830,13 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .ct .go{border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;font-weight:800;padding:.95em 1.2em;background:#1d1b4f;color:#fff;box-shadow:0 6px 16px rgba(29,27,79,.22)}
 .ct .go.or{background:#f39c0b;color:#141414;box-shadow:0 6px 16px rgba(243,156,11,.3)}.ct .go:disabled{opacity:.45;box-shadow:none}
 .trw{max-width:760px;margin:0 auto}
-.welw{max-width:720px;margin:4px auto 0}
+.welw{max-width:780px;margin:4px auto 0}.welw .wk,.welw .wh{text-align:center}
 .wk{margin:0;font-size:.85rem;color:var(--muted,#6b7088)}.wh{margin:2px 0 16px;font-size:1.6rem;font-weight:900;color:var(--ink,#1d1b4f)}
-.wcard{background:#c62828;color:#fff;border-radius:10px;padding:18px 20px}
-.wcard h3{display:flex;align-items:center;gap:9px;margin:0 0 6px;font-size:1.08rem;color:#fff}.wcard h3 svg{color:#fff;flex:none}
-.wcard p{margin:0;color:#fde4e4;line-height:1.55;max-width:62ch}
+.wcard{background:#c62828;color:#fff;border-radius:12px;padding:40px 36px;text-align:center;margin-top:28px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wcard h3{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 12px;font-size:1.6rem;color:#fff}.wcard h3 svg{color:#fff;flex:none;width:44px;height:44px}
+.wcard p{margin:0 auto;color:#fde4e4;line-height:1.6;max-width:52ch;font-size:1.05rem}
 .ct .wcard .go.or{background:#fff;color:#c62828}.ct .wcard .go.or:hover{background:#fde4e4}
-.wact{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.wact{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px}
 .ct .wact .go{width:auto;margin:0;padding:.85em 1.6em;box-shadow:none}
 .wtry{background:none;border:0;padding:6px 2px;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .wtry:hover{color:#fde4e4}
@@ -848,6 +848,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .wsoon{margin:10px 2px 0;font-size:.88rem;color:var(--muted,#6b7088)}
 @media (max-width:560px){.wrow{grid-template-columns:1fr auto 18px}.wd{grid-column:1/2;grid-row:2}.wact .go{width:100%}.wcard{padding:20px}}
 .actl{border-top:5px solid var(--pk)}.actl .prc,.actl h2{color:var(--pk)}
+.sltry{margin-top:14px;background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:4px}.sltry:hover{opacity:.85}
 .tghelp{text-align:center;font-size:14px;margin:14px 0 4px;color:var(--mut,#8a8fa8)}.tghelp a{color:#3b82f6;font-weight:600;text-decoration:underline}
 .pickpage{min-height:calc(100*var(--dvh));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;
  background:radial-gradient(900px 500px at 15% -5%,rgba(94,78,214,.12),transparent 65%),var(--bg)}
@@ -2719,9 +2720,6 @@ function vWelcome(){ const t=trialInfo(), pre=firstName();
      <p>Vos modules sont vides. Prenez le pack de votre année pour ouvrir ses examens, ses questions corrigées et les captures du cours${t?'':`, ou essayez un module de 3<sup>e</sup> année gratuitement pendant 4 jours`}.</p>
      <div class="wact"><button class="go or" data-a="packs">Voir les packs</button>${t?'':`<button class="wtry" data-a="trialgo">Essayer gratuitement</button>`}</div></section>
    ${shopNotes()}
-   <h3 class="wsub">Packs 2026-2027</h3>
-   <div class="wlist">${av.map(row).join('')}</div>
-   ${soon.length?`<p class="wsoon">${soon.map(ORD).join(', ')} année : bientôt disponibles.</p>`:''}
   </div>`; }
 /* outil vide (étudiant sans abonnement) */
 const TOOLN={home:'Accueil',search:'Rechercher',cours:'Session par cours',plan:'Planning',exam:'Session par examen',flash:'Flashcards',sessions:'Mes sessions',mastery:'Ma maîtrise',wrong:'Mes erreurs',favs:'Marquées',notes:'Mes notes',courses:'Drive promo',docs:'Documents PDF',stats:'Statistiques'};
@@ -2740,7 +2738,7 @@ function vPacks(){ const y=S.cy||3, P=PACKS[y]||{}, ms=packMods(y), e=expY(y), o
      <div class="slide${on?'':' off'}" style="--pk:${PKC[y]}"><span class="sp">Médecine</span>
        <h3>${ORD(y)} année</h3>
        <p class="sd">${on?'1 pack est disponible :':'Bientôt disponible'}</p>
-       ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>`:''}
+       ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>${P.trial&&!e&&!trialInfo()?`<button class="sltry" data-a="trialgo">Essayer gratuitement</button>`:''}`:''}
      </div>
      <button class="carr r" data-a="cy" data-v="${y===6?1:y+1}" aria-label="Année suivante">${ico('next',26)}</button>
    </div>
