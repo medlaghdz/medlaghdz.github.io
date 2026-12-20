@@ -214,7 +214,7 @@ table.t{border-collapse:collapse;font-size:.86rem;margin:.4em 0;background:var(-
 table.t td,table.t th{border:1px solid var(--line);padding:.3em .45em;text-align:center}
 table.t tr:first-child td,table.t th{background:var(--surface2);font-weight:700}
 .tscroll{overflow-x:auto}
-.stem{margin-top:10px;font-weight:700;font-size:1.08rem;line-height:1.42;background:var(--surface);border-radius:12px}
+.stem.pl{white-space:pre-line} .stem{margin-top:10px;font-weight:700;font-size:1.08rem;line-height:1.42;background:var(--surface);border-radius:12px}
 .opts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .opt{width:100%;text-align:left;display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:11px;padding:.6em .8em;font-size:1.04rem;line-height:1.38;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .opt .k{font-weight:900;min-width:1.4em;color:var(--navy2)}
@@ -1265,6 +1265,7 @@ const RES={
   neuro:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{nc:'1k-XSti-a_bdUYV1rT5obfkeLGhyQZwSv',ext:'1DznwLazRmkZ3v8fbK16ykSw4fm4tNJ0u',coord:'1BQ8xlVF_2ougTJuxWjl9NeNxvP6Ys4Il',cut:'1y6rJQ_D3OfsR5p-NQYkfz6fzNH2R5u7o',loco:'1QmL5-D3uRWVxVfbzEUUlY31pGC-xNwVa'},local:{},auth:{mot:'Dr F. BENMEDIOUNI',par:'Dr F. BENMEDIOUNI',nc:'Dr W. MESMOUS',ext:'Dr W. MESMOUS',alg:'Pr A. TALEB',sensex:'Dr B. BENZIANE',senstr:'Dr B. BENZIANE',coord:'Dr F. BENLABIDI',cut:'Dr F. BENLABIDI',loco:'Dr M. HAMMACHE',cons:'Dr L. BENSAKHRIA',hic:'Dr L. BENSAKHRIA',lcr:'Dr BELAHADJI',enz:'Pr RAAF',img:'Dr BOUDIA',oss:'Dr N. BOUALI'},dauth:'UEI 2 · 3e année',poly:'',polysub:'',pdfs:[]},
   pharma:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'Pharmacologie · 3e année',poly:'',polysub:'',pdfs:[]},
   anapath:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{intro:'Dr A. BENAIDJA',lesions:'Dr A. BENAIDJA',mort:'Dr A. BENAIDJA',metab:'Dr A. BENAIDJA',mec:'Dr A. OGAB',vasc:'Dr A. OGAB',carcino:'Dr A. OGAB'},dauth:'Anatomie pathologique · 3e année',poly:'',polysub:'',pdfs:[]},
+  endo3:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'Endocrinologie (UEI 3) · 3e année',poly:'',polysub:'',pdfs:[]},
   parasito:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'Parasitologie · 3e année',poly:'',polysub:'',pdfs:[]},
   immuno:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{tech1:'Dr H.M.I. SIGA',tech2:'Dr H.M.I. SIGA',pps:'Dr H.M.I. SIGA',hs1:'Dr H.M.I. SIGA',hs2:'Dr H.M.I. SIGA',hs3:'Dr H.M.I. SIGA',hs4:'Dr H.M.I. SIGA',hla:'Dr H.M.I. SIGA',mai:'Dr H.M.I. SIGA',dip:'Dr H.M.I. SIGA',gamma:'Dr H.M.I. SIGA',thera:'Dr H.M.I. SIGA'},dauth:'Immunologie · 3e année',poly:'',polysub:'',pdfs:[]},
   sys:{drive:{},local:{},auth:{les:'Dr M. HAMMACHE',sapl:'Dr M. HAMMACHE',vasc:'Dr M. HAMMACHE',mai:'Dr M. HAMMACHE',sib:'Dr M. HAMMACHE',sgs:'Dr F. BENLABIDI',amy:'Dr F. BENLABIDI',trt:'Pr B. BENZIANE',rares:'Pr F. BENMEDIOUNI',scs:'Pr F. BENMEDIOUNI',aan:'Pr F. BENMEDIOUNI',behcet:'Dr W. MESMOUS',mainf:'Pr S. CHEMALI'},dauth:'',poly:'',polysub:'',pdfs:[]}
@@ -1347,6 +1348,7 @@ const MODS=[
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
  {id:'immuno',y:3,kc:'immuno',name:'Immunologie',book:'Immuno en poche',sub:'Immunologie clinique · 3e année',nq:100,nex:3,ntip:55,ncard:0},
  {id:'parasito',y:3,kc:'parasito',name:'Parasitologie',sub:'Parasitologie et mycologie · 3e année',nq:95,nex:3,ntip:0,ncard:0,notrial:1},
+ {id:'endo3',y:3,kc:'endo3',name:'Endocrinologie (UEI 3)',sub:'Endocrinologie, appareils urinaire et génital · 3e année',nq:283,nex:4,ntip:0,ncard:0,notrial:1},
  {id:'ste', y:6,kc:'6',mk:'6',name:'Médecine du travail',    sub:'Dr S. LEBOUABI',nq:446,nex:8,ntip:131,ncard:87},
  {id:'sys', y:6,kc:'sys',name:'Maladies de système',book:'Maladies de système en poche',sub:'Dr BENLAABIDI',nq:131,nex:3,ntip:17,ncard:0}
 ];
@@ -1364,7 +1366,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261220170000';   // version du build (remplacée à la compilation)
+const BUILDV='20261220210000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1421,7 +1423,7 @@ const SY={
 const B64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function swKeys(){                       // copie des clés de l'appareil pour le service worker
   if(!('caches' in window)) return;
-  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k(\d+|pedia|sys|endo|neuro|pharma|anapath|immuno|parasito)$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
+  try{ const o={}; for(const k of Object.keys(localStorage)) if(/^mt_k(\d+|pedia|sys|endo|neuro|pharma|anapath|immuno|parasito|endo3)$/.test(k)) o[k.slice(4)]=localStorage.getItem(k);
     const c=await caches.open('mt-keys');
     if(Object.keys(o).length) await c.put('/__mt_keys',new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}));
     else await c.delete('/__mt_keys'); }catch(e){}
@@ -2323,7 +2325,7 @@ function snippet(text,w){ const t=String(text).replace(/\*\*|\[\[|\]\]/g,''); co
   for(const x of w){ const nn=norm(sn); let out='', k=0, j; const src=sn; let res=''; let last=0; let idx=nn.indexOf(x);
     if(idx<0) continue; res=''; last=0; while(idx>=0){ res+=esc(src.slice(last,idx))+'<mark class="sm">'+esc(src.slice(idx,idx+x.length))+'</mark>'; last=idx+x.length; idx=nn.indexOf(x,last); } res+=esc(src.slice(last)); h=res; break; }
   return h; }
-const KWS={parasito:['paludisme','leishmaniose','bilharziose','kyste hydatique','dermatophyte','Candida'],immuno:['Coombs','Mancini','Arthus','HLA','Bruton','Waldenström'],anapath:['amylose','granulome','infarctus','métaplasie','apoptose','mélanome'],pharma:['cytochrome P450','curare','atropine','bêta-bloquant','DL50','stupéfiants'],neuro:['Babinski','Romberg','Brown-Séquard','Wallenberg','Glasgow','HIC'],endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
+const KWS={endo3:['goitre','Basedow','Cushing','acidocétose','hypercalcémie','colique néphrétique'],parasito:['paludisme','leishmaniose','bilharziose','kyste hydatique','dermatophyte','Candida'],immuno:['Coombs','Mancini','Arthus','HLA','Bruton','Waldenström'],anapath:['amylose','granulome','infarctus','métaplasie','apoptose','mélanome'],pharma:['cytochrome P450','curare','atropine','bêta-bloquant','DL50','stupéfiants'],neuro:['Babinski','Romberg','Brown-Séquard','Wallenberg','Glasgow','HIC'],endo:['acidocétose','Basedow','hyperparathyroïdie','Cushing','SOPK','LADA'],gygy:['pré-éclampsie','hémorragie de la délivrance','bassin','Bracht','cancer du col','diabète gestationnel'],ste:['amiante','21 jours','plombémie','TMP 42','Caplan'],pedia:['nouveau-né','ictère','asthme','convulsions'],sys:['lupus','anti-SSA','amylose','Behçet','Horton','Schirmer']};
 const kwList=()=>(KWS[CUR]||KWS.ste).join(', ');
 const QL=qid=>QI[qid]?`${QI[qid].label} · Q${QI[qid].n}`:qid;
 function bookSearch(term){ const w=norm(term).split(/\s+/).filter(x=>x.length>1); if(!w.length) return []; return (BOOK||[]).filter(p=>w.every(x=>norm(p.t).includes(x))).map(p=>({p,w})); }
@@ -2569,7 +2571,7 @@ function vQuiz(){
     ${caseHTML(q)}
     ${(q.imgs||[]).map(k=>CAPS['img:'+k]?`<div class="cap"><img src="${cimg('img:'+k)}" data-a="zoom" data-v="img:${k}" alt="Document de la question"></div>`:'').join('')}
     ${(q.tables||[]).map(t=>`<div class="tscroll" style="margin-top:8px"><table class="t">${t.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}
-    <div class="stem hlz" data-hk="st:${q.id}">${rich(q.stem)}</div>
+    <div class="stem hlz${q.pl?' pl':''}" data-hk="st:${q.id}">${rich(q.stem)}</div>
     ${warnSplit(q)[0].length?`<div class="note">${warnSplit(q)[0].map(esc).join(' ')}</div>`:''}`;
   if(q.type==='match'){
     h+=`<div class="legend">${q.right.map(([k,t])=>`<span><b>${esc(k==='0'?'∅':k)}</b>${esc(t)}</span>`).join('')}</div><div class="opts">`;
@@ -2594,7 +2596,7 @@ function vQuiz(){
       else if(pk) cl='sel';
       let why='';
       if(done){ const pv=q.p[L]||[null,'']; const show=(inK!==pk)||S.open.has(L);
-        why=show?`<span class="why ${pv[0]||''}">${rich(pv[1])}</span>`:`<span class="whyb">Pourquoi ? ▾</span>`; }
+        why=!pv[1]?'':show?`<span class="why ${pv[0]||''}">${rich(pv[1])}</span>`:`<span class="whyb">Pourquoi ? ▾</span>`; }
       const sk=!done&&(s.strk&&s.strk[q.id]||[]).includes(L);
       return `<button class="opt ${cl} ${done?'done':''} ${sk?'struck':''}" data-a="${done?'why':'opt'}" data-v="${esc(L)}"><span class="k">${esc(dispL(q,L))}.</span><span class="tx">${rich(t)}${why}</span>${mk?`<span class="mk">${mk}</span>`:''}${done?'':`<span class="stk" data-a="strike" data-v="${esc(L)}" role="button" title="${sk?'Rétablir':'Barrer'} la proposition" aria-label="Barrer la proposition ${esc(L)}">${ico(sk?'repeat':'x',15)}</span>`}</button>`;
     }).join('')+`</div>`;
