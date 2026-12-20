@@ -2704,7 +2704,7 @@ const firstName=()=>((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU
 function shopNotes(){ const t=trialInfo(), n=[];
   if(t&&!t.on&&!expY(t.m?t.m.y:0)) n.push(`Votre essai gratuit de <b>${esc(t.m?t.m.name:t.mod)}</b> est terminé. Pour continuer, prenez le pack de votre année.`);
   for(const y of ALLYEARS){ const p=payOf(y); if(!p||expY(y)) continue;
-    if(p.st==='wait') n.push(`Votre reçu pour le pack ${ORD(y)} année est en cours de vérification. Le pack s'ouvrira dès sa validation, en général sous 24 h.`);
+    if(p.st==='wait') n.push(`Votre reçu pour le pack ${ORD(y)} année est en cours de vérification. Le pack s'ouvrira dès sa validation, en général sous 60 min.`);
     if(p.st==='no') n.push(`Votre reçu pour le pack ${ORD(y)} année a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Vous pouvez en envoyer un nouveau.`); }
   return n.map(x=>`<p class="wnote">${x}</p>`).join(''); }
 function vShop(){
@@ -2759,12 +2759,12 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
   const canTrial=P.trial&&!e&&!t;
   let right;
   if(e) right=`<div class="pkst ok big">§check§ Votre pack est actif jusqu'au ${fmtD(e)}</div><button class="go" data-a="shopquit">Ouvrir mes modules</button>`;
-  else if(p&&p.st==='wait') right=`<div class="pkst wt big">§clock§ Reçu envoyé le ${fmtD(p.at)} : en cours de vérification</div><p class="pkn">Votre pack s'ouvrira dès que le paiement sera vérifié, en général sous 24 h.</p>`;
+  else if(p&&p.st==='wait') right=`<div class="pkst wt big">§clock§ Reçu envoyé le ${fmtD(p.at)} : en cours de vérification</div><p class="pkn">Votre pack s'ouvrira dès que le paiement sera vérifié, en général sous 60 min.</p>`;
   else right=`<div class="acc"><div class="acch">${ico('card',22)}<b>Virement par CCP ou BaridiMob</b></div>
       <div class="accb">
        <ol class="paysteps"><li><b>1</b><span>Envoyez <b>${P.price} DA</b> par CCP ou par BaridiMob.</span></li>
         <li><b>2</b><span>Prenez en photo le reçu, ou faites une capture du virement BaridiMob.</span></li>
-        <li><b>3</b><span>Envoyez la photo ici. Votre pack s'ouvre dès la vérification, en général sous 24 h.</span></li></ol>
+        <li><b>3</b><span>Envoyez la photo ici. Votre pack s'ouvre dès la vérification, en général sous 60 min.</span></li></ol>
        <div class="paybox">${cpRow('CCP',PAY.ccp)}${cpRow('Clé',PAY.cle)}${cpRow('RIP (BaridiMob)',PAY.rip)}</div>
        ${p&&p.st==='no'?`<div class="shopnote bad">Votre dernier reçu a été refusé${p.why?` : <b>${esc(p.why)}</b>`:''}. Envoyez-en un nouveau.</div>`:''}
        <label class="rcp${S.rimg?' has':''}" for="rcf">${S.rimg?`<img src="${S.rimg}" alt="Reçu choisi">`:`<span>${ico('clip',26)}</span><b>Cliquez ici pour ajouter votre reçu</b><small>JPG ou PNG, depuis la galerie ou l'appareil photo</small>`}</label>
