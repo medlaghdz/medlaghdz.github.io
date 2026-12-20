@@ -79,25 +79,21 @@ a{color:inherit}
 .phone .scr img{display:block;width:100%;will-change:transform}
 .phone.solo{width:min(calc(66*var(--vw)),290px)}
 .phones .phone:nth-child(2){margin-top:44px}
-.devs{width:100%;max-width:640px;margin:0 auto}
-.dstage{position:relative;height:min(560px,calc(118*var(--vw)))}
-.dv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;visibility:hidden;transition:opacity .6s ease,transform .6s ease,visibility 0s linear .6s}
-.dv.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .6s ease,transform .6s ease}
+.dv{position:relative;margin:0 auto}
+.dkick{font-size:12.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)!important;margin-bottom:8px}
+.feat.dfirst .ticks{margin-top:14px}
 .dv .scr{position:relative;overflow:hidden;background:#eef0f7}.dv .scr img{display:block;width:100%;will-change:transform}
-.dv.tel{height:100%;aspect-ratio:410/864;background:#11131f;border-radius:clamp(26px,6vw,40px);padding:10px;box-shadow:0 24px 48px rgba(22,26,51,.25),inset 0 0 0 1px rgba(255,255,255,.08)}
-.dv.tel .scr{height:100%;border-radius:clamp(18px,4.6vw,31px)}
-.dv.tab{width:100%;background:#11131f;border-radius:clamp(16px,3.4vw,26px);padding:clamp(9px,2vw,14px);box-shadow:0 24px 48px rgba(22,26,51,.22)}
+.dv.tel{width:min(calc(68*var(--vw)),300px);background:#11131f;border-radius:clamp(26px,6vw,40px);padding:10px;box-shadow:0 24px 48px rgba(22,26,51,.25),inset 0 0 0 1px rgba(255,255,255,.08)}
+.dv.tel .scr{aspect-ratio:390/820;border-radius:clamp(18px,4.6vw,31px)}
+.dv.tab{width:100%;max-width:620px;background:#11131f;border-radius:clamp(16px,3.4vw,26px);padding:clamp(9px,2vw,14px);box-shadow:0 24px 48px rgba(22,26,51,.22)}
 .dv.tab .scr{aspect-ratio:4/3;border-radius:clamp(6px,1.2vw,10px)}
-.dv.lap{width:100%}
+.dv.lap{width:100%;max-width:700px}
 .dv.lap .lid{width:84%;margin:0 auto;background:#11131f;border-radius:14px 14px 0 0;padding:2.4% 2.4% 3.2%;box-shadow:0 10px 30px rgba(22,26,51,.18)}
 .dv.lap .scr{aspect-ratio:16/10;border-radius:3px}
 .dv.lap .deck{position:relative;height:clamp(46px,11vw,72px);background:linear-gradient(#d4d7e1,#c3c7d3);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 10px 10px;box-shadow:0 18px 30px rgba(22,26,51,.18)}
 .dv.lap .deck:after{content:"";position:absolute;left:0;right:0;bottom:0;height:9%;background:#a9adbb}
 .dv.lap .keys{position:absolute;left:16%;right:16%;top:12%;height:44%;background:repeating-linear-gradient(90deg,#4b4f60 0 calc(100%/14 - 2px),transparent calc(100%/14 - 2px) calc(100%/14)),repeating-linear-gradient(0deg,transparent 0 2px,#d0d3dd 2px 0);background-blend-mode:normal;border-radius:3px;-webkit-mask:repeating-linear-gradient(180deg,#000 0 calc(100%/5 - 2px),transparent calc(100%/5 - 2px) calc(100%/5));mask:repeating-linear-gradient(180deg,#000 0 calc(100%/5 - 2px),transparent calc(100%/5 - 2px) calc(100%/5))}
 .dv.lap .pad{position:absolute;left:41%;right:41%;top:63%;height:22%;border-radius:4px;background:#b9bdca;box-shadow:inset 0 0 0 1px #a7abb9}
-.dnav{display:flex;justify-content:center;gap:6px;margin-top:18px}
-.dnav button{height:34px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);background:transparent;border:1px solid var(--line);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.dnav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 44px rgba(22,26,51,.18),0 0 0 1px rgba(22,26,51,.06)}
 .browser .bar{height:30px;background:#eceef5;display:flex;align-items:center;gap:6px;padding:0 12px}
 .browser .bar i{width:10px;height:10px;border-radius:50%;background:#cfd3e2}
@@ -115,6 +111,7 @@ a{color:inherit}
  .feat.rev>.txt{order:2}
  .feat .txt{max-width:440px}
  .feat.rev .txt{justify-self:end}
+ .feat.dfirst{grid-template-columns:1.1fr 1fr}.feat.dfirst.alt{grid-template-columns:1fr 1.25fr}.feat.dfirst.alt>.txt{order:-1;justify-self:end}.feat.dfirst.wide{grid-template-columns:1.45fr 1fr}
 }
 
 /* abonnements */
@@ -243,18 +240,25 @@ footer .cta svg{width:18px;height:18px}
   <h2 class="sh2">Fonctionnalités</h2>
   <p class="slead">Tout ce qu'il faut pour réviser les examens de la faculté de médecine de Laghouat, au même endroit.</p>
 
-  <div class="feat">
-   <div class="txt"><h3>Les QCM de vos examens, corrigés</h3>
-    <p>Les examens de la faculté, année par année, avec une correction détaillée de chaque proposition.</p>
-    <ul class="ticks"><li>Explication courte et claire pour chaque proposition</li><li>Mode révision ou mode examen chronométré</li><li>Session par cours ou par examen, cas cliniques regroupés</li></ul></div>
-   <div class="devs" aria-label="MedLagh sur téléphone, tablette et ordinateur">
-    <div class="dstage">
-     <div class="dv tel on"><div class="scr"><img src="img/demo-tel.webp" alt="MedLagh sur téléphone : question, correction et captures du cours" loading="lazy" decoding="async"></div></div>
-     <div class="dv tab"><div class="scr"><img src="img/demo-tab.webp" alt="MedLagh sur tablette" loading="lazy" decoding="async"></div></div>
-     <div class="dv lap"><div class="lid"><div class="scr"><img src="img/demo-pc.webp" alt="MedLagh sur ordinateur portable" loading="lazy" decoding="async"></div></div><div class="deck"><div class="keys"></div><div class="pad"></div></div></div>
-    </div>
-    <div class="dnav" role="tablist"><button class="on" data-i="0" role="tab">Téléphone</button><button data-i="1" role="tab">Tablette</button><button data-i="2" role="tab">Ordinateur</button></div>
-   </div>
+  <div class="feat dfirst">
+   <div class="dv tel"><div class="scr"><img src="img/demo-tel.webp" alt="MedLagh sur téléphone : une question corrigée, le commentaire et les captures du cours" loading="lazy" decoding="async"></div></div>
+   <div class="txt"><p class="dkick">Sur téléphone</p><h3>Les QCM de vos examens, corrigés, dans la poche</h3>
+    <p>Les examens de la faculté, année par année, avec une correction détaillée de chaque proposition. Une question à la fois, lisible d'une main, pour réviser entre deux cours ou dans le bus.</p>
+    <ul class="ticks"><li>« Pourquoi ? » sous chaque proposition : la raison en une ou deux phrases</li><li>Barrez les propositions fausses, marquez une question, écrivez votre note</li><li>Mode révision, ou mode examen chronométré comme le jour J</li><li>Session par cours ou par examen, cas cliniques regroupés</li><li>Mode sombre pour réviser le soir sans fatiguer les yeux</li><li>À la connexion, vous retrouvez directement votre dernier module</li></ul></div>
+  </div>
+
+  <div class="feat dfirst alt">
+   <div class="dv tab"><div class="scr"><img src="img/demo-tab.webp" alt="MedLagh sur tablette : la question et le passage du cours" loading="lazy" decoding="async"></div></div>
+   <div class="txt"><p class="dkick">Sur tablette</p><h3>Le cours juste sous la question</h3>
+    <p>Sur un écran plus large, la correction et le passage du cours tiennent ensemble. Vous comprenez la réponse sans chercher dans vos polycopiés.</p>
+    <ul class="ticks"><li>Capture du cours officiel, le passage utile surligné en jaune</li><li>Nom de l'enseignant, cours et numéro de page indiqués</li><li>Captures des vidéos de révision quand elles existent</li><li>Touchez une capture pour l'agrandir</li><li>Commentaire qui reprend l'essentiel à retenir</li></ul></div>
+  </div>
+
+  <div class="feat dfirst wide">
+   <div class="dv lap"><div class="lid"><div class="scr"><img src="img/demo-pc.webp" alt="MedLagh sur ordinateur portable : liste des questions, chronomètre et correction" loading="lazy" decoding="async"></div></div><div class="deck"><div class="keys"></div><div class="pad"></div></div></div>
+   <div class="txt"><p class="dkick">Sur ordinateur</p><h3>Les grandes sessions de révision</h3>
+    <p>Pour les longues séances avant l'examen : toute la session sous les yeux, et votre progression suivie d'une fois sur l'autre.</p>
+    <ul class="ticks"><li>Liste des questions à gauche, pour aller et revenir librement</li><li>Chronomètre de la session et de chaque question</li><li>Mes erreurs, Marquées et Mes notes pour revoir l'essentiel</li><li>Ma maîtrise et Planning pour suivre où vous en êtes</li><li>Recherche dans tout le module</li><li>Mode plein écran, sans distraction</li></ul></div>
   </div>
 
   <div class="feat rev">
@@ -483,21 +487,10 @@ requestAnimationFrame(loop);
 addEventListener('resize',()=>{H.done=false;A.done=false});
 
 /* ---------- captures qui défilent dans les téléphones ---------- */
-document.querySelectorAll('.phone .scr').forEach(sc=>{const im=sc.querySelector('img');let an=null;
+document.querySelectorAll('.phone .scr,.dv .scr').forEach(sc=>{const im=sc.querySelector('img');let an=null;
  const go=()=>{if(an||RM)return;const d=im.offsetHeight-sc.offsetHeight;if(d<=0)return;const from=-(+sc.dataset.from||0)*d;
   an=im.animate([{transform:`translateY(${from}px)`,offset:0},{transform:`translateY(${from}px)`,offset:.08},{transform:`translateY(${-d}px)`,offset:.92},{transform:`translateY(${-d}px)`,offset:1}],{duration:Math.max(9000,(d+from)*-0+ (d+from)*14),direction:'alternate',iterations:Infinity,easing:'ease-in-out'})};
  new IntersectionObserver(e=>{if(e[0].isIntersecting){im.complete?go():im.onload=go;an&&an.play()}else an&&an.pause()},{threshold:.2}).observe(sc)});
-
-/* ---------- démo : un appareil à la fois (téléphone, tablette, ordinateur) ---------- */
-(()=>{const box=document.querySelector('.devs');if(!box)return;const dv=[...box.querySelectorAll('.dv')],bt=[...box.querySelectorAll('.dnav button')];
- let cur=0,an=null,tm=null,vis=false;const HOLD=9000;
- function play(){an&&an.cancel();clearTimeout(tm);const sc=dv[cur].querySelector('.scr'),im=sc.querySelector('img');
-  const run=()=>{const d=im.offsetHeight-sc.offsetHeight;if(!RM&&d>0)an=im.animate([{transform:'translateY(0)'},{transform:'translateY(0)',offset:.1},{transform:`translateY(${-d}px)`,offset:.9},{transform:`translateY(${-d}px)`}],{duration:HOLD,easing:'ease-in-out',fill:'forwards'});
-   if(vis)tm=setTimeout(()=>show((cur+1)%dv.length),HOLD+400)};
-  im.complete&&im.naturalWidth?run():(im.loading='eager',im.onload=run)}
- function show(i){dv[cur].classList.remove('on');bt[cur].classList.remove('on');cur=i;dv[cur].classList.add('on');bt[cur].classList.add('on');play()}
- bt.forEach(b=>b.onclick=()=>show(+b.dataset.i));
- new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)play();else{clearTimeout(tm);an&&an.pause()}},{threshold:.3}).observe(box)})();
 
 /* ---------- barre du haut ---------- */
 const nav=document.getElementById('nav'),links=[...nav.querySelectorAll('a.l')];
