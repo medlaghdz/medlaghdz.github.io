@@ -121,6 +121,7 @@ function draw(){
   <div class="card"><div class="swrow"><div><b>Essais gratuits ouverts</b><div class="sm muted">Fermez quand vous atteignez votre limite. Les achats restent toujours possibles.</div></div>
     <button class="sw ${CF.open===true?'on':''}" data-open aria-label="Ouvrir ou fermer les essais"><i></i></button></div></div>
   <div class="card"><h2>Reçus à vérifier ${reqs.length?`<span class="pill p-wt">${reqs.length}</span>`:''}</h2>
+    ${reqs.length?'<p class="sm" style="margin-top:0;color:#b91c1c">Une photo de reçu peut être retouchée. Acceptez seulement si le virement apparaît dans votre propre historique CCP ou BaridiMob.</p>':''}
     ${reqs.length?reqs.map(({x,y,p})=>{ const id=x.uid+'|'+y;
       return `<div class="req"><div class="top"><div><div class="nm">${esc(x.p.name||x.p.email||'—')}</div><div class="sm muted">${esc(x.p.email)}</div></div>
         <div style="text-align:right"><div><b>Pack ${y}ᵉ année</b> · ${p.amt||'?'} DA</div><div class="sm muted">envoyé ${fdt(p.at)} · <span class="code">${esc(p.code||x.code)}</span></div></div></div>
@@ -145,6 +146,14 @@ function draw(){
     <div class="row"><button id="kdl">Télécharger les clés</button></div>
     <p class="sm muted" style="margin:14px 0 6px">Installer la clé d'un nouveau module (fichier <code>cles-…json</code> donné par Claude) :</p>
     <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div></div>`);
+  $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Retrouver l'origine d'une copie</h2>
+    <p class="sm muted" style="margin-top:0">Le texte copié depuis MedLagh porte une signature invisible. Collez ici une question trouvée ailleurs (copiée telle quelle depuis la source) pour savoir de quel compte elle vient.</p>
+    <textarea id="wmt" rows="3" style="width:100%"></textarea><div class="row"><button id="wmgo">Rechercher</button></div><div id="wmr" class="sm" style="margin-top:8px"></div></div>`);
+  $('#wmgo').onclick=()=>{ const t=$('#wmt').value, m=t.match(/\u2060([\u200b\u200c]{32})\u2060/), out=$('#wmr');
+    if(!m){ out.textContent='Aucune signature trouvée (texte retapé, ou copié avant la mise en place de la signature).'; return; }
+    const h=parseInt(m[1].replace(/\u200b/g,'0').replace(/\u200c/g,'1'),2);
+    const hit=Object.entries(U).filter(([uid])=>{ let k=0; for(const c of uid) k=(k*31+c.charCodeAt(0))>>>0; return k===h; });
+    out.innerHTML=hit.length?hit.map(([uid,v])=>`<b>${esc((v.profile&&v.profile.name)||'—')}</b> · ${esc((v.profile&&v.profile.email)||'')} · <span class="code">${pcode(uid)}</span>`).join('<br>'):'Signature trouvée, mais aucun compte inscrit ne correspond.'; };
   $('#kdl').onclick=async()=>{ try{ const k=await api('/secret'); const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(k||{},null,1)],{type:'application/json'})); a.download='cles-medlagh.json'; a.click(); }catch(e){ toast(e.message); } };
   $('#kgo').onclick=async()=>{ const f=$('#kup').files[0]; if(!f) return toast('Choisissez le fichier de clés');
@@ -163,7 +172,7 @@ document.addEventListener('click',async e=>{
     else if(d.see){ if(OPEN.has(d.see)){ OPEN.delete(d.see); draw(); return; } OPEN.add(d.see); draw();
       const [uid,y]=d.see.split('|'); IMG[d.see]=await api('/rcpt/'+uid+'/y'+y); draw(); }
     else if(d.acc){ const [uid,y]=d.acc.split('|'); const x=U[uid], nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
-      if(!confirm(`Accepter le paiement de ${nm} et ouvrir le Pack ${y}ᵉ année jusqu'au ${fd(PACK_END)} ?`)) return; b.disabled=true;
+      if(!confirm(`Avant d'accepter : avez-vous vérifié dans VOTRE historique CCP / BaridiMob que ${(x.pay&&x.pay['y'+y]&&x.pay['y'+y].amt)||'les'} DA sont bien arrivés, à la date du reçu ?\nN'acceptez jamais sur la photo seule.\n\nAccepter le paiement de ${nm} et ouvrir le Pack ${y}ᵉ année jusqu'au ${fd(PACK_END)} ?`)) return; b.disabled=true;
       await api('/users/'+uid,'PATCH',{['exp/'+y]:PACK_END,['pay/y'+y+'/st']:'ok',['pay/y'+y+'/ok']:{'.sv':'timestamp'}});
       x.exp=Object.assign(x.exp||{},{[y]:PACK_END}); x.pay['y'+y].st='ok'; draw(); toast('✓ Pack '+y+'ᵉ année ouvert pour '+nm); }
     else if(d.ref){ const [uid,y]=d.ref.split('|'); const x=U[uid];
