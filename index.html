@@ -1722,7 +1722,7 @@ function vLoading(){ return mshell('Ouverture du module…','Déchiffrement du c
 /* ---------- vues ---------- */
 function header(){
   const inQ=S.view==='quiz';
-  return `<div class="hdr"><button class="hbtn" data-a="sb" title="Menu" aria-label="Menu">${ico('menu')}</button><div class="brandh"><img src="${LOGOW}" alt="MedLagh"></div><div class="tt"><b>${esc((MOD[CUR]||{}).name||'MedLagh')}</b><span>${esc((MOD[CUR]||{}).sub||'')}${YEAR?' · '+ord(YEAR)+' année':''}</span></div>
+  return `<div class="hdr"><button class="hbtn" data-a="sb" title="Menu" aria-label="Menu">${ico('menu')}</button><div class="brandh"><img src="${LOGOW}" alt="MedLagh"></div><div class="tt"><b>${esc((MOD[CUR]||{}).name||'')}</b><span>${esc((MOD[CUR]||{}).sub||'')}${YEAR?' · '+ord(YEAR)+' année':''}</span></div>
    ${MODS.filter(m=>AU.acc.includes(m.y)).length>1||AU.acc.length>1?`<button class="hbtn" data-a="mods" title="Changer de module" aria-label="Changer de module">${ico('grid')}</button>`:''}
    ${inQ?`<button class="hbtn" data-a="home" title="Accueil" aria-label="Accueil">${ico('home')}</button>`:''}
    ${inQ?`<button class="hbtn" data-a="sound" title="Son" aria-label="Couper ou activer le son">${S.sound?ico('vol'):ico('mute')}</button>`:''}
