@@ -2819,9 +2819,6 @@ function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y]
   let body;
   if(t) body=`<div class="shopnote">Vous avez déjà utilisé votre essai gratuit (<b>${esc(t.m?t.m.name:t.mod)}</b>${t.on?`, il reste ${left(t.end)}`:`, terminé le ${fmtD(t.end)}`}). Un seul essai par compte.</div>`;
   else if(!CFGS.open) body=`<div class="shopnote">Les essais gratuits sont fermés pour le moment. Vous pouvez acheter le pack directement.</div>`;
-  else if(AU.u&&!AU.u.ev) body=`<div class="shopnote">Pour activer l'essai, confirmez d'abord votre adresse e-mail : un lien a été envoyé à <b>${esc(AU.u.email)}</b> (regardez aussi dans les spams).</div>
-     <p class="gerr" id="everr" role="alert">${esc(S.everr||'')}</p>
-     <div class="wbtns"><button class="go" data-a="evdone">J'ai confirmé mon e-mail</button><button class="go or" data-a="evsend">Renvoyer l'e-mail</button></div>`;
   else body=`<p class="pkn">Choisissez <b>un seul module</b>. Il s'ouvre tout de suite, pendant <b>4 jours</b>. Vous ne pourrez pas changer de module ensuite.</p>
      <div class="mcards">${ms.map(m=>`<button class="mcard${S.tsel===m.id?' sel':''}" data-a="tsel" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
        <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
