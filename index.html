@@ -720,6 +720,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 /* choix de l'année et du module */
 /* ---------- abonnement ---------- */
 .pkp{font-weight:900;color:var(--ink);line-height:1}
+.pold{color:#9aa0b4;font-weight:600;font-size:.62em;text-decoration:line-through;text-decoration-thickness:2px;margin-right:4px;vertical-align:middle}
 .pkc .pkp{font-size:1.6rem}
 .pkp small{font-size:.55em;font-weight:800;color:var(--muted)}
 .pkp.big{font-size:2.6rem;text-align:center}
@@ -2675,7 +2676,9 @@ const GBTN=`<button class="gog" data-a="signin"><svg viewBox="0 0 48 48" width="
    rcpt/<uid>/y<année>       photo du reçu (JPEG compressé), lue seulement par l'étudiant et l'administrateur */
 const TG='https://t.me/+FBd2UbkqAoVhYzdk';
 const PAY={ccp:'0029093144',cle:'16',rip:'00799999002909314416'};
-const PACKS={1:{soon:1},2:{soon:1},3:{price:500,trial:1},4:{soon:1},5:{price:500},6:{price:500}};
+const PACKS={1:{soon:1},2:{soon:1},3:{price:800,old:900,trial:1},4:{soon:1},5:{price:400,old:600},6:{price:600,old:900}};
+/* prix affiché : ancien prix barré puis prix actuel */
+const prH=(P,u)=>`${P.old?`<s class="pold">${P.old} ${u}</s> `:''}${P.price} ${u}`;
 const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');    // fin des packs 2026-2027
 const SHOPV=new Set(['shop','packs','pack','pay','trial','trialok','empty']);
 let CFGS={open:false};
@@ -2710,7 +2713,7 @@ function packCard(y){ const P=PACKS[y], ms=packMods(y), e=expY(y), p=payOf(y);
   const st=e?`<span class="pkst ok">§check§ Actif jusqu'au ${fmtD(e)}</span>`:p&&p.st==='wait'?`<span class="pkst wt">§clock§ Reçu en vérification</span>`:p&&p.st==='no'?`<span class="pkst no">Reçu refusé : à renvoyer</span>`:'';
   return `<button class="mcard pkc" data-a="pack" data-v="${y}"><div class="mct"><b>Pack ${ord(y)} année</b><span>Faculté de médecine de Laghouat · 2026-2027</span></div>
     <div class="mcs">${ms.length} module${ms.length>1?'s':''} · ${nq} questions</div>
-    <div class="pkp">${P.price} <small>DA</small></div>${st}
+    <div class="pkp">${P.old?`<s class="pold">${P.old}</s> `:''}${P.price} <small>DA</small></div>${st}
     <span class="mgo">${e?'Voir le pack':'Choisir ce pack'} §next§</span></button>`; }
 function shopFoot(){ return `<p class="tghelp">En cas de problème, <a href="${TG}" target="_blank" rel="noopener">n'hésitez pas à nous contacter</a>.</p>`; }
 const PKC={1:'#64748b',2:'#64748b',3:'#0f766e',4:'#64748b',5:'#c2410c',6:'#9d174d'};
@@ -2735,7 +2738,7 @@ function vWelcome(){ const t=trialInfo(), pre=firstName();
   const row=y=>{ const ms=packMods(y), nq=ms.reduce((a,m)=>a+mcnt(m).nq,0), nx=ms.reduce((a,m)=>a+mcnt(m).nex,0);
     return `<button class="wrow" data-a="pack" data-v="${y}" style="--pk:${PKC[y]}"><span class="wy"><span>${ORD(y)} année</span></span>
       <span class="wd">${ms.length} modules · ${nx} examens · ${nq} questions${PACKS[y].trial&&!t?' · essai gratuit 4 jours':''}</span>
-      <span class="wp">${PACKS[y].price} DA</span>${ico('next',18)}</button>`; };
+      <span class="wp">${prH(PACKS[y],'DA')}</span>${ico('next',18)}</button>`; };
   return `<div class="welw">
    <p class="wk">Faculté de médecine de Laghouat · 2026-2027</p>
    <h2 class="wh">Bienvenue${pre?', '+esc(pre):''}</h2>
@@ -2792,7 +2795,7 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
    <div class="actv" style="--pk:${PKC[y]}"><div class="actl">
      <p class="spec">Spécialité : Médecine<br>Année universitaire : ${ORD(y)} année</p>
-     <h2>Pack Laghouat ${ORD(y)} année 2027</h2><p class="prc">${P.price} DZD</p><p class="exp">Expire le ${fmtD(PACK_END)}</p>
+     <h2>Pack Laghouat ${ORD(y)} année 2027</h2><p class="prc">${prH(P,'DZD')}</p><p class="exp">Expire le ${fmtD(PACK_END)}</p>
      <p class="cth">Contenu du pack :</p>
      <ul class="pkl"><li>§check§ ${ms.length} module${ms.length>1?'s':''}</li><li>§check§ ${nx} examens</li><li>§check§ ${nq} questions classées</li></ul>
      <p class="cth">Détail :</p>
