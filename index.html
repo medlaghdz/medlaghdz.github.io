@@ -812,13 +812,14 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .mine{display:grid;gap:8px;margin-bottom:8px}.mrow{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#eafaf1;color:#146c3b}.mrow b{margin-left:auto;font-weight:700}
 .car{position:relative;max-width:520px;margin:0 auto}
 .slide{position:relative;overflow:hidden;min-height:330px;border-radius:12px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;
- background:radial-gradient(circle at 85% 10%,#6d4bf0 0 18%,transparent 19%),radial-gradient(circle at 0% 80%,#5b3fd6 0 22%,transparent 23%),linear-gradient(135deg,#1d1b4f,#2d2a78 60%,#5b3fd6)}
-.slide.off{filter:grayscale(.6);opacity:.75}
+ background:var(--pk,#0f766e);background-image:radial-gradient(circle at 100% 0%,rgba(255,255,255,.14) 0 28%,transparent 28.5%),radial-gradient(circle at 0% 100%,rgba(0,0,0,.14) 0 32%,transparent 32.5%)}
+.slide .pill.or{background:#fff;color:var(--pk);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.slide.off{opacity:.85}
 .slide .sp{position:absolute;left:16px;top:14px;font-weight:600;opacity:.9}
 .slide h3{font-size:2.1rem;margin:0 0 4px;font-weight:900}.slide .sd{margin:0;opacity:.8}.slide .sn{font-weight:800;margin:20px 0 26px}
-.carr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.carr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer}
 .carr.l{left:8px}.carr.r{right:8px}.carr.r svg{transform:none}
-.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cfa77a;opacity:.5;cursor:pointer;padding:0}.dots button.on{background:#f39c0b;opacity:1}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 6px}.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#cfa77a;opacity:.5;cursor:pointer;padding:0}.dots button.on{background:var(--ink,#1f2430);opacity:1}
 .actv{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}@media (max-width:820px){.actv{grid-template-columns:1fr}}
 .actl,.acc{background:var(--surface,#fff);border:1px solid var(--line,#e3e5ef);border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .actl .spec{margin:0 0 12px;font-size:.92rem;line-height:1.5}.actl h2{text-align:center;margin:6px 0 4px;font-size:1.55rem}.actl .prc{text-align:center;font-size:1.7rem;font-weight:900;margin:0}
@@ -831,20 +832,22 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .trw{max-width:760px;margin:0 auto}
 .welw{max-width:720px;margin:4px auto 0}
 .wk{margin:0;font-size:.85rem;color:var(--muted,#6b7088)}.wh{margin:2px 0 16px;font-size:1.6rem;font-weight:900;color:var(--ink,#1d1b4f)}
-.wcard{background:#1d1b4f;color:#fff;border-radius:16px;padding:22px 24px}
-.wcard h3{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:1.12rem}.wcard h3 svg{color:#f39c0b;flex:none}
-.wcard p{margin:0;color:#c9c8e6;line-height:1.55;max-width:60ch}
+.wcard{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;color:#7f1d1d;border-radius:14px;padding:20px 22px}
+.wcard h3{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:1.12rem;color:#991b1b}.wcard h3 svg{color:#dc2626;flex:none}
+.wcard p{margin:0;color:#7f1d1d;line-height:1.55;max-width:60ch}
+.ct .wcard .go.or{background:#dc2626;color:#fff}.ct .wcard .go.or:hover{background:#b91c1c}
 .wact{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
 .ct .wact .go{width:auto;margin:0;padding:.85em 1.6em;box-shadow:none}
-.wtry{background:none;border:0;padding:6px 2px;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.wtry:hover{color:#f39c0b}
+.wtry{background:none;border:0;padding:6px 2px;color:#991b1b;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.wtry:hover{color:#dc2626}
 .wsub{margin:26px 0 8px;font-size:1rem;color:var(--ink,#1d1b4f)}
 .wlist{border:1px solid var(--line,#e3e5ef);border-radius:14px;background:var(--surface,#fff);overflow:hidden}
-.wrow{display:grid;grid-template-columns:7.5em 1fr auto 18px;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line,#e3e5ef);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.wrow{box-shadow:inset 4px 0 0 var(--pk);display:grid;grid-template-columns:7.5em 1fr auto 18px;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line,#e3e5ef);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .wrow:first-child{border-top:0}.wrow:hover{background:var(--hover,#f6f7fb)}
-.wy{font-weight:800}.wd{color:var(--muted,#6b7088);font-size:.9rem}.wp{font-weight:800;white-space:nowrap}.wrow svg{color:var(--muted,#6b7088)}
+.wy{font-weight:800;color:var(--pk)}.wd{color:var(--muted,#6b7088);font-size:.9rem}.wp{font-weight:800;white-space:nowrap}.wrow svg{color:var(--muted,#6b7088)}
 .wsoon{margin:10px 2px 0;font-size:.88rem;color:var(--muted,#6b7088)}
 @media (max-width:560px){.wrow{grid-template-columns:1fr auto 18px}.wd{grid-column:1/2;grid-row:2}.wact .go{width:100%}.wcard{padding:20px}}
+.actl{border-top:5px solid var(--pk)}.actl .prc,.actl h2{color:var(--pk)}
 .tghelp{text-align:center;font-size:14px;margin:14px 0 4px;color:var(--mut,#8a8fa8)}.tghelp a{color:#3b82f6;font-weight:600;text-decoration:underline}
 .pickpage{min-height:calc(100*var(--dvh));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px;
  background:radial-gradient(900px 500px at 15% -5%,rgba(94,78,214,.12),transparent 65%),var(--bg)}
@@ -1280,6 +1283,7 @@ const IC={down:'<path d="M6 9l6 6 6-6"/>',
  steth:'<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
  check:'<path d="M20 6 9 17l-5-5"/>', stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ warn:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
  sparkles:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
@@ -2685,6 +2689,7 @@ function packCard(y){ const P=PACKS[y], ms=packMods(y), e=expY(y), p=payOf(y);
     <div class="pkp">${P.price} <small>DA</small></div>${st}
     <span class="mgo">${e?'Voir le pack':'Choisir ce pack'} §next§</span></button>`; }
 function shopFoot(){ return `<p class="tghelp">En cas de problème, <a href="${TG}" target="_blank" rel="noopener">n'hésitez pas à nous contacter</a>.</p>`; }
+const PKC={1:'#64748b',2:'#64748b',3:'#0f766e',4:'#64748b',5:'#c2410c',6:'#9d174d'};
 const ORD=y=>y===1?'1<sup>ère</sup>':y+'<sup>e</sup>';
 const firstName=()=>((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU.u.name)||'').split(' ')[0];
 function shopNotes(){ const t=trialInfo(), n=[];
@@ -2704,13 +2709,13 @@ function vShop(){
 function vWelcome(){ const t=trialInfo(), pre=firstName();
   const av=ALLYEARS.filter(y=>PACKS[y]&&!PACKS[y].soon&&packMods(y).length), soon=ALLYEARS.filter(y=>!av.includes(y));
   const row=y=>{ const ms=packMods(y), nq=ms.reduce((a,m)=>a+mcnt(m).nq,0), nx=ms.reduce((a,m)=>a+mcnt(m).nex,0);
-    return `<button class="wrow" data-a="pack" data-v="${y}"><span class="wy">${ORD(y)} année</span>
+    return `<button class="wrow" data-a="pack" data-v="${y}" style="--pk:${PKC[y]}"><span class="wy">${ORD(y)} année</span>
       <span class="wd">${ms.length} modules · ${nx} examens · ${nq} questions${PACKS[y].trial&&!t?' · essai gratuit 4 jours':''}</span>
       <span class="wp">${PACKS[y].price} DA</span>${ico('next',18)}</button>`; };
   return `<div class="welw">
    <p class="wk">Faculté de médecine de Laghouat · 2026-2027</p>
    <h2 class="wh">Bienvenue${pre?', '+esc(pre):''}</h2>
-   <section class="wcard"><h3>${ico('lock',20)} Vous n'avez pas encore d'abonnement</h3>
+   <section class="wcard" role="alert"><h3>${ico('warn',20)} Vous n'avez pas encore d'abonnement</h3>
      <p>Vos modules sont vides. Prenez le pack de votre année pour ouvrir ses examens, ses questions corrigées et les captures du cours${t?'':`, ou essayez un module de 3<sup>e</sup> année gratuitement pendant 4 jours`}.</p>
      <div class="wact"><button class="go or" data-a="packs">Voir les packs</button>${t?'':`<button class="wtry" data-a="trialgo">Essayer gratuitement</button>`}</div></section>
    ${shopNotes()}
@@ -2732,7 +2737,7 @@ function vPacks(){ const y=S.cy||3, P=PACKS[y]||{}, ms=packMods(y), e=expY(y), o
    <p class="abt">Acheter un abonnement</p>
    <div class="car">
      <button class="carr l" data-a="cy" data-v="${y===1?6:y-1}" aria-label="Année précédente">${ico('prev',26)}</button>
-     <div class="slide${on?'':' off'}"><span class="sp">Médecine</span>
+     <div class="slide${on?'':' off'}" style="--pk:${PKC[y]}"><span class="sp">Médecine</span>
        <h3>${ORD(y)} année</h3>
        <p class="sd">${on?'1 pack est disponible :':'Bientôt disponible'}</p>
        ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>`:''}
@@ -2764,7 +2769,7 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
       ${canTrial?`<button class="go nv2" data-a="trialgo">${ico('sparkles',18)} Essai gratuit · 4 jours</button>`:''}
       ${P.trial&&t&&t.on?`<p class="pkn">Essai en cours : <b>${esc(t.m?t.m.name:'')}</b>, il reste ${left(t.end)}.</p>`:''}`;
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
-   <div class="actv"><div class="actl">
+   <div class="actv" style="--pk:${PKC[y]}"><div class="actl">
      <p class="spec">Spécialité : Médecine<br>Année universitaire : ${ORD(y)} année</p>
      <h2>Pack Laghouat ${ORD(y)} année 2027</h2><p class="prc">${P.price} DZD</p><p class="exp">Expire le ${fmtD(PACK_END)}</p>
      <p class="cth">Contenu du pack :</p>
