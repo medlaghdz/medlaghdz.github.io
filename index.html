@@ -849,6 +849,12 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .ct .wact .go{width:auto;margin:0;padding:.85em 1.6em;box-shadow:none}
 :root[data-theme="dark"] .wcard{background:#2a2414;border-color:#5c4a1f}:root[data-theme="dark"] .wcard h3{color:#fdecc4}:root[data-theme="dark"] .wcard p{color:#d8c8a2}:root[data-theme="dark"] .wtry{color:#fdecc4}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wcard{background:#2a2414;border-color:#5c4a1f}:root:not([data-theme="light"]) .wcard h3{color:#fdecc4}:root:not([data-theme="light"]) .wcard p{color:#d8c8a2}:root:not([data-theme="light"]) .wtry{color:#fdecc4}}
+.lockd{opacity:.62;cursor:pointer}.lockd .chk{color:var(--muted)}.lockd small{display:block;font-size:.74rem;font-weight:600;color:#b45309;margin-top:1px}
+.qn.lockq,.sq.lockq{opacity:.5;cursor:pointer}.qn.lockq .s,.sq.lockq{color:var(--muted)}.sq.lockq{display:inline-flex;align-items:center;justify-content:center}
+.lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.lkbox{background:var(--card,#fff);color:var(--ink);border-radius:14px;max-width:380px;width:100%;padding:28px 24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);border-top:4px solid #f59e0b}
+.lkbox>svg{color:#d97706}.lkbox h3{margin:10px 0 8px;font-size:1.3rem}.lkbox p{margin:0 0 18px;color:var(--muted);line-height:1.55}
+.lkbox .go,.lkbox .go.or{width:100%;background:#f59e0b!important;color:#1d1b4f!important;box-shadow:none!important}.lkbox .go:hover{background:#fbbf24!important}.lkx{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-weight:600;padding:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .wtry{background:none;border:0;padding:6px 2px;color:#1d1b4f;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .wtry:hover{color:#fde4e4}
 .wsub{margin:26px 0 8px;font-size:1rem;color:var(--ink,#1d1b4f)}
@@ -1333,10 +1339,10 @@ const IC={down:'<path d="M6 9l6 6 6-6"/>',
 const ico=(k,w)=>SV(IC[k],w);
 const HLC=['#ffe066','#a5f3a1','#9fd8ff','#ffb3d1','#ffc078','#d0b3ff','#ff8f8f','#7ff0e4','#e2e8a0'];
 let Q=[], QI={};
-let COURSES=[], CN={}, EXAMS=[], EN={}, REALEX=[], CAPS={}, TMPC=[];
+let COURSES=[], CN={}, EXAMS=[], EN={}, REALEX=[], CAPS={}, TMPC=[], LOCK=null;
 function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q]));
   COURSES=d.courses||[]; CN=Object.fromEntries(COURSES);
-  EXAMS=d.exams||[]; EN=Object.fromEntries(EXAMS); REALEX=EXAMS.filter(e=>!e[0].startsWith('blanc'));
+  EXAMS=d.exams||[]; EN=Object.fromEntries(EXAMS); LOCK=d.lock||null; REALEX=EXAMS.filter(e=>!e[0].startsWith('blanc'));
   if(CUR&&Q.length&&!MESS[CUR]) try{ const c=JSON.parse(localStorage.getItem('ml_cnt')||'{}'); c[CUR]={nq:Q.length,nex:REALEX.length}; localStorage.setItem('ml_cnt',JSON.stringify(c)); }catch(e){}
   CAPS=d.caps||{}; TMPC=d.cards||[]; BOOK=d.book||[]; SIDX=null; IMGD=null; IMGL=false;
   CTXT=[]; for(const [c,L] of Object.entries(d.ctext||{})) for(const [pg,t] of L) CTXT.push({c,pg,t,n:norm(t)}); CTXT_ERR=false; }
@@ -1801,12 +1807,25 @@ function docsHTML(){ const r=R();
    +(r.poly?`<a href="${dlink(r.poly)}" target="_blank" rel="noopener"><span class="ic">§pdf§</span><div>Polycopié du cours<span>${esc(r.polysub)}</span></div></a>`:''); }
 function vDocs(){ return `${header()}<div class="wrap"><div class="card"><p class="sec">§download§ Documents PDF</p>${hasDocs()?`<div class="dl">${docsHTML()}</div>`:'<p class="muted">Aucun document pour ce module pour l’instant.</p>'}</div></div>`; }
 /* choix des examens : une ligne par examen, plusieurs possibles */
+/* essai gratuit : examens et questions réservés aux abonnés, affichés grisés avec un cadenas */
+function lockRows(){ if(!LOCK) return ''; let h='';
+  if(LOCK.tail&&LOCK.tail.n) h+=`<button class="lockd" data-a="lockq"><span class="chk">${ico('lock',13)}</span><span>${esc(EN[LOCK.tail.exam]||'')} · ${LOCK.tail.n} dernières questions<small>Réservé aux abonnés</small></span><b>${LOCK.tail.n}</b></button>`;
+  for(const [k,n,c] of (LOCK.exams||[])) h+=`<button class="lockd" data-a="lockq"><span class="chk">${ico('lock',13)}</span><span>${esc(n)}<small>Réservé aux abonnés</small></span><b>${c}</b></button>`;
+  return h; }
+function lockTail(s){ if(!LOCK||!LOCK.tail||!LOCK.tail.n) return 0; return s.ids.some(id=>QI[id]&&QI[id].exam===LOCK.tail.exam)?LOCK.tail.n:0; }
+function lockModal(){ if(document.getElementById('lkm')) return;
+  const d=document.createElement('div'); d.id='lkm'; d.className='lkm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','lkmt');
+  d.innerHTML=`<div class="lkbox">${ico('lock',30)}<h3 id="lkmt">Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p><button class="go or" data-k="packs">Voir les packs</button><button class="lkx" data-k="x">Continuer l'essai</button></div>`;
+  const close=()=>{ d.remove(); };
+  d.addEventListener('click',e=>{ const k=e.target.closest('[data-k]'); if(e.target===d||(k&&k.dataset.k==='x')) close(); else if(k&&k.dataset.k==='packs'){ close(); act('shopopen'); } });
+  document.addEventListener('keydown',function f(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',f); } });
+  document.body.appendChild(d); d.querySelector('[data-k=packs]').focus(); }
 function epicker(items){
   const val=S.fes||[]; const label=val.length===1?EN[val[0]]:val.length+' examens sélectionnés';
   let h=`<div class="pick"><button class="pickbtn on" data-a="drop" data-v="fes"><span>${esc(label)}</span><em>▾</em></button>`;
   if(S.drop==='fes'){
     h+=`<div class="drop"><div class="tools"><button data-a="eall">Tout cocher</button><button data-a="eone">Un seul</button><button data-a="dclose" style="margin-left:auto">OK ✓</button></div><div class="lst">
-      ${items.map(x=>`<button class="${val.includes(x[0])?'on':''}" data-a="tge" data-v="${x[0]}"><span class="chk">${val.includes(x[0])?'✓':''}</span><span>${esc(x[1])}</span><b>${x[2]}</b></button>`).join('')}</div></div>`;
+      ${items.map(x=>`<button class="${val.includes(x[0])?'on':''}" data-a="tge" data-v="${x[0]}"><span class="chk">${val.includes(x[0])?'✓':''}</span><span>${esc(x[1])}</span><b>${x[2]}</b></button>`).join('')}${lockRows()}</div></div>`;
   }
   h+='</div>';
   if(val.length>1) h+=`<div class="chips">${val.map(c=>`<button data-a="tge" data-v="${c}" title="Retirer cet examen">${esc(EN[c])}<i>✕</i></button>`).join('')}</div>`;
@@ -2557,10 +2576,12 @@ function vQuiz(){
   const sel=s.sel[q.id]||{}; const chosen=new Set(done?(a.ch||[]):(sel.ch||[]));
   const elapsed=Date.now()-s.start;
   const list=s.ids.map((id,i)=>{const st=statusOf(id);return `<button class="qn ${i===s.i?'cur':''} ${st}" data-a="goto" data-v="${i}"><span class="s">${st==='ok'?'✓':st==='ko'?'✗':st==='an'?'•':''}</span>Qst ${i+1}</button>`}).join('');
-  const strip=s.ids.map((id,i)=>`<button class="sq ${i===s.i?'cur':''} ${statusOf(id)}" data-a="goto" data-v="${i}">${i+1}</button>`).join('');
+  const strip=s.ids.map((id,i)=>`<button class="sq ${i===s.i?'cur':''} ${statusOf(id)}" data-a="goto" data-v="${i}">${i+1}</button>`).join('')
+    +Array.from({length:lockTail(s)},(_,j)=>`<button class="sq lockq" data-a="lockq" title="Réservé aux abonnés" aria-label="Question ${n+j+1} réservée aux abonnés">${ico('lock',12)}</button>`).join('');
+  const lockList=Array.from({length:lockTail(s)},(_,j)=>`<button class="qn lockq" data-a="lockq"><span class="s">${ico('lock',11)}</span>Qst ${n+j+1}</button>`).join('');
   const timerTop = s.mode==='exam'&&!s.finished ? `<b>Reste</b> <span id="tg">${fmt(s.end-Date.now())}</span>` : `<b>Session</b> <span id="ts">${fmt(elapsed)}</span>`;
   let h=`${header()}<div class="qz ${S.noside?'noside':''}">
-  <aside class="side"><div class="lst">${list}</div><div class="timers"><div>${timerTop}</div>${s.mode==='rev'||s.finished?`<div class="o">Question <span id="tq">${fmt(Date.now()-s.qstart)}</span></div>`:''}</div></aside>
+  <aside class="side"><div class="lst">${list}${lockList}</div><div class="timers"><div>${timerTop}</div>${s.mode==='rev'||s.finished?`<div class="o">Question <span id="tq">${fmt(Date.now()-s.qstart)}</span></div>`:''}</div></aside>
   <main>
    <div class="sess"><button class="ib sidetg" data-a="sidetg" title="${S.noside?'Afficher':'Masquer'} la liste des questions" aria-label="Afficher ou masquer la liste des questions">${ico(S.noside?'next':'prev',18)}</button><h2>${esc(s.title.toUpperCase())}<small>${s.mode==='exam'?(s.finished?'Examen terminé · correction':'Mode examen'):'Mode révision'} · ${s.i+1}/${n}</small></h2><span class="mtimer" id="mt">${s.mode==='exam'&&!s.finished?'§clock§ '+fmt(s.end-Date.now()):fmt(elapsed)}</span>
    ${s.mode==='exam'&&!s.finished?`<button class="btn orange" data-a="finish">Terminer</button>`:''}</div>
@@ -2830,7 +2851,7 @@ function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y]
    <h2 class="hello">Essai gratuit · 4 jours</h2><p class="pkn" style="margin-top:-6px">Un seul module de 3<sup>e</sup> année, un seul essai par compte.</p><div class="trw">${body}</div>`; }
 function vTrialOk(){ const t=trialInfo();
   return `<div class="celeb"><div class="celc">${confetti()}<svg class="cchk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
-    <h2>Essai activé</h2><p><b>${esc(t&&t.m?t.m.name:'')}</b> est ouvert pendant 4 jours (extrait de 40 QCM),<br>jusqu'au ${t?fmtDT(t.end):''}.</p>
+    <h2>Essai activé</h2><p><b>${esc(t&&t.m?t.m.name:'')}</b> est ouvert pendant 4 jours : son examen le plus ancien est en accès libre,<br>jusqu'au ${t?fmtDT(t.end):''}.</p>
     <button class="go or" data-a="trialenter">Commencer</button></div></div>`; }
 function confetti(){ const C=['#f59e0b','#2d2a78','#5b3fd6','#3ecf6b','#ff8a00'];
   return `<div class="cfx" aria-hidden="true">${Array.from({length:26},(_,i)=>`<i style="--x:${(i*37%100)-50}vw;--r:${i*47%360}deg;--d:${(i%7)*.08}s;background:${C[i%5]}"></i>`).join('')}</div>`; }
@@ -2839,7 +2860,7 @@ function celebHTML(y){ const e=expY(y);
     <h2>Félicitations !</h2><p>Votre <b>Pack ${ord(y)} année</b> est activé${e?`<br>jusqu'au ${fmtD(e)}`:''}.<br>Bonnes révisions.</p>
     <button class="go or" data-a="celok" data-v="${y}">Commencer</button></div></div>`; }
 function trialBanner(){ const t=trialInfo(); if(!t||!t.on||!t.m||t.m.y!==YEAR||expY(YEAR)) return '';
-  return `<div class="tban">${ico('clock',18)}<span>Essai gratuit · <b>${esc(t.m.name)}</b> · extrait de 40 QCM sur ${mcnt(t.m).nq} · il reste <b>${left(t.end)}</b></span><button class="btn sm navy" data-a="pack" data-v="${YEAR}">Acheter le pack</button></div>`; }
+  return `<div class="tban">${ico('clock',18)}<span>Essai gratuit · <b>${esc(t.m.name)}</b> · 1 examen sur ${mcnt(t.m).nex} en accès libre · il reste <b>${left(t.end)}</b></span><button class="btn sm navy" data-a="pack" data-v="${YEAR}">Acheter le pack</button></div>`; }
 function afterShop(){
   const f=document.getElementById('rcf');
   if(f) f.onchange=async()=>{ const x=f.files&&f.files[0]; if(!x) return; S.payerr='';
@@ -3199,6 +3220,7 @@ function act(a,v,el,ev){
     case 'prev': go(s.i-1); return;
     case 'qagain': { const q=cur(); delete s.ans[q.id]; delete s.sel[q.id]; if(s.strk) delete s.strk[q.id]; save(); render(true); return; }
     case 'goto': go(+v); return;
+    case 'lockq': lockModal(); return;
     case 'jump': S.view='quiz'; go(+v); return;
     case 'finish': s.endAt=Date.now(); finishExam(); return;
     case 'review': S.view='quiz'; go(0); return;
