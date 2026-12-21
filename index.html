@@ -851,10 +851,21 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wcard{background:#2a2414;border-color:#5c4a1f}:root:not([data-theme="light"]) .wcard h3{color:#fdecc4}:root:not([data-theme="light"]) .wcard p{color:#d8c8a2}:root:not([data-theme="light"]) .wtry{color:#fdecc4}}
 .lockd{opacity:.62;cursor:pointer}.lockd .chk{color:var(--muted)}.lockd small{display:block;font-size:.74rem;font-weight:600;color:#b45309;margin-top:1px}
 .qn.lockq,.sq.lockq{opacity:.5;cursor:pointer}.qn.lockq .s,.sq.lockq{color:var(--muted)}.sq.lockq{display:inline-flex;align-items:center;justify-content:center}
-.lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-.lkbox{background:var(--card,#fff);color:var(--ink);border-radius:14px;max-width:380px;width:100%;padding:28px 24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);border-top:4px solid #f59e0b}
-.lkbox>svg{color:#d97706}.lkbox h3{margin:10px 0 8px;font-size:1.3rem}.lkbox p{margin:0 0 18px;color:var(--muted);line-height:1.55}
-.lkbox .go,.lkbox .go.or{width:100%;background:#f59e0b!important;color:#1d1b4f!important;box-shadow:none!important}.lkbox .go:hover{background:#fbbf24!important}.lkx{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-weight:600;padding:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.45);display:flex;align-items:center;justify-content:center;padding:18px}
+.lkbox{background:#fff;color:#161a33;border-radius:12px;max-width:360px;width:100%;padding:26px 24px 18px;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.lkbox h3,.lkpanel h3{margin:0 0 8px;font-size:1.15rem;font-weight:700;color:#161a33}
+.lkbox p,.lkpanel p{margin:0 0 20px;color:#5f6584;line-height:1.55;font-size:.95rem}
+.lkbtn{display:block;width:100%;height:44px;border:0;border-radius:8px;background:#1d1b4f;color:#fff;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
+.lkbtn:hover{background:#2b2870}.lkbtn:focus-visible,.lklink:focus-visible{outline:2px solid #1d1b4f;outline-offset:2px}
+.lklink{display:block;margin:6px auto 0;background:none;border:0;color:#5f6584;font:inherit;font-size:.9rem;padding:8px;cursor:pointer}
+.lklink:hover{color:#161a33;text-decoration:underline}
+.lkq{position:relative}.lkq .qtitle{color:var(--muted)}
+.lkghost{margin:14px 0 6px;filter:blur(1.5px);opacity:.55;user-select:none}
+.lkghost i{display:block;height:12px;border-radius:6px;background:#cfd3e0;margin:0 0 10px}
+.lkghost b{display:block;height:50px;border-radius:8px;border:1px solid #dfe2ec;background:#f3f4f8;margin:8px 0}
+.lkpanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(340px,calc(100% - 32px));background:#fff;border:1px solid #e3e5ee;border-radius:12px;padding:22px 20px 14px;box-shadow:0 10px 28px rgba(22,26,51,.12);color:#161a33}
+.lkq .nav{margin-top:14px}
+:root[data-theme="dark"] .lkbox,:root[data-theme="dark"] .lkpanel{background:#1b1e30;border-color:#2c3048}:root[data-theme="dark"] .lkbox h3,:root[data-theme="dark"] .lkpanel h3{color:#eef0f8}:root[data-theme="dark"] .lkghost i{background:#3a3f58}:root[data-theme="dark"] .lkghost b{background:#23263a;border-color:#30344c}
 .wtry{background:none;border:0;padding:6px 2px;color:#1d1b4f;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .wtry:hover{color:#fde4e4}
 .wsub{margin:26px 0 8px;font-size:1rem;color:var(--ink,#1d1b4f)}
@@ -1815,11 +1826,17 @@ function lockRows(){ if(!LOCK) return ''; let h='';
 function lockTail(s){ if(!LOCK||!LOCK.tail||!LOCK.tail.n) return 0; return s.ids.some(id=>QI[id]&&QI[id].exam===LOCK.tail.exam)?LOCK.tail.n:0; }
 function lockModal(){ if(document.getElementById('lkm')) return;
   const d=document.createElement('div'); d.id='lkm'; d.className='lkm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','lkmt');
-  d.innerHTML=`<div class="lkbox">${ico('lock',30)}<h3 id="lkmt">Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p><button class="go or" data-k="packs">Voir les packs</button><button class="lkx" data-k="x">Continuer l'essai</button></div>`;
+  d.innerHTML=`<div class="lkbox"><h3 id="lkmt">Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p><button class="lkbtn" data-k="packs">Voir les packs</button><button class="lklink" data-k="x">Continuer l'essai</button></div>`;
   const close=()=>{ d.remove(); };
   d.addEventListener('click',e=>{ const k=e.target.closest('[data-k]'); if(e.target===d||(k&&k.dataset.k==='x')) close(); else if(k&&k.dataset.k==='packs'){ close(); act('shopopen'); } });
   document.addEventListener('keydown',function f(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',f); } });
   document.body.appendChild(d); d.querySelector('[data-k=packs]').focus(); }
+function lockCard(s,n){ const t=lockTail(s), j=Math.min(S.lockv,t-1);
+  return `<div class="card lkq"><div class="qtitle">Question n° ${n+j+1} :</div>
+   <div class="lkghost" aria-hidden="true"><i style="width:40%"></i><i style="width:96%"></i><i style="width:88%"></i><i style="width:60%"></i><b></b><b></b><b></b><b></b><b></b></div>
+   <div class="lkpanel"><h3>Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p>
+    <button class="lkbtn" data-a="shopopen">Voir les packs</button><button class="lklink" data-a="lockback">Continuer l'essai</button></div>
+   <div class="nav"><button class="btn navy" data-a="lockprev">${ico('prev',16)} Précédent</button><div class="sp"></div><button class="btn navy" data-a="locknext" ${j+1<t?'':'disabled'}>Suivant ${ico('next',16)}</button></div></div>`; }
 function epicker(items){
   const val=S.fes||[]; const label=val.length===1?EN[val[0]]:val.length+' examens sélectionnés';
   let h=`<div class="pick"><button class="pickbtn on" data-a="drop" data-v="fes"><span>${esc(label)}</span><em>▾</em></button>`;
@@ -2575,10 +2592,10 @@ function vQuiz(){
   const done = corr && !!a;
   const sel=s.sel[q.id]||{}; const chosen=new Set(done?(a.ch||[]):(sel.ch||[]));
   const elapsed=Date.now()-s.start;
-  const list=s.ids.map((id,i)=>{const st=statusOf(id);return `<button class="qn ${i===s.i?'cur':''} ${st}" data-a="goto" data-v="${i}"><span class="s">${st==='ok'?'✓':st==='ko'?'✗':st==='an'?'•':''}</span>Qst ${i+1}</button>`}).join('');
-  const strip=s.ids.map((id,i)=>`<button class="sq ${i===s.i?'cur':''} ${statusOf(id)}" data-a="goto" data-v="${i}">${i+1}</button>`).join('')
-    +Array.from({length:lockTail(s)},(_,j)=>`<button class="sq lockq" data-a="lockq" title="Réservé aux abonnés" aria-label="Question ${n+j+1} réservée aux abonnés">${ico('lock',12)}</button>`).join('');
-  const lockList=Array.from({length:lockTail(s)},(_,j)=>`<button class="qn lockq" data-a="lockq"><span class="s">${ico('lock',11)}</span>Qst ${n+j+1}</button>`).join('');
+  const list=s.ids.map((id,i)=>{const st=statusOf(id);return `<button class="qn ${i===s.i&&S.lockv==null?'cur':''} ${st}" data-a="goto" data-v="${i}"><span class="s">${st==='ok'?'✓':st==='ko'?'✗':st==='an'?'•':''}</span>Qst ${i+1}</button>`}).join('');
+  const strip=s.ids.map((id,i)=>`<button class="sq ${i===s.i&&S.lockv==null?'cur':''} ${statusOf(id)}" data-a="goto" data-v="${i}">${i+1}</button>`).join('')
+    +Array.from({length:lockTail(s)},(_,j)=>`<button class="sq lockq${S.lockv===j?' cur':''}" data-a="lockq" data-v="${j}" title="Réservé aux abonnés" aria-label="Question ${n+j+1} réservée aux abonnés">${ico('lock',12)}</button>`).join('');
+  const lockList=Array.from({length:lockTail(s)},(_,j)=>`<button class="qn lockq${S.lockv===j?' cur':''}" data-a="lockq" data-v="${j}"><span class="s">${ico('lock',11)}</span>Qst ${n+j+1}</button>`).join('');
   const timerTop = s.mode==='exam'&&!s.finished ? `<b>Reste</b> <span id="tg">${fmt(s.end-Date.now())}</span>` : `<b>Session</b> <span id="ts">${fmt(elapsed)}</span>`;
   let h=`${header()}<div class="qz ${S.noside?'noside':''}">
   <aside class="side"><div class="lst">${list}${lockList}</div><div class="timers"><div>${timerTop}</div>${s.mode==='rev'||s.finished?`<div class="o">Question <span id="tq">${fmt(Date.now()-s.qstart)}</span></div>`:''}</div></aside>
@@ -2586,7 +2603,7 @@ function vQuiz(){
    <div class="sess"><button class="ib sidetg" data-a="sidetg" title="${S.noside?'Afficher':'Masquer'} la liste des questions" aria-label="Afficher ou masquer la liste des questions">${ico(S.noside?'next':'prev',18)}</button><h2>${esc(s.title.toUpperCase())}<small>${s.mode==='exam'?(s.finished?'Examen terminé · correction':'Mode examen'):'Mode révision'} · ${s.i+1}/${n}</small></h2><span class="mtimer" id="mt">${s.mode==='exam'&&!s.finished?'§clock§ '+fmt(s.end-Date.now()):fmt(elapsed)}</span>
    ${s.mode==='exam'&&!s.finished?`<button class="btn orange" data-a="finish">Terminer</button>`:''}</div>
    <div class="strip" id="strip">${strip}</div>
-   <div class="card qcard">
+   ${S.lockv!=null&&lockTail(s)?lockCard(s,n):''}<div class="card qcard" ${S.lockv!=null&&lockTail(s)?'hidden':''}>
     <div class="qhead"><div class="tt"><div class="qtitle">Question n° ${s.i+1} :</div>
       <div class="pills">${isRF(q)&&/fausse/i.test(q.fmt||'')?'':`<span class="pill ${q.fmt==='Association'?'v':''}">${q.fmt}</span>`}${isRF(q)?'<span class="pill rf">Réponse fausse</span>':''}<span class="pill">${esc(CN[q.c])}</span><span class="pill">${esc(q.label)} · ${esc(q.nl||('Q'+q.n))}</span>${(q.rep||[]).map(r=>`<span class="pill rep" title="Question répétée"><b>↻</b> ${esc(EN[r[0]])} · Q${r[1]}</span>`).join('')}${q.case?'<span class="pill o">Cas clinique</span>':''}</div></div>
       <div class="icons"><button class="ib kbq ${S.kbd?'on':''}" data-a="kbd" title="Raccourcis clavier" aria-label="Raccourcis clavier">?</button>${isCalc(q)?`<button class="ib calcb" data-a="calc" title="Calculatrice" aria-label="Ouvrir la calculatrice">🧮</button>`:''}<button class="ib ${S.hlbar?'on':''}" data-a="hlbar" title="Surligner" aria-label="Surligneur">${ico('hl',18)}</button><button class="ib ${S.fav.has(q.id)?'on':''}" data-a="fav" title="Marquer" aria-label="Marquer la question">${ico('mark',18)}</button><button class="ib ${S.notes[q.id]?'on':''}" data-a="note" title="Note" aria-label="Ajouter une note">${ico('note',18)}</button></div></div>
@@ -2628,7 +2645,7 @@ function vQuiz(){
   else if(done) h+= a.ok?`<div class="verdict ok">✓ Bonne réponse</div>`:`<div class="verdict ko">✗ ${(!a.ch||!a.ch.length)&&q.type!=='match'?'Sans réponse':'Mauvaise réponse'}${q.type!=='match'?' · réponse juste : '+esc([...correctOf(q)].map(k=>dispL(q,k)).join(q.cb?'+':', ')):''}</div>`;
   const hasSel = q.type==='open' ? true : q.type==='match' ? sel.m && Object.values(sel.m).some(v=>v.length) : (sel.ch||[]).length;
   const mid = done ? (s.mode==='rev'?`<button class="btn sm again" data-a="qagain" title="Refaire cette question">§repeat§ Refaire</button>`:'') : s.mode==='rev' ? `<button class="btn green" data-a="validate" ${hasSel?'':'disabled'}>Afficher la réponse</button>` : (s.finished?'':`<span class="muted" style="font-size:.82rem">${q.type==='open'?'QROC : réponse attendue affichée à la correction':hasSel?'Réponse enregistrée':'Sélectionnez puis passez à la suivante'}</span>`);
-  h+=`<div class="nav"><button class="btn navy" data-a="prev" ${s.i?'':'disabled'}>§prev§ Précédent</button><div class="sp">${mid}</div><button class="btn navy" data-a="next">${s.i+1<n?'Suivant §next§':(s.mode==='exam'&&!s.finished?'Terminer §stop§':'Résultats')}</button></div>`;
+  h+=`<div class="nav"><button class="btn navy" data-a="prev" ${s.i?'':'disabled'}>§prev§ Précédent</button><div class="sp">${mid}</div><button class="btn navy" data-a="next">${s.i+1<n||lockTail(s)?'Suivant §next§':(s.mode==='exam'&&!s.finished?'Terminer §stop§':'Résultats')}</button></div>`;
   if(S.shownote) h+=`<div class="notes"><textarea id="notearea" placeholder="Ma note sur cette question…">${esc(S.notes[q.id]||'')}</textarea></div>`;
   h+=`</div>`;
   if(done){
@@ -3049,7 +3066,7 @@ document.addEventListener('pointerover',e=>{ if(S.view==='reader'&&e.target.clos
 document.addEventListener('pointerout',e=>{ if(S.view==='reader'&&e.target.closest&&e.target.closest('.rdbar')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.rdbar'))) rdBar(true); });
 let LY=0; window.addEventListener('scroll',()=>{ const y=scrollY, b=document.body; if(y<60||S.sbOpen) b.classList.remove('hh'); else if(y>LY+8) b.classList.add('hh'); else if(y<LY-8) b.classList.remove('hh'); LY=y; },{passive:true});
 window.addEventListener('popstate',()=>{ if(S.zoom){ S.zoom=null; render(true); } });
-function go(i){ const s=S.sess; s.i=Math.max(0,Math.min(s.ids.length-1,i)); s.qstart=Date.now(); S.open=new Set(); S.caseQ={}; S.shownote=false; save(); render(); focusQ(); }
+function go(i){ const s=S.sess; S.lockv=null; s.i=Math.max(0,Math.min(s.ids.length-1,i)); s.qstart=Date.now(); S.open=new Set(); S.caseQ={}; S.shownote=false; save(); render(); focusQ(); }
 function focusQ(){ const c=document.querySelector('.qz main > .card'); if(!c){ scrollTo(0,0); return; } const y=c.getBoundingClientRect().top+scrollY-8; if(y>40){ document.body.classList.add('hh'); scrollTo(0,y); LY=scrollY; } else scrollTo(0,0); }
 const SHOPA=new Set(['pack','packs','cy','shop','shopopen','shopquit','paygo','rclear','cp','paysend','trialgo','tsel','trialok','trialenter','evsend','evdone','celok']);
 function act(a,v,el,ev){
@@ -3216,11 +3233,14 @@ function act(a,v,el,ev){
     case 'strike': { const q=cur(); s.strk=s.strk||{}; const L=s.strk[q.id]=s.strk[q.id]||[]; const i=L.indexOf(v); if(i<0){ L.push(v); const sel=s.sel[q.id]; if(sel&&sel.ch) sel.ch=sel.ch.filter(x=>x!==v); } else L.splice(i,1); save(); render(true); return; }
     case 'why': S.open.has(v)?S.open.delete(v):S.open.add(v); render(true); return;
     case 'qedit': if(isEditor()&&S.sess) openEditor(cur()); return;
-    case 'next': if(s.i+1<s.ids.length) go(s.i+1); else { if(s.mode==='exam'&&!s.finished){ s.endAt=Date.now(); finishExam(); } else { S.view='end'; render(); scrollTo(0,0);} } return;
+    case 'next': if(s.i+1<s.ids.length) go(s.i+1); else if(lockTail(s)){ S.lockv=0; render(); focusQ(); } else { if(s.mode==='exam'&&!s.finished){ s.endAt=Date.now(); finishExam(); } else { S.view='end'; render(); scrollTo(0,0);} } return;
     case 'prev': go(s.i-1); return;
     case 'qagain': { const q=cur(); delete s.ans[q.id]; delete s.sel[q.id]; if(s.strk) delete s.strk[q.id]; save(); render(true); return; }
     case 'goto': go(+v); return;
-    case 'lockq': lockModal(); return;
+    case 'lockq': if(v!=null&&v!==''&&s&&lockTail(s)){ S.lockv=+v; render(); focusQ(); } else lockModal(); return;
+    case 'lockprev': if(S.lockv>0){ S.lockv--; render(); } else { S.lockv=null; go(s.ids.length-1); } return;
+    case 'locknext': if(S.lockv+1<lockTail(s)){ S.lockv++; render(); } return;
+    case 'lockback': S.lockv=null; go(s.ids.length-1); return;
     case 'jump': S.view='quiz'; go(+v); return;
     case 'finish': s.endAt=Date.now(); finishExam(); return;
     case 'review': S.view='quiz'; go(0); return;
