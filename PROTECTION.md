@@ -48,3 +48,8 @@ de 5e ou 6e année doit être chiffrée puis envoyée dans annee5 ou annee6, pas
 Module `parasito` (95 QCM, 3 examens, corrections courtes, sans captures ni essai gratuit : `notrial:1`).
 Clés `secret/tparasito` (texte) et `secret/parasito` (captures, inutilisée pour l'instant), installées depuis
 admin.html → « Installer ». Les règles Firebase doivent donner ces clés aux abonnés du Pack 3e année.
+
+## 21/12/2026 : module Microbiologie (3e année)
+Module `micro` (248 questions, 6 examens, corrections courtes, sans captures ni essai gratuit : `notrial:1`).
+Clés `secret/tmicro` (texte) et `secret/micro` (captures, inutilisée pour l'instant), installées depuis
+admin.html → « Installer ». Règles Firebase : mêmes règles que `tendo3` et `endo3`.
