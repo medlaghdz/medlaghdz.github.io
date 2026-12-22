@@ -69,9 +69,11 @@ Les fichiers `.x` de `mod/gygy`, `mod/pedia`, `mod/endo` (annee5) et `mod/ste`, 
 de ce dépôt après comparaison (3 488 fichiers identiques). Seul `mod/pedia/cours/poche.enc` reste ici : l'application le lit à cette adresse.
 
 ## 22/12/2026 : cours de neuro et pharmaco dans le lecteur (3e année)
-`mod/neuro/cours/*.pdf.x` (16 cours) et `mod/pharma/cours/*.pdf.x` (26 cours) sont chiffrés avec la clé `secret/parasito`
-(clé de captures de Parasitologie, jamais utilisée avant, lisible par tout abonné du Pack 3e année) : champ `ck` du module dans `RES`.
-Ne PAS les rechiffrer avec `protect.py` (il prendrait la clé neuro ou pharma). La page les déchiffre elle-même (`pdfDoc`) ;
-sans la clé, le cours s'ouvre dans le lecteur Google Drive. Versions 2026 : motricité, paralysies, sensibilité (examen), nerfs crâniens, locomoteur…
+`mod/neuro/cours/*.pdf.x` (16 cours) est chiffré avec `secret/neuro` et `mod/pharma/cours/*.pdf.x` (26 cours) avec `secret/pharma` :
+les clés de captures que les abonnés du Pack 3e année ont déjà (champ `ck` du module dans `RES`). `protect.py` prend les bonnes clés.
+L'ancienne clé `parasito` (fichier `cles-cours-3a.json`) n'ouvre plus aucun cours : ne plus l'installer.
+Sans la clé (essai gratuit), le cours s'ouvre dans le lecteur Google Drive.
+Recherche dans les cours : champ `ctext` du paquet `mod/neuro.enc` et `mod/pharma.enc` = {cours: [[page, texte], …]}, jamais dans les paquets d'essai.
+Toute reconstruction de ces paquets doit garder `ctext`, sinon la recherche affiche « pas encore disponible ».
 Surlignages : `mt_chl_<module>` = `début-fin-couleur` ou `#x,y,l,h-couleur` ; les anciens numéros de lignes restent lus.
-Cours remplacé dans le lecteur : augmenter `cv` du module dans `RES`, sinon les appareils gardent l'ancien fichier.
+Cours remplacé dans le lecteur : augmenter `cv` du module dans `RES` (sinon les appareils gardent l'ancien fichier) et refaire son `ctext`.

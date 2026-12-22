@@ -145,13 +145,7 @@ function draw(){
     <p class="sm muted" style="margin-top:0">Pour ajouter ou corriger un module dans une nouvelle discussion avec Claude : téléchargez les clés et joignez le fichier à la discussion. Ne les publiez jamais ailleurs.</p>
     <div class="row"><button id="kdl">Télécharger les clés</button></div>
     <p class="sm muted" style="margin:14px 0 6px">Installer la clé d'un nouveau module (fichier <code>cles-…json</code> donné par Claude) :</p>
-    <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div>
-    <p class="sm muted" style="margin:14px 0 6px">Cours de neuro et de pharmaco dans le lecteur : vérifier que leur clé est la bonne.</p>
-    <div class="row"><button id="kct">Tester les cours</button></div><div id="kcr" class="sm" style="margin-top:8px" role="status"></div></div>`);
-  $('#kct').onclick=async()=>{ const o=$('#kcr'); o.textContent='Test en cours…';
-    try{ const k=await api('/secret/parasito'), ok=k?await courseOK(k):false;
-      o.innerHTML=ok?'<b style="color:#16703a">✓ La clé est la bonne : les 42 cours s\'ouvrent dans le lecteur pour le Pack 3ᵉ année.</b>':`<b style="color:#a3121f">✗ ${k?'La clé installée n\'ouvre pas les cours':'Aucune clé installée pour les cours'}.</b> Installez <code>cles-cours-3a.json</code> ci-dessus, puis refaites le test.`; }
-    catch(e){ o.textContent='Test impossible : '+e.message; } };
+    <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div></div>`);
   $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Retrouver l'origine d'une copie</h2>
     <p class="sm muted" style="margin-top:0">Le texte copié depuis MedLagh porte une signature invisible. Collez ici une question trouvée ailleurs (copiée telle quelle depuis la source) pour savoir de quel compte elle vient.</p>
     <textarea id="wmt" rows="3" style="width:100%"></textarea><div class="row"><button id="wmgo">Rechercher</button></div><div id="wmr" class="sm" style="margin-top:8px"></div></div>`);
@@ -167,16 +161,9 @@ function draw(){
       if(!ks.length) throw new Error('Aucune clé valide dans ce fichier');
       const cur=(await api('/secret'))||{}; const rep=ks.filter(([k,v])=>cur[k]&&cur[k]!==v).map(([k])=>k);
       if(!confirm(`Installer ${ks.length} clé(s) : ${ks.map(x=>x[0]).join(', ')} ?${rep.length?`\n\nAttention : ${rep.join(', ')} remplace(nt) une clé existante.`:''}`)) return;
-      const np=ks.find(x=>x[0]==='parasito');                       // un ancien fichier ne doit pas écraser la clé des cours
-      if(np&&cur.parasito&&np[1]!==cur.parasito&&await courseOK(cur.parasito)&&!(await courseOK(np[1]))){ ks.splice(ks.indexOf(np),1); alert('La clé « parasito » de ce fichier est ancienne : elle fermerait les cours de neuro et de pharmaco. Je garde la clé actuelle.'); }
       for(const [k,v] of ks) await api('/secret/'+k,'PUT',v); toast('✓ Clés installées'); }catch(e){ toast(e.message); } };
   const qi=$('#q'); qi.oninput=()=>{ Q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(()=>{ draw(); const n=$('#q'); n.focus(); n.setSelectionRange(Q.length,Q.length); },250); };
 }
-/* la clé k ouvre-t-elle les cours du lecteur ? (un petit cours de chaque module est déchiffré, rien n'est affiché) */
-async function courseOK(k){ let key; try{ key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']); }catch(e){ return false; }
-  for(const f of ['mod/neuro/cours/img.pdf.x','mod/pharma/cours/iampd.pdf.x']){ const r=await fetch(f,{cache:'no-cache'}); if(!r.ok) throw new Error('cours introuvable ('+r.status+')'); const b=new Uint8Array(await r.arrayBuffer());
-    try{ await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)); }catch(e){ return false; } }
-  return true; }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b||!auth.currentUser) return; const d=b.dataset;
   try{
