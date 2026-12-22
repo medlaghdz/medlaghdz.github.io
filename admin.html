@@ -135,7 +135,7 @@ function draw(){
       return `<div class="stu"><div class="row" style="justify-content:space-between"><div><b>${esc(x.p.name||'—')}</b> ${bl?'<span class="pill p-no">bloqué</span>':''}
           <div class="sm muted">${esc(x.p.email)} · <span class="code">${x.code}</span> · vu ${ago(x.v.seen&&x.v.seen.at)}${x.v.seen&&x.v.seen.n?` · ${x.v.seen.n} QCM faits`:''}</div></div></div>
         <div class="chips">${YRS.map(y=>{ const e=expA(x.v,y), p=x.v.pay&&x.v.pay['y'+y];
-          return `<button class="chip ${e?'on':''}" data-pk="${x.uid}|${y}" title="${e?'Retirer':'Donner'} le pack ${y}ᵉ année">${y}ᵉ ${e?'→ '+fd(e):p&&p.st==='no'?': refusé':p&&p.st==='wait'?': en attente':': —'}</button>`; }).join('')}
+          return `<button class="chip ${e?'on':''}" data-pk="${x.uid}|${y}" title="${e?'Retirer':'Donner'} le pack ${y}ᵉ année">${y}ᵉ ${e?'→ '+fd(e):p&&p.st==='no'?': refusé':p&&p.st==='wait'?': en attente':p&&p.st==='ok'?': retiré · débloquer le reçu':': —'}</button>`; }).join('')}
           ${t?`<button class="chip ${t.on?'on':''}" data-rt="${x.uid}" title="Réinitialiser l'essai (l'étudiant pourra en refaire un)">Essai ${esc(MN[t.mod]||t.mod)} : ${t.on?'fin '+fdt(t.end):'terminé'} ✕</button>`:'<span class="chip muted">pas d\'essai</span>'}
           <button class="chip ${bl?'no':''}" data-bl="${x.uid}">${bl?'Débloquer':'Bloquer'}</button></div></div>`; }).join('')||'<p class="empty">Personne.</p>'}</div>
     ${!q&&all.length>60?`<p class="sm muted">60 plus récents affichés : utilisez la recherche pour les autres.</p>`:''}</div>
@@ -180,8 +180,13 @@ document.addEventListener('click',async e=>{
       const why=(REFUS[+w-1]||w.trim()||'Reçu non valide').slice(0,280);
       await api('/users/'+uid+'/pay/y'+y,'PATCH',{st:'no',why}); x.pay['y'+y].st='no'; x.pay['y'+y].why=why; draw(); toast('Reçu refusé'); }
     else if(d.pk){ const [uid,y]=d.pk.split('|'); const x=U[uid], on=!!expA(x,+y), nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
-      if(!confirm(on?`Retirer le Pack ${y}ᵉ année à ${nm} ?`:`Donner le Pack ${y}ᵉ année à ${nm} jusqu'au ${fd(PACK_END)} (sans reçu) ?`)) return;
-      await api('/users/'+uid+'/exp/'+y,'PUT',on?null:PACK_END); x.exp=x.exp||{}; if(on) delete x.exp[y]; else x.exp[y]=PACK_END; draw(); }
+      const lib=!on&&x.pay&&x.pay['y'+y]&&x.pay['y'+y].st==='ok';
+      if(!confirm(on?`Retirer le Pack ${y}ᵉ année à ${nm} ?`:lib?`Débloquer l'envoi du reçu pour ${nm} (Pack ${y}ᵉ année) ?\nPour donner le pack sans reçu, touchez ensuite une deuxième fois.`:`Donner le Pack ${y}ᵉ année à ${nm} jusqu'au ${fd(PACK_END)} (sans reçu) ?`)) return;
+      const po=x.pay&&x.pay['y'+y]&&x.pay['y'+y].st==='ok';
+      if(on) await api('/users/'+uid,'PATCH',{['exp/'+y]:null,['pay/y'+y]:null});      // l'ancien paiement est effacé aussi : l'étudiant peut renvoyer un reçu
+      else if(po){ await api('/users/'+uid+'/pay/y'+y,'DELETE'); }                       // pack retiré avant ce correctif : on libère l'envoi du reçu
+      else await api('/users/'+uid+'/exp/'+y,'PUT',PACK_END);
+      x.exp=x.exp||{}; if(on){ delete x.exp[y]; if(x.pay) delete x.pay['y'+y]; } else if(po) delete x.pay['y'+y]; else x.exp[y]=PACK_END; draw(); if(po&&!on) toast('✓ Envoi du reçu débloqué'); }
     else if(d.rt){ const x=U[d.rt]; if(!confirm('Réinitialiser l\'essai ? L\'étudiant pourra choisir un nouvel essai de 4 jours.')) return;
       await api('/users/'+d.rt+'/trial','DELETE'); delete x.trial; draw(); }
     else if(d.bl){ const x=U[d.bl], bl=x.blocked===true; if(!confirm(bl?'Débloquer cet étudiant ?':'Bloquer cet étudiant ? Il perd l\'accès à tous les modules.')) return;
