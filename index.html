@@ -1439,7 +1439,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222150100';   // version du build (remplacée à la compilation)
+const BUILDV='20261222160500';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1505,7 +1505,7 @@ async function swKeys(){                       // copie des clés de l'appareil 
 const PURL={};
 function protMod(path){ const m=path.match(/^mod\/([^/]+)\//); const id=m?m[1]:'ste'; return MODS.find(x=>x.id===id)||{y:6,kc:'6'}; }
 function protURL(path){ path=path.replace(/^\.?\//,'').split('?')[0]; if(PURL[path]) return PURL[path];
-  return PURL[path]=(async()=>{ const r=await fetch(path+'.x',{cache:'no-cache'}); if(!r.ok) throw new Error('fichier '+r.status);
+  return PURL[path]=(async()=>{ const hm=path.match(/^mod\/(gygy|pedia|endo|ste|sys)\//), hx=hm?(/ste|sys/.test(hm[1])?'annee6/':'annee5/'):''; const r=await fetch(hx+path+'.x',{cache:'no-cache'}); if(!r.ok) throw new Error('fichier '+r.status);
     const raw=new Uint8Array(await r.arrayBuffer()); const m=protMod(path);
     const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,m.kc||m.y),raw.slice(12));
     const ext=(path.split('.').pop()||'').toLowerCase();

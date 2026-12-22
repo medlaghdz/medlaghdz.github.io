@@ -63,3 +63,7 @@ Dans le commentaire : `# Titre`, `1. étape`, `=> cause → effet`. Les captures
 Module `digest` (309 questions, 4 examens, corrections courtes, sans captures ni essai gratuit : `notrial:1`).
 Clés `secret/tdigest` (texte) et `secret/digest` (captures, inutilisée pour l'instant), installées depuis
 admin.html → « Installer ». Règles Firebase : mêmes règles que `tmicro` et `micro`.
+
+## 22/12/2026 : anciens fichiers de 5e et 6e année retirés d'ici
+Les fichiers `.x` de `mod/gygy`, `mod/pedia`, `mod/endo` (annee5) et `mod/ste`, `mod/sys` (annee6) ont été supprimés
+de ce dépôt après comparaison (3 488 fichiers identiques). Seul `mod/pedia/cours/poche.enc` reste ici : l'application le lit à cette adresse.
