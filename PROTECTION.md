@@ -74,3 +74,4 @@ de ce dépôt après comparaison (3 488 fichiers identiques). Seul `mod/pedia/co
 Ne PAS les rechiffrer avec `protect.py` (il prendrait la clé neuro ou pharma). La page les déchiffre elle-même (`pdfDoc`) ;
 sans la clé, le cours s'ouvre dans le lecteur Google Drive. Versions 2026 : motricité, paralysies, sensibilité (examen), nerfs crâniens, locomoteur…
 Surlignages : `mt_chl_<module>` = `début-fin-couleur` ou `#x,y,l,h-couleur` ; les anciens numéros de lignes restent lus.
+Cours remplacé dans le lecteur : augmenter `cv` du module dans `RES`, sinon les appareils gardent l'ancien fichier.
