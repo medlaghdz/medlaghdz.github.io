@@ -1502,7 +1502,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222160900';   // version du build (remplacée à la compilation)
+const BUILDV='20261222161000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2571,8 +2571,8 @@ addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); BIP=e; paintInst
 addEventListener('appinstalled',()=>{ BIP=null; paintInstall(); toast('MedLagh est installée sur votre appareil.'); });
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{   // nouveau service worker : on recharge une fois pour afficher les contenus protégés
-    try{ if(sessionStorage.getItem('mt_swr')) return; sessionStorage.setItem('mt_swr','1'); }catch(e){} location.reload(); });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{   // nouveau service worker : la page vient déjà du réseau, on redessine sans recharger (sinon l'ouverture se coupe et recommence)
+    try{ if([...document.images].some(i=>i.complete&&!i.naturalWidth&&/\/mod\/|webp/.test(i.src))) render(true); }catch(e){} });
 }
 async function doInstall(){
   if(BIP){ BIP.prompt(); try{ await BIP.userChoice; }catch(e){} BIP=null; paintInstall(); return; }
