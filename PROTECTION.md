@@ -68,12 +68,12 @@ admin.html → « Installer ». Règles Firebase : mêmes règles que `tmicro` e
 Les fichiers `.x` de `mod/gygy`, `mod/pedia`, `mod/endo` (annee5) et `mod/ste`, `mod/sys` (annee6) ont été supprimés
 de ce dépôt après comparaison (3 488 fichiers identiques). Seul `mod/pedia/cours/poche.enc` reste ici : l'application le lit à cette adresse.
 
-## 22/12/2026 : cours de neuro et pharmaco dans le lecteur (3e année)
-`mod/neuro/cours/*.pdf.x` (16 cours) est chiffré avec `secret/neuro` et `mod/pharma/cours/*.pdf.x` (26 cours) avec `secret/pharma` :
-les clés de captures que les abonnés du Pack 3e année ont déjà (champ `ck` du module dans `RES`). `protect.py` prend les bonnes clés.
-L'ancienne clé `parasito` (fichier `cles-cours-3a.json`) n'ouvre plus aucun cours : ne plus l'installer.
-Sans la clé (essai gratuit), le cours s'ouvre dans le lecteur Google Drive.
-Recherche dans les cours : champ `ctext` du paquet `mod/neuro.enc` et `mod/pharma.enc` = {cours: [[page, texte], …]}, jamais dans les paquets d'essai.
-Toute reconstruction de ces paquets doit garder `ctext`, sinon la recherche affiche « pas encore disponible ».
+## 23/12/2026 : cours de 3e année dans le lecteur (neuro, pharmaco, anapath, immuno)
+`mod/<module>/cours/*.pdf.x` est chiffré avec une clé propre aux cours du module. Cette clé n'est pas dans Firebase : elle est
+dans le champ `cck` du paquet chiffré du module, complet (`mod/<module>.enc`) ET d'essai (`mod/<module>-essai.enc`).
+Donc : abonné ou essai gratuit = cours lisibles et surlignables ; compte sans accès = rien. Aucune clé à installer dans admin.html.
+NE PAS chiffrer ces cours avec `protect.py` (mauvaise clé). L'ancien fichier `cles-cours-3a.json` ne sert plus.
+Recherche dans les cours : champ `ctext` des mêmes paquets = {cours: [[page, texte], …]}.
+Toute reconstruction d'un paquet (complet ou essai) doit garder `cck` et `ctext`.
 Surlignages : `mt_chl_<module>` = `début-fin-couleur` ou `#x,y,l,h-couleur` ; les anciens numéros de lignes restent lus.
-Cours remplacé dans le lecteur : augmenter `cv` du module dans `RES` (sinon les appareils gardent l'ancien fichier) et refaire son `ctext`.
+Cours remplacé : augmenter `cv` du module dans `RES` (sinon les appareils gardent l'ancien fichier) et refaire son `ctext`.
