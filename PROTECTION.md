@@ -67,3 +67,10 @@ admin.html → « Installer ». Règles Firebase : mêmes règles que `tmicro` e
 ## 22/12/2026 : anciens fichiers de 5e et 6e année retirés d'ici
 Les fichiers `.x` de `mod/gygy`, `mod/pedia`, `mod/endo` (annee5) et `mod/ste`, `mod/sys` (annee6) ont été supprimés
 de ce dépôt après comparaison (3 488 fichiers identiques). Seul `mod/pedia/cours/poche.enc` reste ici : l'application le lit à cette adresse.
+
+## 22/12/2026 : cours de neuro et pharmaco dans le lecteur (3e année)
+`mod/neuro/cours/*.pdf.x` (16 cours) et `mod/pharma/cours/*.pdf.x` (26 cours) sont chiffrés avec la clé `secret/parasito`
+(clé de captures de Parasitologie, jamais utilisée avant, lisible par tout abonné du Pack 3e année) : champ `ck` du module dans `RES`.
+Ne PAS les rechiffrer avec `protect.py` (il prendrait la clé neuro ou pharma). La page les déchiffre elle-même (`pdfDoc`) ;
+sans la clé, le cours s'ouvre dans le lecteur Google Drive. Versions 2026 : motricité, paralysies, sensibilité (examen), nerfs crâniens, locomoteur…
+Surlignages : `mt_chl_<module>` = `début-fin-couleur` ou `#x,y,l,h-couleur` ; les anciens numéros de lignes restent lus.

@@ -529,8 +529,18 @@ body.hh .rdbar{top:8px}
 .rdcv canvas{display:block}
 .rdpage .rdcv{margin:0 auto 16px}
 .npg{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;min-height:60px;display:flex;align-items:center;justify-content:center}.npg .rdcv{box-shadow:none;border-radius:0;margin:0}
-mark.rduh{position:absolute;background:rgba(255,230,0,.5);border-radius:2px;mix-blend-mode:multiply;pointer-events:none}
-.rdcv.hlmode{cursor:text;outline:3px dashed rgba(245,158,11,.6);outline-offset:4px}
+mark.rduh{position:absolute;border-radius:3px;mix-blend-mode:multiply;pointer-events:none;color:transparent}
+.rdcv.hlmode{cursor:text;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rdtools{flex:1 0 100%;display:flex;align-items:center;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line);padding:5px 2px 2px}
+.rdtools[hidden]{display:none}
+.rdtools p{margin:0 0 0 8px;font-size:.82rem;line-height:1.3;color:var(--muted);flex:1;min-width:190px}
+.rdsw{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;padding:0;flex:none}
+.rdsw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);transition:transform .15s}
+.rdsw[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.rdtools .btn[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.rdpop{position:absolute;z-index:4;display:flex;align-items:center;gap:0;background:#fff;color:#161a33;border:1px solid #d5d8e6;border-radius:99px;padding:3px 6px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:default}
+.rdpop button.t{border:0;background:none;font:inherit;font-weight:700;font-size:.86rem;color:#b3261e;min-height:40px;padding:0 10px}
+@media(max-width:600px){.rdtools p{display:none}.rdsw{width:38px;height:38px}}
 .rdhlb.on{background:#fff1b8;border-color:#f2b705;color:#5a3d00}
 .rdhlmsg{font-size:.82rem;font-weight:700;color:#8a5a00;background:#fff6d6;border-radius:8px;padding:.3em .7em}
 mark.rdhl{position:absolute;background:rgba(255,214,0,.45);border-radius:3px;mix-blend-mode:multiply;outline:2px solid rgba(245,158,11,.9);pointer-events:none}
@@ -790,6 +800,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .lch small{font-weight:500;font-size:.71rem;color:var(--muted);white-space:normal;line-height:1.25}
 .lch.off{opacity:.45;cursor:default}.lch.off:hover{transform:none;border-color:var(--line)}
 .mt{min-height:78px}
+.clist .clg{grid-column:1/-1;margin:10px 0 0}
 /* ---------- Ma maîtrise : le module vu comme une coupe de tissu, une cellule par question ---------- */
 .tis{scroll-margin-top:76px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:8px 30px;align-items:center;padding:20px 24px}
 .tis-v{position:relative;min-width:0}
@@ -1394,8 +1405,8 @@ const RES={
   gygy:{drive:{"comm": "1XZkvCpj0EBGRwxA8XZtZEmJO4RJunptW", "sf": "15ZsYKuj7ksqoPYmnV5LMifEjeU7rq0bI", "amen": "19xzTrxkIz7gZY9ixr_pxw5x9rFntO8lQ", "contra": "1pqZxouwU0IIaWdG71yNS4_Uf7X4vike4", "deliv": "1nc0Rut5nW92chMREFlm2kPBCYd920T6B", "suites": "1nc0Rut5nW92chMREFlm2kPBCYd920T6B", "defl": "1FkNI_unjDxBalRSNNeUF2x3J3b9FXbYk", "meca": "1FwlDxdhPnBMsqn3F2xhmFn4pYauzKpRJ", "geu": "1Rw-hguuZtQyhQdl_bM47th0GMTmgvyHi", "bassin": "1n-37rRrw4tbGYVgxxCz55lTFmFI8PjTs", "mole": "1Pl6X6G-yaXMv-Ys07gReCQjrkd0Xthh0", "ovaire": "1z8y9BuVmGHP8Uo1Ov7Bgpq_K2oxuNKFy", "siege": "1zgSoqFqO5uGrb3gPhHAwoNE8EgA6iiPl", "fibrome": "1uKHb8Mws4dY0zWEg-5Ejxbwmft9LhTVJ", "cycle": "19S_HMFG5FNzn5799qBu0luC6aZGKZc_r", "grossesse": "1sykqvCgft9Cn4ya3ONfOD8S-HUlPvIZy", "endomet": "1dSzWIHJ6pJrRy4MwloRCQfXJvNOVrR1P", "infg": "1fjMmsSdN_--_GRV-PqCTiZ-zonea5Y0D", "rhesus": "1AgWtvmendf5RHZ-J4Z0pDeVNAffLlG7M", "avort": "134FQvnOqP621ok96QBX-g9d61UAlnW4g", "prema": "1Rok2dCqRMIm__AAVxLlFd5m6NkS_EvBw"},local:{"diab": "mod/gygy/cours/diab.pdf", "hta": "mod/gygy/cours/hta.pdf", "col": "mod/gygy/cours/col.pdf", "infert": "mod/gygy/cours/infert.pdf", "igh": "mod/gygy/cours/igh.pdf", "meno": "mod/gygy/cours/meno.pdf", "h3t": "mod/gygy/cours/h3t.pdf", "sein": "mod/gygy/cours/sein.pdf", "endom": "mod/gygy/cours/endom.pdf"},auth:{"sein": "Dr FRARMA", "endom": "Dr F. BENBAKAI"},dauth:'Pr OUZIRI',poly:'',polysub:'',pdfs:[],folder:'1DmmitrSkUE17ugCJ2hniEsCYz4WrDkvG'},
   pedia:{drive:{},local:{"ira": "mod/pedia/cours/ira.pdf", "bronchio": "mod/pedia/cours/ira.pdf", "pneumo": "mod/pedia/cours/ira.pdf", "rsp": "mod/pedia/cours/rsp.pdf", "vaccin": "mod/pedia/cours/vaccin.pdf", "obesite": "mod/pedia/cours/obesite.pdf", "rachi": "mod/pedia/cours/rachi.pdf", "tumeurs": "mod/pedia/cours/tumeurs.pdf", "puberte": "mod/pedia/cours/puberte.pdf", "croissance": "mod/pedia/cours/croissance.pdf", "ortho": "mod/pedia/cours/ortho.pdf", "adapt": "mod/pedia/cours/adapt.pdf", "erupt": "mod/pedia/cours/erupt.pdf", "derm": "mod/pedia/cours/derm.pdf", "allait": "mod/pedia/cours/allait.pdf", "inbp": "mod/pedia/cours/inbp.pdf", "hematurie": "mod/pedia/cours/hematurie.pdf", "bucco": "mod/pedia/cours/bucco.pdf", "diarrhee": "mod/pedia/cours/diarrhee.pdf", "dyspnee": "mod/pedia/cours/dyspnee.pdf", "rciu": "mod/pedia/cours/rciu.pdf", "prema": "mod/pedia/cours/prema.pdf", "dpm": "mod/pedia/cours/dpm.pdf", "hemorr": "mod/pedia/cours/hemorr.pdf", "choc": "mod/pedia/cours/choc.pdf", "transf": "mod/pedia/cours/transf.pdf", "malaise": "mod/pedia/cours/malaise.pdf", "handicap": "mod/pedia/cours/handicap.pdf", "coma": "mod/pedia/cours/coma.pdf", "enuresie": "mod/pedia/cours/enuresie.pdf", "iu": "mod/pedia/cours/iu.pdf", "acr": "mod/pedia/cours/acr.pdf", "maltrait": "mod/pedia/cours/maltrait.pdf", "fievre": "mod/pedia/cours/fievre.pdf", "constip": "mod/pedia/cours/constip.pdf", "tlt": "mod/pedia/cours/tlt.pdf", "diet": "mod/pedia/cours/diet.pdf", "morbi": "mod/pedia/cours/morbi.pdf", "deshy": "mod/pedia/cours/deshy.pdf", "raa": "mod/pedia/cours/raa.pdf", "aji": "mod/pedia/cours/aji.pdf", "gna": "mod/pedia/cours/gna.pdf", "detresse": "mod/pedia/cours/detresse.pdf", "cyanose": "mod/pedia/cours/cyanose.pdf", "convuls": "mod/pedia/cours/convuls.pdf", "asthme": "mod/pedia/cours/asthme.pdf", "douleur": "mod/pedia/cours/douleur.pdf", "thyro": "mod/pedia/cours/thyro.pdf", "diabete": "mod/pedia/cours/diabete.pdf", "mening": "mod/pedia/cours/mening.pdf", "ictere": "mod/pedia/cours/ictere.pdf", "anemie": "mod/pedia/cours/anemie.pdf", "sn": "mod/pedia/cours/sn.pdf", "souffle": "mod/pedia/cours/souffle.pdf", "tb": "mod/pedia/cours/tb.pdf", "vomiss": "mod/pedia/cours/vomiss.pdf", "diarrheec": "mod/pedia/cours/diarrheec.pdf"},auth:{"ira": "Dr BOURAHLA · 2026-2027", "bronchio": "Dr BOURAHLA · 2026-2027", "pneumo": "Dr BOURAHLA · 2026-2027", "rsp": "Dr LOUCIF · 2026-2027", "vaccin": "Dr LOUCIF · 2026-2027", "obesite": "Dr LOUCIF · 2026-2027", "rachi": "Dr LOUCIF · 2026-2027", "tumeurs": "Dr LOUCIF · 2026-2027", "puberte": "Dr LOUCIF · 2026-2027", "croissance": "Dr LOUCIF · 2026-2027", "ortho": "Dr LOUCIF · 2026-2027", "adapt": "Dr LOUCIF · 2026-2027", "erupt": "Dr LOUCIF · 2026-2027", "derm": "Dr LOUCIF · 2026-2027", "allait": "Dr LOUCIF · 2026-2027", "inbp": "Dr LOUCIF · 2026-2027", "hematurie": "Dr LOUCIF · 2026-2027", "bucco": "Dr LOUCIF · 2026-2027", "diarrhee": "Dr LOUCIF · 2026-2027", "dyspnee": "Dr LOUCIF · 2026-2027", "rciu": "Dr KADI · 2026-2027", "prema": "Dr KADI · 2026-2027", "dpm": "Dr KADI · 2026-2027", "hemorr": "Dr KADI · 2026-2027", "choc": "Dr KADI · 2026-2027", "transf": "Dr KADI · 2026-2027", "malaise": "Dr KADI · 2026-2027", "handicap": "Dr KADI · 2026-2027", "coma": "Dr KADI · 2026-2027", "enuresie": "Dr KADI · 2026-2027", "iu": "Dr KADI · 2026-2027", "acr": "Dr KADI · 2026-2027", "maltrait": "Dr KADI · 2026-2027", "fievre": "Dr KADI · 2026-2027", "constip": "Dr KADI · 2026-2027", "tlt": "Dr KADI · 2026-2027", "diet": "Dr KADI · 2026-2027", "morbi": "Dr KADI · 2026-2027", "deshy": "Dr BENALIA · 2026-2027", "raa": "Dr HAMADOUCHE · 2026-2027", "aji": "Dr GHERBI · 2026-2027", "gna": "Pr BOUCENA · 2026-2027", "detresse": "Dr GHILENE · 2026-2027", "cyanose": "Dr GHILENE · 2026-2027", "convuls": "Pr MELZI · 2026-2027", "asthme": "Pr SAKFALI · 2026-2027", "douleur": "Pr BENALIOUA · 2026-2027", "thyro": "Dr BOURAHLA · 2026-2027", "diabete": "Dr BOURAHLA · 2026-2027", "mening": "Dr BENALIA · 2026-2027", "ictere": "Dr BENALIA · 2026-2027", "anemie": "Dr BENALIA · 2026-2027", "sn": "Dr BENALIA · 2026-2027", "souffle": "Dr GHILENE · 2026-2027", "tb": "Pr SAKFALI · 2026-2027", "vomiss": "Dr MANSOURI · 2026-2027", "diarrheec": "Pr BOUKHEDOUMA · 2026-2027"},dauth:'Pédiatrie · 2026-2027',poly:'',polysub:'',pdfs:[['mod/pedia/cours/ira.pdf','IRA hautes et basses de l’enfant','Cours Dr BOURAHLA · 2026-2027 · PDF']],folder:'1MU0w7_0FB5VyDuycACLip_E3nUqOVoE_'},
   endo:{drive:{},local:{"controle": "mod/endo/cours/controle.pdf", "classif": "mod/endo/cours/classif.pdf", "prevention": "mod/endo/cours/prevention.pdf", "insuline": "mod/endo/cours/insuline.pdf", "ado": "mod/endo/cours/ado.pdf", "metab": "mod/endo/cours/metab.pdf", "obesite": "mod/endo/cours/obesite.pdf", "diet": "mod/endo/cours/diet.pdf", "compchr": "mod/endo/cours/compchr.pdf", "compaig": "mod/endo/cours/compaig.pdf", "lipides": "mod/endo/cours/lipides.pdf", "physthy": "mod/endo/cours/physthy.pdf", "goitre": "mod/endo/cours/goitre.pdf", "hypothy": "mod/endo/cours/hypothy.pdf", "hyperthy": "mod/endo/cours/hyperthy.pdf", "cancerthy": "mod/endo/cours/cancerthy.pdf", "phospho": "mod/endo/cours/phospho.pdf", "hypopara": "mod/endo/cours/hypopara.pdf", "hyperpara": "mod/endo/cours/hyperpara.pdf", "tumhyp": "mod/endo/cours/tumhyp.pdf", "iah": "mod/endo/cours/iah.pdf", "surrenale": "mod/endo/cours/surrenale.pdf", "insurr": "mod/endo/cours/insurr.pdf", "cushing": "mod/endo/cours/cushing.pdf", "insipide": "mod/endo/cours/insipide.pdf", "hyperandro": "mod/endo/cours/hyperandro.pdf", "htaendo": "mod/endo/cours/htaendo.pdf", "hypogona": "mod/endo/cours/hypogona.pdf", "tp_ado": "mod/endo/cours/tp_ado.pdf", "tp_prevcomp": "mod/endo/cours/tp_prevcomp.pdf", "tp_nodule": "mod/endo/cours/tp_nodule.pdf", "tp_amen": "mod/endo/cours/tp_amen.pdf", "tp_gyneco": "mod/endo/cours/tp_gyneco.pdf", "tp_grossesse": "mod/endo/cours/tp_grossesse.pdf"},auth:{},dauth:'Dr H. BOUDINA · Endocrinologie',poly:'',polysub:'',pdfs:[]},
-  neuro:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{nc:'1k-XSti-a_bdUYV1rT5obfkeLGhyQZwSv',ext:'1DznwLazRmkZ3v8fbK16ykSw4fm4tNJ0u',coord:'1BQ8xlVF_2ougTJuxWjl9NeNxvP6Ys4Il',cut:'1y6rJQ_D3OfsR5p-NQYkfz6fzNH2R5u7o',loco:'1QmL5-D3uRWVxVfbzEUUlY31pGC-xNwVa'},local:{},auth:{mot:'Dr F. BENMEDIOUNI',par:'Dr F. BENMEDIOUNI',nc:'Dr W. MESMOUS',ext:'Dr W. MESMOUS',alg:'Pr A. TALEB',sensex:'Dr B. BENZIANE',senstr:'Dr B. BENZIANE',coord:'Dr F. BENLABIDI',cut:'Dr F. BENLABIDI',loco:'Dr M. HAMMACHE',cons:'Dr L. BENSAKHRIA',hic:'Dr L. BENSAKHRIA',lcr:'Dr BELAHADJI',enz:'Pr RAAF',img:'Dr BOUDIA',oss:'Dr N. BOUALI'},dauth:'UEI 2 · 3e année',poly:'',polysub:'',pdfs:[]},
-  pharma:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'Pharmacologie · 3e année',poly:'',polysub:'',pdfs:[]},
+  neuro:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{nc:'1k-XSti-a_bdUYV1rT5obfkeLGhyQZwSv',ext:'1DznwLazRmkZ3v8fbK16ykSw4fm4tNJ0u',coord:'1BQ8xlVF_2ougTJuxWjl9NeNxvP6Ys4Il',cut:'1y6rJQ_D3OfsR5p-NQYkfz6fzNH2R5u7o',loco:'1QmL5-D3uRWVxVfbzEUUlY31pGC-xNwVa',mot:'12-u6mrdE-YSB-rlXUimQM9cpVm-H-VCF',par:'11rFq6foGetyq19ctff9SVlXIow5REt91',alg:'13uIlhiZPicQAGOi-WyCIZJ4HebWK4vZR',hic:'19yy1GdaLgkZqStpgfQkqtcIrkvkml73x',lcr:'17vaBLM7FnpyRXIh0W09U2fESDDRhwI3j',enz:'17vtfLxHjnpsa46pSICDRKQVQaLQntSUq',img:'1AoWlOFux1buCMhKuAXgC64jtPOaivLwY',oss:'1AK_4JL7m3R9ewwmdh4YfOeDX41x6vxEk',cons:'11amq7xTLP59twHwc4AZJq5ijjjQz3aMZ',sensex:'12-GiHS5uPAT2PLo7-QY_5ISrpev1x-cR',senstr:'14PPNhJRKMVDzU38xuL_4FiZGnTCoP33P'},local:{nc:'mod/neuro/cours/nc.pdf',loco:'mod/neuro/cours/loco.pdf',mot:'mod/neuro/cours/mot.pdf',ext:'mod/neuro/cours/ext.pdf',coord:'mod/neuro/cours/coord.pdf',cut:'mod/neuro/cours/cut.pdf',par:'mod/neuro/cours/par.pdf',alg:'mod/neuro/cours/alg.pdf',hic:'mod/neuro/cours/hic.pdf',lcr:'mod/neuro/cours/lcr.pdf',enz:'mod/neuro/cours/enz.pdf',img:'mod/neuro/cours/img.pdf',oss:'mod/neuro/cours/oss.pdf',cons:'mod/neuro/cours/cons.pdf',sensex:'mod/neuro/cours/sensex.pdf',senstr:'mod/neuro/cours/senstr.pdf'},ck:'parasito',nd:['mot','par','sensex'],auth:{mot:'Dr F. BENMEDIOUNI',par:'Dr F. BENMEDIOUNI',nc:'Dr W. MESMOUS',ext:'Dr W. MESMOUS',alg:'Pr A. TALEB',sensex:'Dr B. BENZIANE',senstr:'Dr B. BENZIANE',coord:'Dr F. BENLABIDI',cut:'Dr F. BENLABIDI',loco:'Dr M. HAMMACHE',cons:'Dr L. BENSAKHRIA',hic:'Dr L. BENSAKHRIA',lcr:'Dr BELAHADJI',enz:'Pr RAAF',img:'Dr BOUDIA',oss:'Dr N. BOUALI'},dauth:'UEI 2 · 3e année',poly:'',polysub:'',pdfs:[]},
+  pharma:{folder:'1lZvCznEc7omXns6hdilmPNUhhaIbIPNS',drive:{intro:'1cupS5skHiR6Z_gXCRmrgHglcZmNMBpWQ',voies:'1n089LSCCyTelDLf8Xe-4Ic6GUYLa5LlU',absorp:'1lRzHFjAW1coUD8zoLLom25y74PQ7FP9y',distri:'1seZ6NkD7YEZ8yQ72te9tOEQwrxu2HsQ2',metab:'15eVDxoIp8wiehpzL3oxuApMM0FxYagMd',elim:'1RitunnW_iJBwGSW3oKv-IBa07tZDnIQv',biodispo:'1EqlaY5c9g3Ld4-adRbliAYXb-XEZEtxs',modeli:'1C15MHfJ5nQhqBk98F-MeWnMLHdZhXRhx',pd:'1Ts3dxiRXHU2lURDDHCo7vhXk6MNqguuH',quantif:'1hYnyG14dMmeyXyqOtK2Ae3BTGJ9FPwoo',variab:'1QL6F6GYaSS2m_2XNRGBf6-aZyRgrXVD0',inter:'1urrqGaUBqzhP_42_jqgLbDf-SYPwndvL',iampd:'11XOn5gqNtXTPo2cXhwOdHBq3J0ePKdtt',dev:'12LLvnx4XnSo-kd0s6ji5QzyDJBuChDiB',ordo:'13jrfQo6xckUbJ292XbTCYpflBCQ-GTfY',ei:'1rkizt5TA2CD3eV9yHn8mlmX8DINWR4RE',parasy:'1CQIunVs4M2uiOjWlXrs8HmVBRRtBOir0',sympa:'1OWz1XRjLOHlEiUlmpfxCKMvW54o4Qlxy',bbloq:'1GA6ZxSNlyFjDajZjtDflioMkNwZRbRfN',curare:'1lJiHZGDeABaU-hDxzLFqL3cNgynM6GSQ',dopa:'139tc91BCRVbbCvEcjFbFYfsL372UKkBe',sero:'1maBNVqt2ETTpJL5G_qXjWf6fSdZ4UpIe',antalg:'1keXSZRRa1I5zN8R4anXwJ2gh1u3weU1q',ains:'125X1yGGxsKCY6I5rXmINK7ffEFIY_eos',hta:'1P-q6xYd8AU7V3hOHEirEvQ8GrdfomNb7',antitus:'1Go9vbmbXm1TjQ8GDA08mH60bwrhsR0Qs'},local:{intro:'mod/pharma/cours/intro.pdf',voies:'mod/pharma/cours/voies.pdf',absorp:'mod/pharma/cours/absorp.pdf',distri:'mod/pharma/cours/distri.pdf',metab:'mod/pharma/cours/metab.pdf',elim:'mod/pharma/cours/elim.pdf',biodispo:'mod/pharma/cours/biodispo.pdf',modeli:'mod/pharma/cours/modeli.pdf',pd:'mod/pharma/cours/pd.pdf',quantif:'mod/pharma/cours/quantif.pdf',variab:'mod/pharma/cours/variab.pdf',inter:'mod/pharma/cours/inter.pdf',iampd:'mod/pharma/cours/iampd.pdf',dev:'mod/pharma/cours/dev.pdf',ordo:'mod/pharma/cours/ordo.pdf',ei:'mod/pharma/cours/ei.pdf',parasy:'mod/pharma/cours/parasy.pdf',sympa:'mod/pharma/cours/sympa.pdf',bbloq:'mod/pharma/cours/bbloq.pdf',curare:'mod/pharma/cours/curare.pdf',dopa:'mod/pharma/cours/dopa.pdf',sero:'mod/pharma/cours/sero.pdf',antalg:'mod/pharma/cours/antalg.pdf',ains:'mod/pharma/cours/ains.pdf',hta:'mod/pharma/cours/hta.pdf',antitus:'mod/pharma/cours/antitus.pdf'},ck:'parasito',ex:[['T1',[['intro',"Introduction à la pharmacologie"],['voies',"Formes pharmaceutiques et voies d'administration"],['absorp',"Absorption"],['distri',"Distribution"],['metab',"Métabolisme"],['elim',"Élimination"],['biodispo',"Biodisponibilité et bioéquivalence"],['modeli',"Modélisation et paramètres pharmacocinétiques"],['pd',"Pharmacodynamie : cibles moléculaires"],['quantif',"Quantification de l'effet pharmacodynamique"],['variab',"Facteurs de variabilité de la réponse"],['inter',"Interactions en pharmacocinétique"],['iampd',"Interactions en pharmacodynamie"]]],['T2',[['dev',"Développement d'un médicament"],['ordo',"Ordonnance et règles de prescription"],['ei',"Effets indésirables"],['parasy',"Système parasympathique"],['sympa',"Système sympathique"],['bbloq',"Sympatholytiques (bêtabloquants)"],['curare',"Curarisants, ganglioplégiques, toxine botulique"],['dopa',"Système dopaminergique"]]],['T3',[['sero',"Sérotonine et GABA"],['antalg',"Antalgiques"],['ains',"Anti-inflammatoires"],['hta',"Antihypertenseurs"],['antitus',"Antitussifs"]]]],auth:{},dauth:'Dr KHELIFI',poly:'',polysub:'',pdfs:[]},
   anapath:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{intro:'Dr A. BENAIDJA',lesions:'Dr A. BENAIDJA',mort:'Dr A. BENAIDJA',metab:'Dr A. BENAIDJA',mec:'Dr A. OGAB',vasc:'Dr A. OGAB',carcino:'Dr A. OGAB'},dauth:'Anatomie pathologique · 3e année',poly:'',polysub:'',pdfs:[]},
   digest:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'UEI 4 · 3e année',poly:'',polysub:'',pdfs:[]},
   micro:{folder:'1kO-U0pDyaoHqkFyTXddE-ZiyYuQTjeqn',drive:{},local:{},auth:{},dauth:'Microbiologie · 3e année',poly:'',polysub:'',pdfs:[]},
@@ -1406,6 +1417,7 @@ const RES={
 };
 const R=()=>RES[CUR]||RES.ste;
 const clink=k=>R().local[k]||(R().drive[k]?dlink(R().drive[k]):'');
+const dext=k=>R().drive[k]?dlink(R().drive[k]):clink(k);
 const cembed=k=>R().local[k]||(R().drive[k]?`https://drive.google.com/file/d/${R().drive[k]}/preview`:'');
 const fembed=id=>`https://drive.google.com/embeddedfolderview?id=${id}#list`;
 const hasDocs=()=>!!(R().pdfs.length||R().poly);
@@ -1502,7 +1514,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222161100';   // version du build (remplacée à la compilation)
+const BUILDV='20261222163000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2091,7 +2103,7 @@ function vCourses(){
   <div class="csearch"><input id="csearch" type="search" placeholder="Rechercher un cours…" aria-label="Rechercher un cours" value="${esc(S.cq||'')}" autocomplete="off"><span id="cnone" class="muted" hidden>Aucun cours ne correspond.</span></div>
   ${Object.keys(R().drive).length||Object.keys(R().local).length?'<p class="muted" style="font-size:.85rem;margin-top:-4px">'+(Object.keys(R().local).length?'Toucher un cours l’ouvre directement dans la plateforme.':'Toucher un cours ouvre son fichier dans Google Drive.')+'</p>':''}
   ${R().folder?`<button class="clist-folder" data-a="drv" data-v="${R().folder}|Dossier du module|folder"><i>▣</i><span><b>Dossier du module (Drive)</b><small>Tous les cours, ouverts dans la plateforme</small></span></button>`:''}
-  <div class="clist">${(MOD[CUR]||{}).benc?`<button class="cbtn" data-a="bkopen"><i>▶</i><span>${esc((MOD[CUR]||{}).book||'Livre en poche')}<small style="display:block;color:var(--muted);font-size:.74rem">Résumé des cours · lecture et surlignage dans la plateforme</small></span><b>Livre</b></button>`:''}${rows.map(r=>{const L=cembed(r.k), au=authOf(r.k), key=cnorm(r.n+' '+(au||'')), inner=`${L?'<i>▶</i>':''}<span>${esc(r.n)}${au?`<small style="display:block;color:var(--muted);font-size:.74rem">${esc(au)}</small>`:''}</span><b>${r.tot} Q · ${r.inEx}/${REALEX.length} examens</b>`;
+  <div class="clist">${(MOD[CUR]||{}).benc?`<button class="cbtn" data-a="bkopen"><i>▶</i><span>${esc((MOD[CUR]||{}).book||'Livre en poche')}<small style="display:block;color:var(--muted);font-size:.74rem">Résumé des cours · lecture et surlignage dans la plateforme</small></span><b>Livre</b></button>`:''}${R().ex?R().ex.map(([g,l])=>`<p class="lbl clg">${esc(g)}</p>`+l.map(([k,n])=>`<button class="cbtn" data-cs="${esc(cnorm(n+' '+authOf(k)))}" data-a="drv" data-v="${encodeURIComponent(cembed(k))}|${esc(n)}|file"><i>▶</i><span>${esc(n)}<small style="display:block;color:var(--muted);font-size:.74rem">${esc(authOf(k))}</small></span></button>`).join('')).join(''):rows.map(r=>{const L=cembed(r.k), au=authOf(r.k), key=cnorm(r.n+' '+(au||'')), inner=`${L?'<i>▶</i>':''}<span>${esc(r.n)}${au?`<small style="display:block;color:var(--muted);font-size:.74rem">${esc(au)}</small>`:''}</span><b>${r.tot} Q · ${r.inEx}/${REALEX.length} examens</b>`;
     return L?`<button class="cbtn" data-cs="${esc(key)}" data-a="drv" data-v="${encodeURIComponent(L)}|${esc(r.n)}|file">${inner}</button>`:`<a class="nolink" data-cs="${esc(key)}">${inner}</a>`;}).join('')}
   ${R().poly?`<a href="${dlink(R().poly)}" target="_blank" rel="noopener"><i>↗</i><span><b style="color:var(--ink);margin:0;font-size:1rem">Polycopié complet du module</b></span><b>PDF</b></a>`:''}</div></div>
   </div>`;
@@ -2653,21 +2665,27 @@ function pdfjs(){ if(PJSP) return PJSP; PJSP=new Promise((ok,ko)=>{ const sc=doc
 function vReader(){ const R=S.rd, bk=R.c==='poche'; return `${header()}<div class="wrap rdw"><div class="rdbar"><button class="btn" data-a="rdback">${ico('prev',16)} Retour</button>
   <div class="rdt"><b>${esc(R.t||CN[R.c])}</b><span>${esc(R.a!=null?R.a:authOf(R.c))}</span></div>
   <div class="row" style="gap:6px"><button class="btn" data-a="rdpg" data-v="-1" aria-label="Page précédente">${ico('prev',16)}</button><span id="rdn" class="rdn">p. ${R.pg-(R.off||0)}</span><button class="btn" data-a="rdpg" data-v="1" aria-label="Page suivante">${ico('next',16)}</button>
-  <button class="btn rdhlb ${R.hl?'on':''}" id="rdhlb" data-a="rdhl" title="Surligner des lignes du cours" aria-pressed="${R.hl?'true':'false'}">${ico('hl',16)} Surligner</button>
+  <button class="btn rdhlb ${R.hl?'on':''}" id="rdhlb" data-a="rdhl" title="Surligner le cours" aria-pressed="${R.hl?'true':'false'}">${ico('hl',16)} Surligner</button>
   <button class="btn" data-a="rdnote" title="Ajouter la page affichée à Mes notes">${ico('note',16)} Page → notes</button>
   <button class="btn" data-a="rdz" data-v="-1" aria-label="Réduire">${ico('minus',16)}</button><button class="btn" data-a="rdz" data-v="1" aria-label="Agrandir">${ico('plus',16)}</button>
-  ${bk?"":`<a class="btn" href="${clink(R.c)}" target="_blank" rel="noopener">Drive ↗</a>`}</div></div>
-  <div class="row" style="margin:8px 0;gap:10px;flex-wrap:wrap"><div id="rdmsg" class="muted">Chargement du cours…</div><span id="rdhlmsg" class="rdhlmsg" ${R.hl?'':'hidden'}>Mode surlignage : touchez une ligne pour la surligner, touchez-la encore pour l'effacer.</span><span id="rduhn" class="muted" style="margin-left:auto;font-size:.82rem"></span></div><div class="rdpage" id="rdpage"${bk?' oncontextmenu="return false"':''}></div></div>`; }
+  ${bk||((RES[CUR]||{}).nd||[]).includes(R.c)?"":`<a class="btn" href="${dext(R.c)}" target="_blank" rel="noopener">Drive ↗</a>`}</div>
+  <div class="rdtools" id="rdtools" ${R.hl?'':'hidden'}>${rdTools()}</div></div>
+  <div class="row" style="margin:8px 0;gap:10px;flex-wrap:wrap"><div id="rdmsg" class="muted">Chargement du cours…</div><span id="rduhn" class="muted" style="margin-left:auto;font-size:.82rem"></span></div><div class="rdpage" id="rdpage"${bk?' oncontextmenu="return false"':''}></div></div>`; }
 /* PDF d'un cours (cache par module) ; le livre en poche peut être chiffré : il n'est lisible qu'une fois connecté et ne se télécharge pas */
 function pdfDoc(c){ const key=MP()+c; if(!PDFS[key]) PDFS[key]=(async()=>{ const L=await pdfjs(); const m=MOD[CUR]||{};
     if(c==='poche'&&m.benc){ const r=await fetch(MP()+'cours/poche.enc?v='+BUILDV,{cache:'no-cache'}); if(!r.ok) throw new Error('livre '+r.status);
       const raw=B64((await r.text()).trim()); const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,tk(m)),raw.slice(12));
       return L.getDocument({data:new Uint8Array(pt)}).promise; }
+    if(R().ck&&R().local[c]){ const r=await fetch(R().local[c]+'.x'); if(!r.ok) throw new Error('cours '+r.status); const raw=new Uint8Array(await r.arrayBuffer());
+      const op=async f=>crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},await yearKey(m.y,R().ck,f),raw.slice(12));
+      let pt; try{ pt=await op(false); }catch(e){ pt=await op(true); }          /* clé changée depuis : on la redemande */
+      return L.getDocument({data:new Uint8Array(pt)}).promise; }
     try{ return await L.getDocument(MP()+'cours/'+c+'.pdf').promise; }
     catch(e){ return L.getDocument({data:new Uint8Array(await (await fetch(await protURL(MP()+'cours/'+c+'.pdf'))).arrayBuffer())}).promise; } })().catch(e=>{ delete PDFS[key]; throw e; });
   return PDFS[key]; }
-async function openReader(){ const R=S.rd; try{ const doc=await pdfDoc(R.c); R.n=doc.numPages; R.tgt=R.w&&R.w.length?R.pg:0; layoutReader(); }
-  catch(e){ const m=document.getElementById('rdmsg'); if(m) m.innerHTML=R.c==='poche'?'Impossible d’afficher le livre : vérifiez votre connexion puis réessayez.':'Impossible d’afficher le cours ici. <a href="'+clink(R.c)+'" target="_blank" rel="noopener">Ouvrir dans Drive ↗</a> puis allez à la page '+R.pg+'.'; } }
+async function openReader(){ const R0=S.rd, R=R0; try{ const doc=await pdfDoc(R.c); R.n=doc.numPages; R.tgt=R.w&&R.w.length?R.pg:0; layoutReader(); }
+  catch(e){ if(S.view!=='reader'||S.rd!==R0) return; if(R.c!=='poche'&&RES[CUR]&&RES[CUR].ck&&RES[CUR].drive[R.c]){ S.dv={id:encodeURIComponent(`https://drive.google.com/file/d/${RES[CUR].drive[R.c]}/preview`),n:R.t,mode:'file'}; S.view='drive'; render(); scrollTo(0,0); return; }   /* pas de clé : on ouvre le fichier du Drive */
+    const m=document.getElementById('rdmsg'); if(m) m.innerHTML=R.c==='poche'?'Impossible d’afficher le livre : vérifiez votre connexion puis réessayez.':'Impossible d’afficher le cours ici. <a href="'+clink(R.c)+'" target="_blank" rel="noopener">Ouvrir dans Drive ↗</a> puis allez à la page '+R.pg+'.'; } }
 /* lecture continue : toutes les pages l'une sous l'autre, dessinées à l'approche de l'écran */
 let RDT=0, RDIO=null;
 function paintReader(){ return layoutReader(); }
@@ -2685,25 +2703,73 @@ function goPage(i,smooth){ const R=S.rd; if(!R) return; i=Math.max(1,Math.min(R.
   const bar=document.querySelector('.rdbar'); const off=(bar?bar.getBoundingClientRect().bottom:110)+10;
   scrollTo({top:scrollY+d.getBoundingClientRect().top-off,behavior:smooth?'smooth':'auto'}); rdUpd(); }
 function rdUpd(){ const R=S.rd; if(!R) return; const nn=document.getElementById('rdn'); if(nn) nn.textContent='p. '+(R.pg-(R.off||0))+' / '+((R.n||0)-(R.off||0));
-  const L=(LS.get('mt_chl',{})[R.c+'|'+R.pg])||[]; const c=document.getElementById('rduhn'); if(c) c.textContent=L.length?L.length+' élément'+(L.length>1?'s':'')+' surligné'+(L.length>1?'s':'')+' sur cette page':''; }
+  const L=(LS.get('mt_chl',{})[R.c+'|'+R.pg])||[]; const c=document.getElementById('rduhn'); if(c) c.textContent=L.length?'Page surlignée':''; }
 async function drawPage(page,sc){ const vp=page.getViewport({scale:sc}); const dpr=Math.min(2,window.devicePixelRatio||1);
   const cv=document.createElement('canvas'); cv.width=Math.floor(vp.width*dpr); cv.height=Math.floor(vp.height*dpr); cv.style.width=vp.width+'px'; cv.style.height=vp.height+'px';
   await page.render({canvasContext:cv.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
   const tc=await page.getTextContent();
   const items=tc.items.map(it=>{ if(!it.str||!it.str.trim()) return null; const tx=L_mul(vp.transform,it.transform); const fh=Math.hypot(tx[2],tx[3]); return {x:tx[4]-2,y:tx[5]-fh-1,w:it.width*sc+4,h:fh*1.2+2}; });
-  return {vp,cv,tc,items}; }
-function uhMarks(wrap,items,L){ wrap.querySelectorAll('mark.rduh').forEach(m=>m.remove());
-  for(const i of L||[]){ const r=(items||[])[i]; if(!r) continue; const m=document.createElement('mark'); m.className='rduh'; m.style.left=r.x+'px'; m.style.top=r.y+'px'; m.style.width=r.w+'px'; m.style.height=r.h+'px'; wrap.insertBefore(m,wrap.children[1]||null); } }
+  return {vp,cv,tc,items:rdGeo(items,tc,vp,sc)}; }
+/* ---------- surligneur du lecteur : au caractère près, en couleurs ----------
+   mt_chl[cours|page] = liste de « début-fin-couleur » (positions dans le texte de la page) ou « #x,y,l,h-couleur » (zone, en fraction de page).
+   Les anciens surlignages (numéros de lignes) restent lus, en jaune. */
+const RDCOL={j:['#ffe14a','Jaune'],v:['#9ae67c','Vert'],b:['#8ed2ff','Bleu'],r:['#ff9ec6','Rose'],o:['#ffb45a','Orange']};
+const rdc=()=>{ const c=LS.get('mt_rdc','j'); return c==='x'||RDCOL[c]?c:'j'; };
+function rdTools(){ const c=rdc(); return Object.entries(RDCOL).map(([k,[h,n]])=>`<button class="rdsw" data-a="rdc" data-v="${k}" aria-pressed="${c===k}" title="${n}" aria-label="Surligner en ${n.toLowerCase()}"><i style="background:${h}"></i></button>`).join('')
+  +`<button class="btn" data-a="rdc" data-v="x" aria-pressed="${c==='x'}">Gomme</button><button class="btn" data-a="rdun">Annuler</button><p>${c==='x'?'Glissez sur un passage surligné pour l\'effacer.':'Glissez sur le texte, comme avec un stylo. Un toucher surligne le mot.'}</p>`; }
+/* géométrie fine de chaque morceau de texte + position de son 1er caractère dans la page */
+function rdGeo(items,tc,vp,sc){ let a=0; tc.items.forEach((it,j)=>{ const n=(it.str||'').length, r=items[j]; if(r){ const tx=L_mul(vp.transform,it.transform), fh=Math.hypot(tx[2],tx[3]);
+      Object.assign(r,{a,n,s:it.str,tx:tx[4],tw:it.width*sc,ty:tx[5]-fh*.95,th:fh*1.22,ff:((tc.styles||{})[it.fontName]||{}).fontFamily||'sans-serif'}); } a+=n; }); return items; }
+let RDCX=null;
+function rdX(r,o){ if(!r.cw){ RDCX=RDCX||document.createElement('canvas').getContext('2d'); RDCX.font='100px '+r.ff; const w=[0]; for(let i=1;i<=r.n;i++) w.push(RDCX.measureText(r.s.slice(0,i)).width); const k=r.tw/(w[r.n]||1); r.cw=w.map(v=>v*k); } return r.tx+r.cw[Math.max(0,Math.min(r.n,o))]; }
+function rdHit(items,x,y,near){ let m=null,bd=1e9; for(const r of items){ if(!r) continue; const dy=Math.max(0,r.ty-y,y-r.ty-r.th), dx=Math.max(0,r.tx-x,x-r.tx-r.tw); if(near&&(dy>6||dx>12)) continue; const d=dy*1000+dx; if(d<bd){ bd=d; m=r; } }
+  if(!m) return null; let o=0,b=1e9; for(let i=0;i<=m.n;i++){ const d=Math.abs(rdX(m,i)-x); if(d<b){ b=d; o=i; } } return {r:m,o,p:m.a+o}; }
+/* mot entier autour d'un point, même si le PDF le coupe en plusieurs morceaux */
+function rdWord(items,x,y){ const h=rdHit(items,x,y,true); if(!h) return null; const W=/[\p{L}\p{N}_%°]/u, r=h.r; let i=0; while(i<r.n-1&&rdX(r,i+1)<x) i++;
+  if(!W.test(r.s[i])) return null; let a=i,b=i+1; while(a>0&&W.test(r.s[a-1])) a--; while(b<r.n&&W.test(r.s[b])) b++; let A=r.a+a, B=r.a+b;
+  const L=items.filter(Boolean), at=L.indexOf(r), glue=(p,q)=>q&&p&&Math.abs(p.ty-q.ty)<p.th*.3&&Math.abs(q.tx-p.tx-p.tw)<p.th*.12&&p.a+p.n===q.a;
+  for(let k=at;b===L[k].n&&glue(L[k],L[k+1]);){ k++; b=0; while(b<L[k].n&&W.test(L[k].s[b])) b++; B=L[k].a+b; if(!b) break; }
+  for(let k=at;a===0&&k>0&&glue(L[k-1],L[k]);){ k--; a=L[k].n; while(a>0&&W.test(L[k].s[a-1])) a--; A=L[k].a+a; if(a===L[k].n) break; }
+  return [A,B]; }
+function rdSegs(items,L){ const out=[]; for(const v of L||[]){ if(typeof v==='number'){ const r=(items||[])[v]; if(r) out.push({a:r.a,b:r.a+r.n,c:'j'}); continue; }
+    const z=String(v).match(/^#([\d.]+),([\d.]+),([\d.]+),([\d.]+)-(\w)$/); if(z){ out.push({z:z.slice(1,5).map(Number),c:z[5]}); continue; }
+    const m=String(v).match(/^(\d+)-(\d+)-(\w)$/); if(m) out.push({a:+m[1],b:+m[2],c:m[3]}); } return out; }
+const rdPack=S0=>S0.map(s=>s.z?`#${s.z.map(v=>+v.toFixed(4)).join(',')}-${s.c}`:`${s.a}-${s.b}-${s.c}`);
+/* pose la couleur c sur [a,b[ (c vide : efface) ; une couleur remplace l'ancienne, deux voisines identiques fusionnent */
+function rdPut(G,a,b,c){ const T=[], Z=G.filter(s=>s.z); G.filter(s=>!s.z).forEach(s=>{ if(s.b<=a||s.a>=b) T.push(s); else { if(s.a<a) T.push({a:s.a,b:a,c:s.c}); if(s.b>b) T.push({a:b,b:s.b,c:s.c}); } });
+  if(c) T.push({a,b,c}); T.sort((x,y)=>x.a-y.a); const O=[]; T.forEach(s=>{ const l=O[O.length-1]; if(l&&l.c===s.c&&l.b>=s.a) l.b=Math.max(l.b,s.b); else O.push({...s}); }); return O.concat(Z); }
+function rdRects(items,s){ const O=[]; for(const r of items||[]){ if(!r||r.a+r.n<=s.a||r.a>=s.b) continue; const x0=rdX(r,s.a-r.a), x1=rdX(r,s.b-r.a); if(x1-x0<.5) continue; const l=O[O.length-1];
+    if(l&&Math.abs(l.y-r.ty)<r.th*.35&&x0>=l.x-2&&x0-(l.x+l.w)<r.th*.8){ l.w=Math.max(l.w,x1-l.x); const y1=Math.max(l.y+l.h,r.ty+r.th); l.y=Math.min(l.y,r.ty); l.h=y1-l.y; } else O.push({x:x0,y:r.ty,w:x1-x0,h:r.th}); } return O; }
+function uhMarks(wrap,items,L,G){ wrap.querySelectorAll('mark.rduh').forEach(m=>m.remove()); const W=parseFloat(wrap.style.width), H=parseFloat(wrap.style.height), at=wrap.children[1]||null;
+  for(const s of G||rdSegs(items,L)){ const R1=s.z?[{x:s.z[0]*W,y:s.z[1]*H,w:s.z[2]*W,h:s.z[3]*H}]:rdRects(items,s);
+    for(const r of R1){ const m=document.createElement('mark'); m.className='rduh'; m.style.cssText=`left:${r.x-1}px;top:${r.y}px;width:${r.w+2}px;height:${r.h}px;background:${s.c==='x'?'#d9dbe3':(RDCOL[s.c]||RDCOL.j)[0]}`; wrap.insertBefore(m,at); } } }
+const rdList=pg=>LS.get('mt_chl',{})[S.rd.c+'|'+pg]||[];
+function rdSave(pg,L,undo){ const H=LS.get('mt_chl',{}), k=S.rd.c+'|'+pg; if(!undo){ (S.rd.un=S.rd.un||[]).push({pg,L:H[k]||[]}); if(S.rd.un.length>50) S.rd.un.shift(); }
+  if(L.length) H[k]=L; else delete H[k]; LS.set('mt_chl',H); SY.touch(); const st=S.rd.P&&S.rd.P[pg]; if(st&&st.wrap) uhMarks(st.wrap,st.items,L); S.rd.pg=pg; rdUpd(); }
+/* petite palette sur un passage déjà surligné : changer la couleur ou effacer */
+function rdPop(wrap,x,y,cb){ document.querySelectorAll('.rdpop').forEach(e=>e.remove()); if(!wrap) return; const d=document.createElement('div'); d.className='rdpop';
+  d.innerHTML=Object.entries(RDCOL).map(([k,[h,n]])=>`<button class="rdsw" data-k="${k}" title="${n}" aria-label="${n}"><i style="background:${h}"></i></button>`).join('')+'<button class="t" data-k="">Effacer</button>';
+  wrap.appendChild(d); const W=wrap.clientWidth; d.style.left=Math.max(4,Math.min(W-d.offsetWidth-4,x-d.offsetWidth/2))+'px'; d.style.top=(y>64?y-60:y+22)+'px';
+  d.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(b){ d.remove(); cb(b.dataset.k); } }); }
+function rdPen(wrap,items,pg,VW){ let t=null; const pt=e=>{ const b=wrap.getBoundingClientRect(), k=VW/b.width; return [(e.clientX-b.left)*k,(e.clientY-b.top)*k]; };
+  const range=()=>{ const a=Math.min(t.s.p,t.e.p), b=Math.max(t.s.p,t.e.p); return b>a?[a,b]:null; };
+  const zone=()=>{ const W=VW, H=parseFloat(wrap.style.height), y0=Math.min(t.y,t.ey), h=Math.max(16,Math.abs(t.ey-t.y)); return [Math.max(0,Math.min(t.x,t.ex))/W,Math.max(0,y0)/H,Math.abs(t.ex-t.x)/W,h/H]; };
+  const inZ=(s,x,y)=>s.z&&x>=s.z[0]*VW&&x<=(s.z[0]+s.z[2])*VW&&y>=s.z[1]*parseFloat(wrap.style.height)&&y<=(s.z[1]+s.z[3])*parseFloat(wrap.style.height);
+  const stop=()=>{ t=null; uhMarks(wrap,items,rdList(pg)); };
+  wrap.addEventListener('pointerdown',e=>{ if(!S.rd||!S.rd.hl||e.target.closest('.rdpop')) return; if(!e.isPrimary){ if(t) stop(); return; } if(e.button) return; const had=!!document.querySelector('.rdpop'); rdPop(null); const [x,y]=pt(e); t={x,y,s:rdHit(items,x,y,true),had}; if(e.pointerType==='mouse'){ e.preventDefault(); try{ wrap.setPointerCapture(e.pointerId); }catch(_){} } });
+  wrap.addEventListener('pointermove',e=>{ if(!t||!e.isPrimary) return; const [x,y]=pt(e); if(!t.mv&&Math.hypot(x-t.x,y-t.y)<5) return; t.mv=1; t.ex=x; t.ey=y; const c=rdc(), G=rdSegs(items,rdList(pg));
+    if(t.s){ t.e=rdHit(items,x,y); const g=t.e&&range(); uhMarks(wrap,items,null,g?rdPut(G,g[0],g[1],c):G); } else if(c!=='x') uhMarks(wrap,items,null,G.concat({z:zone(),c})); });
+  wrap.addEventListener('pointercancel',()=>{ if(t) stop(); });
+  wrap.addEventListener('pointerup',e=>{ if(!t||!e.isPrimary) return; const c=rdc(), put=c==='x'?'':c; let G=rdSegs(items,rdList(pg)); const q=t; 
+    if(q.mv){ const g=q.s&&q.e&&range(), z=!q.s&&c!=='x'&&zone(); t=null; if(g) G=rdPut(G,g[0],g[1],put); else if(z&&z[2]*VW>12) G=G.concat({z,c}); else { stop(); return; } rdSave(pg,rdPack(G)); return; }
+    t=null; const h=rdHit(items,q.x,q.y,true), on=G.find(s=>inZ(s,q.x,q.y)||(!s.z&&rdRects(items,s).some(r=>q.x>=r.x-2&&q.x<=r.x+r.w+2&&q.y>=r.y&&q.y<=r.y+r.h)));
+    if(on){ const set=k=>{ G=on.z?G.filter(s=>s!==on).concat(k?{z:on.z,c:k}:[]):rdPut(G,on.a,on.b,k); rdSave(pg,rdPack(G)); }; if(c==='x') set(''); else rdPop(wrap,q.x,q.y,set); return; }
+    if(q.had||c==='x'||!h) return; const w=rdWord(items,q.x,q.y); if(w) rdSave(pg,rdPack(rdPut(G,w[0],w[1],put))); }); }
 function paintPage(i,tk){ const R=S.rd; if(!R||tk!==RDT) return Promise.resolve(); if(R.P[i]) return R.P[i].done; const st=R.P[i]={pg:i};
   st.done=(async()=>{ const doc=await pdfDoc(R.c); const page=await doc.getPage(i); if(tk!==RDT) return; const {vp,cv,tc,items}=await drawPage(page,R.sc); if(tk!==RDT) return;
     const wrap=rdEl(i); if(!wrap) return; wrap.style.width=vp.width+'px'; wrap.style.height=vp.height+'px'; wrap.innerHTML=''; wrap.appendChild(cv); st.wrap=wrap; st.items=items;
     uhMarks(wrap,items,(LS.get('mt_chl',{})[R.c+'|'+i])); wrap.classList.toggle('hlmode',!!R.hl);
-    wrap.addEventListener('click',ev=>{ if(!S.rd||!S.rd.hl) return; const b=wrap.getBoundingClientRect(), x=ev.clientX-b.left, y=ev.clientY-b.top;
-      let best=-1, bd=1e9; items.forEach((r,j)=>{ if(!r) return; if(x>=r.x-4&&x<=r.x+r.w+4&&y>=r.y-4&&y<=r.y+r.h+4){ const d=Math.abs(y-(r.y+r.h/2)); if(d<bd){ bd=d; best=j; } } });
-      if(best<0) return; const H=LS.get('mt_chl',{}), key=S.rd.c+'|'+i; let L=H[key]||[]; const rb=items[best], cy=rb.y+rb.h/2;
-      const line=items.map((r,j)=>r&&Math.abs((r.y+r.h/2)-cy)<rb.h*0.45?j:-1).filter(j=>j>=0);   /* toute la ligne */
-      if(L.includes(best)) L=L.filter(j=>!line.includes(j)); else L=[...new Set([...L,...line])];
-      if(L.length) H[key]=L; else delete H[key]; LS.set('mt_chl',H); uhMarks(wrap,items,L); S.rd.pg=i; rdUpd(); });
+    rdPen(wrap,items,i,vp.width);
     /* recherche sur le texte de la page mis bout à bout : certains PDF découpent les mots en plusieurs morceaux */
     if(!(R.w&&R.w.length)) return; const segs=[]; let full='', first=null, hits=0;
     for(const it of tc.items){ const s=it.str||''; const n=norm(s); if(n){ segs.push({it,a:full.length,n}); full+=n; } if(it.hasEOL&&!/\s$/.test(full)) full+=' '; }
@@ -3319,7 +3385,7 @@ document.addEventListener('touchend',e=>{ if(!TS) return; const t=e.changedTouch
 let RDY=0, RDHT=0;
 function rdBar(show){ const b=document.querySelector('.rdbar'); if(!b) return; clearTimeout(RDHT);
   if(show){ b.classList.remove('rdoff'); RDHT=setTimeout(()=>{ const bb=document.querySelector('.rdbar'); if(!bb||bb.matches(':hover')||bb.contains(document.activeElement)||(S.rd&&S.rd.hl)||scrollY<80) return; bb.classList.add('rdoff'); },2500); }
-  else b.classList.add('rdoff'); }
+  else if(!(S.rd&&S.rd.hl)) b.classList.add('rdoff'); }
 window.addEventListener('scroll',()=>{ if(S.view!=='reader') return; const y=scrollY;
   if(y<80) rdBar(true); else if(y>RDY+6) rdBar(false); else if(y<RDY-6) rdBar(true); RDY=y; },{passive:true});
 document.addEventListener('pointerover',e=>{ if(S.view==='reader'&&e.target.closest&&e.target.closest('.rdbar')) clearTimeout(RDHT); });
@@ -3378,7 +3444,7 @@ function act(a,v,el,ev){
     case 'courses': S.view='courses'; render(); scrollTo(0,0); return;
     case 'pchk': { const cut=v.lastIndexOf('|'), k=v.slice(0,cut), j=v.slice(cut+1); const st=planState(); const a=(st[k]||[]).slice(); while(a.length<PLAN_STEPS.length) a.push(false); a[+j]=!a[+j]; st[k]=a; planSave(st); render(true); return; }
     case 'drv': { const [id,n,mode]=v.split('|'); const lp=decodeURIComponent(id).match(/^mod\/[^/]+\/cours\/([^/]+)\.pdf$/);
-      if(mode==='file'&&lp){ S.rd={c:lp[1],pg:1,off:0,t:n||'Cours',a:'Cours officiel',w:[],z:1,back:'courses'}; S.view='reader'; render(); scrollTo(0,0); openReader(); return; }   /* PDF local : lecteur intégré (marche aussi sur téléphone) */
+      if(mode==='file'&&lp){ S.rd={c:lp[1],pg:1,off:0,t:n||'Cours',a:authOf(lp[1])||'Cours officiel',w:[],z:1,back:'courses'}; S.view='reader'; render(); scrollTo(0,0); openReader(); return; }   /* PDF local : lecteur intégré (marche aussi sur téléphone) */
       S.dv={id,n,mode}; S.view='drive'; render(); scrollTo(0,0); return; }
     case 'sb': { const desk=matchMedia('(min-width:1000px)').matches&&S.view!=='quiz'; if(desk){ S.sbMini=!S.sbMini; LS.set('mt_sbmini',S.sbMini); } else S.sbOpen=!S.sbOpen; render(true); return; }
     case 'sbclose': S.sbOpen=false; render(true); return;
@@ -3396,7 +3462,9 @@ function act(a,v,el,ev){
     case 'bkopen': { const m=MOD[CUR]||{}; S.rd={c:'poche',pg:1,off:(m.boff??1),t:m.book||'Livre en poche',a:'Résumé des cours · lecture seule',w:[],z:1,back:'courses'}; S.view='reader'; render(); scrollTo(0,0); openReader(); return; }
     case 'bkopen': { S.bopen=S.bopen||new Set(); const i=+v; if(S.bopen.has(i)) S.bopen.delete(i); else S.bopen.add(i); refreshSearch(); return; }
     case 'rdhl': if(S.rd){ S.rd.hl=!S.rd.hl; const b=document.getElementById('rdhlb'); if(b){ b.classList.toggle('on',S.rd.hl); b.setAttribute('aria-pressed',S.rd.hl?'true':'false'); }
-      const m=document.getElementById('rdhlmsg'); if(m) m.hidden=!S.rd.hl; paintUH(); } return;
+      const m=document.getElementById('rdtools'); if(m) m.hidden=!S.rd.hl; rdPop(null); paintUH(); rdBar(true); } return;
+    case 'rdc': LS.set('mt_rdc',v); { const m=document.getElementById('rdtools'); if(m) m.innerHTML=rdTools(); } return;
+    case 'rdun': { const u=S.rd&&S.rd.un&&S.rd.un.pop(); if(!u){ toast('Rien à annuler'); return; } rdSave(u.pg,u.L,true); return; }
     case 'rdz': if(S.rd){ S.rd.z=Math.max(.6,Math.min(3,S.rd.z+(+v)*.25)); layoutReader(); } return;
     case 'bkpage': { S.rd={c:'poche',pg:+v,off:((MOD[CUR]||{}).boff??1),t:(MOD[CUR]||{}).book||'Livre en poche',a:'Résumé des cours',w:norm(S.gq||'').split(/\s+/).filter(x=>x.length>1),z:1,back:S.view}; S.view='reader'; render(); scrollTo(0,0); openReader(); return; }
     case 'rdback': S.view=(S.rd&&S.rd.back)||'search'; render(); scrollTo(0,0); return;
