@@ -790,6 +790,55 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .lch small{font-weight:500;font-size:.71rem;color:var(--muted);white-space:normal;line-height:1.25}
 .lch.off{opacity:.45;cursor:default}.lch.off:hover{transform:none;border-color:var(--line)}
 .mt{min-height:78px}
+/* ---------- Ma maîtrise : le module vu comme une coupe de tissu, une cellule par question ---------- */
+.tis{scroll-margin-top:76px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:8px 30px;align-items:center;padding:20px 24px}
+.tis-v{position:relative;min-width:0}
+.tis-v canvas{display:block;width:100%;touch-action:manipulation;cursor:pointer;border-radius:12px}
+.tis-v canvas.z{-webkit-mask:radial-gradient(ellipse 50% 50%,#000 72%,transparent);mask:radial-gradient(ellipse 50% 50%,#000 72%,transparent)}
+.tis-v canvas:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tis-b{position:absolute;top:0;left:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:.5em 1em;min-height:40px;font-weight:700;font-size:.84rem}
+.tis-b[hidden]{display:none}
+.tis-b.rj{left:auto;right:0;padding:0;width:40px;justify-content:center;color:var(--muted)}
+.tis-n{margin:0;font-weight:900;font-size:clamp(1.55rem,3.2vw,2.1rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.tis-n span{font-variant-numeric:tabular-nums}
+.tis-s{margin:.55em 0 0;color:var(--muted);font-size:.92rem;line-height:1.45;max-width:44ch}
+.tis-l{display:grid;gap:2px;margin:16px -10px 0}
+.tis-l button{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;border:0;background:none;color:var(--ink);text-align:left;padding:7px 10px;min-height:44px;border-radius:10px;font-weight:700;font-size:.95rem;transition:background .18s,opacity .25s}
+.tis-l button:hover:not([disabled]){background:var(--surface2)}
+.tis-l button[aria-pressed=true]{background:var(--surface2)}
+.tis-l.has button[aria-pressed=false]{opacity:.5}
+.tis-l button[disabled]{opacity:.42;cursor:default}
+.tis-l svg{width:26px;height:26px;display:block}
+.tis-l b{font-weight:900;font-size:1.12rem;font-variant-numeric:tabular-nums}
+.tis-p{margin-top:12px;min-height:112px}
+.tis-p h3{margin:0;font-size:1.08rem;font-weight:900;line-height:1.25}
+.tis-p p{margin:.35em 0 0;color:var(--muted);font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.tis-p p{min-height:2.9em}
+.tis-p .go{margin-top:12px}
+.tis-c{margin-top:16px}
+.tis-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.tis-r>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:4px 0}
+.tis-r>div.x{display:none}
+.tis-r .cr1{border:0;background:none;color:var(--ink);text-align:left;padding:8px 0;min-height:52px;display:grid;gap:7px;min-width:0}
+.tis-r .cr1 span{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.93rem;line-height:1.25}
+.tis-r .cr1 span em{font-style:normal;font-weight:500;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tis-r .cr1:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tis-r .cr2{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;font-weight:700;font-size:.84rem;padding:0 1em;min-height:40px}
+.tis-r .cr2:hover{border-color:var(--orange);background:var(--orange);color:#17130a}
+.tis-t{display:flex;height:6px;border-radius:6px;overflow:hidden;background:var(--surface2)}
+.tis-t i{display:block;height:100%}
+.tis-m{margin-top:12px}
+.tis-d{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(3px,1vw,10px);margin-top:16px}
+.tis-d>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tis-d .z{height:112px;width:100%;max-width:34px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:2px solid var(--line)}
+.tis-d .z i{display:block;border-radius:3px;min-height:3px}
+.tis-d .z.go1{transform-origin:bottom;animation:tisUp .6s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i)*35ms)}
+.tis-d .z.wait{transform:scaleY(0)}
+.tis-d b{color:var(--ink);font-weight:700;height:1.2em}
+@keyframes tisUp{from{transform:scaleY(0)}to{transform:none}}
+.tis-x{display:block;margin:18px auto 0;border:0;background:none;color:var(--muted);font-size:.86rem;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+@media(max-width:820px){.tis{grid-template-columns:minmax(0,1fr);padding:18px 16px}.tis-i{display:contents}.tis-hd{order:-1}.tis-l{grid-template-columns:1fr 1fr;margin:8px -8px 0}.tis-l button{padding:6px 8px;font-size:.88rem;gap:8px}.tis-p{margin-top:4px}.tis-r{grid-template-columns:minmax(0,1fr)}.tis-d>div:nth-child(even) span{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.tis-d .z.go1{animation:none}.tis-d .z.wait{transform:none}}
 
 /* choix de l'année et du module */
 /* ---------- abonnement ---------- */
@@ -1876,7 +1925,7 @@ function sidebar(){
    <div class="accs">${[['','#2d2a78','Bleu marine'],['ocean','#2f8fcf','Bleu ciel'],['prune','#2b0a3d','Bleu bordeaux'],['rose','#ec4899','Rose'],['violet','#8b5cf6','Violet'],['vert','#10b981','Vert'],['rouge','#e11d48','Bordeaux'],['noir','#374151','Graphite']].map(([k,c,n])=>`<button data-a="acc" data-v="${k}" class="${(S.acc||'')===k?'on':''}" style="background:${c}" title="${n}" aria-label="Thème ${n}"></button>`).join('')}</div>
   </nav><div class="scrim ${S.sbOpen?'open':''}" data-a="sbclose"></div>`;
 }
-function vMastery(){ const done=Object.keys(S.hist).filter(k=>QI[k]); return `${header()}<div class="wrap">${mastery()}${actCard()}${evoCard()}${done.length?`<div class="card" style="margin-top:16px"><p class="sec">Mes points faibles</p>${weak()}<button class="btn" style="margin-top:10px" data-a="reset">Effacer ma progression</button></div>`:''}</div>`; }
+function vMastery(){ return `${header()}<div class="wrap">${mastery()}${Object.keys(S.hist).some(k=>QI[k])?`<button class="tis-x" data-a="reset">Effacer ma progression</button>`:''}</div>`; }
 function docsHTML(){ const r=R();
   return r.pdfs.map(([f,t,sub])=>`<a href="${f}" target="_blank" rel="noopener" download data-pdf="${f}"><span class="ic">§pdf§</span><div>${esc(t)}<span>${esc(sub)}</span></div></a>`).join('')
    +(r.poly?`<a href="${dlink(r.poly)}" target="_blank" rel="noopener"><span class="ic">§pdf§</span><div>Polycopié du cours<span>${esc(r.polysub)}</span></div></a>`:''); }
@@ -2288,27 +2337,134 @@ function lacIds(st){ return Q.filter(q=>st.includes(qState(q.id))).map(q=>q.id);
 function sbar(c,tot){ return `<div class="sbar">${LACS.map(([k,,,col])=>c[k]?`<i style="width:${c[k]/tot*100}%;background:${col}" title="${c[k]}"></i>`:'').join('')}</div>`; }
 
 function mastColor(r){ if(r===null) return 'var(--surface2)'; const h=Math.round(r*125); return `hsl(${h} 78% ${r<.5?82:76}%)`; }
+/* ---------- Ma maîtrise : une cellule par question, un lobule par cours ---------- */
+const TIS={st:null,c:null,q:null,all:false,raf:0};
+const TISL={acq:'Acquises',frg:'Fragiles',ko:'À revoir',non:'Jamais faites'};
+const TISD={acq:'Justes du premier coup.',frg:'Justes, mais après une erreur.',ko:'Votre dernière réponse était fausse.',non:'Vous ne les avez pas encore tentées.'};
+const TISV={acq:'--good',frg:'--orange',ko:'--bad'};
+const plu=(n,a,b)=>n+' '+(n>1?b:a);
+function tisIcon(k){ const c=k==='non'?'var(--muted)':`var(${TISV[k]})`, P='M8 3.5C12 1.6 18 2.4 21 6.200C24.500 10.500 23.800 17 20.500 20.700C17 24.200 10.500 24.600 6.500 21.600C2.400 18.500 1.600 12 3.600 7.800C4.500 5.900 6 4.400 8 3.500Z';
+  const n=k==='acq'?`<circle cx="13" cy="13" r="4.600" fill="#fff"/>`:k==='frg'?`<circle cx="13" cy="13" r="4" fill="none" stroke="${c}" stroke-width="2.400"/>`:k==='ko'?`<path d="M9.700 9.700l6.600 6.600M16.300 9.700l-6.600 6.600" stroke="${c}" stroke-width="2.600" stroke-linecap="round"/>`:'';
+  return `<svg viewBox="0 0 26 26" aria-hidden="true"><path d="${P}" fill="${c}" fill-opacity="${k==='acq'?1:k==='non'?.08:.26}" ${k==='non'?`stroke="${c}" stroke-width="1.300" stroke-opacity=".6"`:''}/>${n}</svg>`; }
+function tisCount(){ const C={acq:0,frg:0,ko:0,non:0}; Q.forEach(q=>C[qState(q.id)]++); return C; }
+const TISGO=`<span class="gl-arr"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`;
+const tisBtn=(a,v,t)=>`<button class="go golaunch" data-a="${a}" data-v="${esc(v)}"><span class="gl-txt">${t}</span>${TISGO}</button>`;
+function tisPanel(){
+  const C=tisCount(), lac=Q.length-C.acq;
+  if(TIS.q&&QI[TIS.q]){ const q=QI[TIS.q], s=String(q.stem||'').replace(/\*\*|\[\[|\]\]/g,'');
+    return `<h3>${esc(q.nl||('Question '+q.n))}, ${esc(q.label||'')}</h3><p>${esc(s.slice(0,150))}${s.length>150?'…':''}</p>${tisBtn('tisq',q.id,'Ouvrir cette question')}`; }
+  if(TIS.c){ const r=courseRows(1).find(x=>x.k===TIS.c); if(r){ const l=r.tot-r.c.acq;
+    return `<h3>${esc(r.n)}</h3><p>${plu(r.c.acq,'question acquise','questions acquises')} sur ${r.tot}. Touchez une cellule pour lire sa question.</p>${tisBtn('mcourse',r.k,l?'Réviser ce cours':'Refaire ce cours')}`; } }
+  if(TIS.st) return `<h3>${plu(C[TIS.st],'question','questions')}</h3><p>${TISD[TIS.st]}</p>${tisBtn('lac',TIS.st,TIS.st==='non'?'Les découvrir':TIS.st==='acq'?'Les refaire':'Les réviser')}`;
+  if(!lac) return `<h3>Tout le module est acquis</h3><p>Refaites un examen complet pour garder le rythme.</p>`;
+  return `<h3>${plu(lac,'question reste','questions restent')} à acquérir</h3><p>Touchez un groupe de cellules pour agrandir un cours.</p>${tisBtn('lac','frg,ko,non',C.non===Q.length?'Commencer le module':'Réviser mes lacunes')}`; }
 function mastery(){
-  const rows=courseRows(1).sort((a,b)=>a.n.localeCompare(b.n,'fr'));
-  const C={acq:0,frg:0,ko:0,non:0}; rows.forEach(r=>LACS.forEach(([k])=>C[k]+=r.c[k]));
-  const tot=Q.length, lac=tot-C.acq, pc=Math.round(C.acq/tot*100);
-  const chip=([k,t,d,col])=>`<button class="lch${C[k]?'':' off'}" data-a="lac" data-v="${k}" ${C[k]?'':'disabled'}>
-    <i style="background:${col}"></i><b>${C[k]}</b><span>${t}<small>${d}</small></span></button>`;
-  return `<div class="card"><p class="sec">${ico('grid',19,'ii')}Ma maîtrise</p>
-   <div class="row" style="gap:16px;margin-bottom:14px"><div class="mring" style="--v:${pc}"><div>${pc}%</div></div>
-   <div style="flex:1;min-width:170px"><b style="font-size:1.25rem">${C.acq} / ${tot}</b> acquises du premier coup
-     <div class="muted" style="font-size:.86rem;margin-top:2px">Il reste <b style="color:var(--bad)">${lac} lacunes</b> : questions jamais faites, encore fausses, ou ratées au premier essai.</div></div></div>
-   ${sbar(C,tot)}
-   <div class="lchips">${LACS.map(chip).join('')}</div>
-   <div class="mdist">${donut(LACS.map(([k,,,col])=>[C[k],col]),pc+'%')}${dleg(LACS.map(([k,t,,col])=>[C[k],col,t]))}</div>
-   ${lac?`<button class="go" style="margin-top:12px" data-a="lac" data-v="frg,ko,non">${ico('play',18,'ii')} Réviser mes ${lac} lacunes</button>`:'<p class="muted" style="margin-top:12px">Tout est acquis du premier coup. Bravo.</p>'}
-   <p class="lbl" style="margin-top:20px">Par cours</p>
-   <div class="mast">${rows.map(r=>{ const m=r.c.acq/r.tot, l=r.tot-r.c.acq;
-     return `<button class="mt" data-a="mcourse" data-v="${r.k}" style="background:${mastColor(r.done?m:null)};${r.done?'':'color:var(--ink)'}" title="${esc(r.n)} — ${r.c.acq} acquises, ${r.c.frg} fragiles, ${r.c.ko} à revoir, ${r.c.non} jamais faites">
-       <span>${esc(r.n.replace(/ \(.*\)/,''))}</span>
-       <span><b>${Math.round(m*100)}%</b> <small>${l?l+' lacune'+(l>1?'s':''):'tout acquis'}</small></span>
-       ${sbar(r.c,r.tot)}</button>`}).join('')}</div>
-   <div class="mleg">${LACS.map(([,t,,col])=>`<span><i style="background:${col}"></i>${t}</span>`).join('')}</div></div>`;
+  if(!Q.length) return `<div class="card"><p class="sec">Ma maîtrise</p><p class="muted">Ce module ne contient pas encore de question.</p></div>`;
+  const C=tisCount(), T=EXAM_TS[CUR], left=T>Date.now()?Math.ceil((T-Date.now())/864e5):0;
+  return `<section class="card tis" aria-label="Ma maîtrise">
+   <div class="tis-v"><canvas id="tis" tabindex="0" role="img" aria-label="${C.acq} questions acquises, ${C.frg} fragiles, ${C.ko} à revoir et ${C.non} jamais faites. Le détail par cours est dans la liste plus bas."></canvas>
+    <button class="tis-b" data-a="tisback" hidden>§prev§ Tout le module</button>
+    <button class="tis-b rj" ${C.non===Q.length?'hidden':''} data-a="tisplay" title="Revoir ma progression depuis le début" aria-label="Revoir ma progression depuis le début">§repeat§</button></div>
+   <div class="tis-i"><div class="tis-hd"><h2 class="tis-n"><span id="tisn">${C.acq}</span> ${C.acq>1?'questions acquises':'question acquise'} sur ${Q.length}</h2>
+    <p class="tis-s">Chaque cellule est une question. Elle se colore quand vous y répondez.${left?` Il vous reste ${plu(left,'jour','jours')} avant l'examen.`:''}</p></div>
+    <div class="tis-l">${LACS.map(([k])=>`<button data-a="tisst" data-v="${k}" aria-pressed="false" ${C[k]?'':'disabled'}>${tisIcon(k)}<span>${TISL[k]}</span><b>${C[k]}</b></button>`).join('')}</div>
+    <div class="tis-p" id="tisp" aria-live="polite">${tisPanel()}</div></div></section>
+   ${tisCourses()}${tisDays()}`; }
+function tisCourses(){
+  const L=courseRows(1).sort((a,b)=>a.c.acq/a.tot-b.c.acq/b.tot||b.tot-a.tot), N=8;
+  return `<div class="card tis-c"><p class="sec">Par cours, du moins acquis au plus acquis</p><div class="tis-r">${L.map((r,i)=>`<div class="${i>=N&&!TIS.all?'x':''}"><button class="cr1" data-a="tisc" data-v="${esc(r.k)}" title="Voir ce cours dans le tissu"><span>${esc(r.n)}<em>${r.c.acq} sur ${r.tot}</em></span><div class="tis-t">${['acq','frg','ko'].map(k=>r.c[k]?`<i style="width:${r.c[k]/r.tot*100}%;background:var(${TISV[k]})"></i>`:'').join('')}</div></button><button class="cr2" data-a="mcourse" data-v="${esc(r.k)}" aria-label="Réviser ${esc(r.n)}">Réviser</button></div>`).join('')}</div>
+   ${L.length>N&&!TIS.all?`<button class="btn tis-m" data-a="tisall">Voir les ${L.length} cours</button>`:''}</div>`; }
+function tisDays(){
+  const D=dayStats(14), W=D.slice(-7), n=W.reduce((a,d)=>a+d.n,0), ok=W.reduce((a,d)=>a+d.ok,0), mx=Math.max(1,...D.map(d=>d.n));
+  if(!D.some(d=>d.n)) return `<div class="card tis-c"><p class="sec">Vos 14 derniers jours</p><p class="muted" style="margin:0">Répondez à une première question : votre activité s'affichera ici.</p></div>`;
+  return `<div class="card tis-c"><p class="sec">Vos 14 derniers jours</p><p class="muted" style="margin:0">${n?`${plu(n,'question','questions')} cette semaine, dont ${plu(ok,'juste','justes')}.`:'Aucune question cette semaine.'}</p>
+   <div class="tis-d">${D.map((d,i)=>`<div title="${esc(d.l)} : ${plu(d.n,'question','questions')}, ${plu(d.ok,'juste','justes')}"><b>${d.n||''}</b><div class="z wait" style="--i:${i}">${d.n-d.ok?`<i style="height:${(d.n-d.ok)/mx*100}%;background:var(--bad)"></i>`:''}${d.ok?`<i style="height:${d.ok/mx*100}%;background:var(--good)"></i>`:''}</div><span>${esc(d.l)}</span></div>`).join('')}</div>
+   <div class="mleg"><span><i style="background:var(--good)"></i>Justes</span><span><i style="background:var(--bad)"></i>Fausses</span></div></div>`; }
+
+/* géométrie : chaque cours reçoit une zone, puis les cellules se tassent (Voronoï + relaxation) */
+function tisLayout(W,H){
+  const rows=courseRows(1).sort((a,b)=>b.tot-a.tot), N=rows.reduce((a,r)=>a+r.tot,0), P=[]; let sd=7;
+  const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const s=Math.sqrt(W*H*.93/N), cx=W/2, cy=H/2, A=cx-2, B=cy-2, E=2.7;
+  const inside=(x,y)=>Math.pow(Math.abs((x-cx)/A),E)+Math.pow(Math.abs((y-cy)/B),E);
+  (function tm(L,x,y,w,h){                                     /* découpe récursive équilibrée */
+    if(L.length===1){ const r=L[0], nx=Math.max(1,Math.round(Math.sqrt(r.tot*w/h))), ny=Math.ceil(r.tot/nx);
+      for(let i=0;i<r.tot;i++) P.push({c:r.k,x:x+w*((i%nx)+.5+(rnd()-.5)*.5)/nx,y:y+h*((i/nx|0)+.5+(rnd()-.5)*.5)/ny}); return; }
+    const t=L.reduce((a,r)=>a+r.tot,0); let a=0,k=0; while(k<L.length-1&&(k===0||a+L[k].tot/2<t/2)) a+=L[k++].tot;
+    if(w>=h){ const ww=w*a/t; tm(L.slice(0,k),x,y,ww,h); tm(L.slice(k),x+ww,y,w-ww,h); }
+    else { const hh=h*a/t; tm(L.slice(0,k),x,y,w,hh); tm(L.slice(k),x,y+hh,w,h-hh); } })(rows,0,0,W,H);
+  P.forEach(p=>{ const v=inside(p.x,p.y), m=Math.max(Math.abs(p.x-cx)/A,Math.abs(p.y-cy)/B); if(v>0){ const f=.98*m/Math.pow(v,1/E); p.x=cx+(p.x-cx)*f; p.y=cy+(p.y-cy)*f; } });
+  const out=[]; for(let i=0;i<72;i++){ const t=i/72*2*Math.PI, c=Math.cos(t), z=Math.sin(t); out.push([cx+A*Math.sign(c)*Math.pow(Math.abs(c),2/E),cy+B*Math.sign(z)*Math.pow(Math.abs(z),2/E)]); }
+  const cut=(g,nx,ny,d)=>{ const o=[]; for(let i=0;i<g.length;i++){ const a=g[i], b=g[(i+1)%g.length], u=a[0]*nx+a[1]*ny-d, v=b[0]*nx+b[1]*ny-d;
+      if(u<=0) o.push(a); if((u<0&&v>0)||(u>0&&v<0)){ const t=u/(u-v); o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]); } } return o; };
+  const cell=(p,gs,gc)=>{ const R=s*2.6; let g=[[p.x-R,p.y-R],[p.x+R,p.y-R],[p.x+R,p.y+R],[p.x-R,p.y+R]];
+    for(const q of P){ if(q===p) continue; const dx=q.x-p.x, dy=q.y-p.y, D=Math.hypot(dx,dy); if(D>R*2||!D) continue; const nx=dx/D, ny=dy/D; g=cut(g,nx,ny,p.x*nx+p.y*ny+D/2-(q.c===p.c?gs:gc)); if(!g.length) break; }
+    if(g.some(v=>inside(v[0],v[1])>.98)) for(let i=0;i<72&&g.length;i++){ const a=out[i], b=out[(i+1)%72], dx=b[0]-a[0], dy=b[1]-a[1], D=Math.hypot(dx,dy)||1; g=cut(g,dy/D,-dx/D,a[0]*dy/D-a[1]*dx/D); }
+    return g; };
+  const cen=g=>{ let a=0,x=0,y=0; for(let i=0;i<g.length;i++){ const p=g[i], q=g[(i+1)%g.length], k=p[0]*q[1]-q[0]*p[1]; a+=k; x+=(p[0]+q[0])*k; y+=(p[1]+q[1])*k; } return a?[x/(3*a),y/(3*a),Math.abs(a/2)]:null; };
+  for(let it=0;it<9;it++){ const M=P.map(p=>cen(cell(p,0,0))); P.forEach((p,i)=>{ if(M[i]){ p.x=M[i][0]; p.y=M[i][1]; } }); }
+  const LOB={};
+  P.forEach(p=>{ const g=cell(p,s*.03,s*.19), m=cen(g)||[p.x,p.y,s*s]; p.x=m[0]; p.y=m[1]; p.r=Math.sqrt(m[2]/Math.PI);
+    const t=new Path2D(), n=g.length, h=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];     /* angles arrondis */
+    if(n>2){ const G=[]; g.forEach((a,i)=>{ const b=g[(i+1)%n]; if(Math.hypot(a[0]-b[0],a[1]-b[1])>s*.12) G.push(a); }); const k=G.length>2?G:g, l=k.length, q0=h(k[l-1],k[0]); t.moveTo(q0[0]-p.x,q0[1]-p.y);
+      k.forEach((a,i)=>{ const b=h(a,k[(i+1)%l]); t.quadraticCurveTo(a[0]-p.x,a[1]-p.y,b[0]-p.x,b[1]-p.y); }); t.closePath(); }
+    p.g=t; const L=LOB[p.c]=LOB[p.c]||{P:[],x0:1e9,y0:1e9,x1:-1e9,y1:-1e9}; L.P.push(p); g.forEach(v=>{ L.x0=Math.min(L.x0,v[0]); L.y0=Math.min(L.y0,v[1]); L.x1=Math.max(L.x1,v[0]); L.y1=Math.max(L.y1,v[1]); }); });
+  /* les questions acquises partent du centre du cours et gagnent vers le bord */
+  const RK={acq:0,frg:1,ko:2,non:3};
+  for(const k in LOB){ const L=LOB[k], x=L.P.reduce((a,p)=>a+p.x,0)/L.P.length, y=L.P.reduce((a,p)=>a+p.y,0)/L.P.length;
+    const qs=Q.filter(q=>q.c===k).map(q=>({id:q.id,s:qState(q.id),n:String(q.nl||q.n||'')})).sort((a,b)=>RK[a.s]-RK[b.s]);
+    L.P.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).forEach((p,i)=>Object.assign(p,{id:qs[i].id,st:qs[i].s,n:qs[i].n.replace(/^\D+/,'')||qs[i].n})); }
+  return {P,LOB,s,W,H}; }
+
+function tisMount(play){
+  const cv=document.getElementById('tis'); if(!cv) return; cancelAnimationFrame(TIS.raf);
+  if(play){ TIS.st=TIS.c=TIS.q=null; }
+  const X=cv.getContext('2d'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, N=Q.length;
+  const css=getComputedStyle(document.documentElement), hex=v=>{ X.fillStyle='#888'; X.fillStyle=css.getPropertyValue(v).trim(); const m=X.fillStyle; return m[0]==='#'?[1,3,5].map(i=>parseInt(m.substr(i,2),16)):(m.match(/[\d.]+/g)||[136,136,136]).slice(0,3).map(Number); };
+  const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+  const bg=hex('--surface'), ink=hex('--ink'), mu=hex('--muted'), col={acq:hex('--good'),frg:hex('--orange'),ko:hex('--bad')};
+  const fill={non:mix(bg,mu,.09)}, line=mix(bg,mu,.45); fill.acq=mix(bg,col.acq,.92); fill.frg=mix(bg,col.frg,.34); fill.ko=mix(bg,col.ko,.27);
+  const nuc={acq:mix(col.acq,[255,255,255],.86),frg:mix(col.frg,ink,.12),ko:mix(col.ko,ink,.05)}, num={acq:'#fff',frg:mix(ink,ink,0),ko:mix(ink,ink,0),non:mix(mu,ink,.3)};
+  let L=null, cam=null, tgt=null, from=null, ct=0, W=0, H=0, dpr=1, t0=0, end=0, hov=null, fade=0, fT=0; const now=()=>performance.now();
+  const lum={}; const order=()=>{ const A=L.P.filter(p=>p.st!=='non').sort((a,b)=>((S.hist[a.id]||{}).at||0)-((S.hist[b.id]||{}).at||0)); const T=Math.min(2400,500+A.length*22); A.forEach((p,i)=>{ p.t=A.length>1?i/(A.length-1)*T:0; }); end=T+460; };
+  const home=()=>({x:W/2,y:H/2,k:1});
+  const aim=()=>{ if(!TIS.c||!L.LOB[TIS.c]) return home(); const b=L.LOB[TIS.c], w=b.x1-b.x0, h=b.y1-b.y0; return {x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,k:Math.min(W*.86/w,H*.8/h,78/L.s*1.1,9)*.9}; };
+  const lit=p=>(!TIS.c||p.c===TIS.c)&&(!TIS.st||p.st===TIS.st);
+  function build(){ W=cv.clientWidth; if(!W) return; H=Math.round(Math.max(W<520?300:430,Math.min(W*(W<520?1.02:.74),N*330/W+150,560))); dpr=Math.min(2.5,Math.max(1,devicePixelRatio||1)); cv.style.height=H+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    L=tisLayout(W,H); order(); L.P.forEach(p=>p.a=lit(p)?1:.16); cam=aim(); tgt=null; }
+  function draw(){ const t=now(); let busy=false;
+    if(tgt){ const u=Math.min(1,(t-ct)/520), e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2; cam={k:Math.exp(Math.log(from.k)+(Math.log(tgt.k)-Math.log(from.k))*e)}; const z=Math.abs(tgt.k-from.k)<.01?e:(1/cam.k-1/from.k)/(1/tgt.k-1/from.k); cam.x=from.x+(tgt.x-from.x)*z; cam.y=from.y+(tgt.y-from.y)*z; if(u>=1){ cam=tgt; tgt=null; } else busy=true; }
+    const el=t0?t-t0:1e9; if(el<end) busy=true;
+    X.setTransform(dpr,0,0,dpr,0,0); X.clearRect(0,0,W,H); let acq=0;
+    const k=cam.k, big=L.s*k>36;
+    for(const p of L.P){ const w=lit(p)?1:.16; if(Math.abs(p.a-w)>.01){ p.a+=(w-p.a)*(calm?1:.2); busy=true; } else p.a=w;
+      const x=(p.x-cam.x)*k+W/2, y=(p.y-cam.y)*k+H/2, R=p.r*k; const u=p.st==='non'?0:Math.max(0,Math.min(1,(el-p.t)/460)); if(u>0&&p.st==='acq') acq++;
+      if(x<-R*2||y<-R*2||x>W+R*2||y>H+R*2) continue;
+      const pop=u>0&&u<1?1+Math.sin(u*Math.PI)*.16:1, sel=TIS.q===p.id, hv=hov===p||(hov&&!TIS.c&&hov.c===p.c);
+      X.save(); X.globalAlpha=p.a; X.translate(x,y); X.scale(k*pop,k*pop);
+      X.fillStyle=fill.non; X.fill(p.g); if(u<1){ X.strokeStyle=line; X.lineWidth=.9/k; X.stroke(p.g); }
+      if(u>0){ X.save(); if(u<1){ X.clip(p.g); X.beginPath(); X.arc(0,0,p.r*1.7*(1-Math.pow(1-u,3)),0,7); X.fillStyle=fill[p.st]; X.fill(); } else { X.fillStyle=fill[p.st]; X.fill(p.g); } X.restore();
+        if(!big){ const r=p.r*.36*Math.min(1,u*1.6); X.strokeStyle=X.fillStyle=nuc[p.st]; X.lineWidth=Math.max(1.2/k,p.r*.17); X.lineCap='round'; X.beginPath();
+          if(p.st==='ko'){ const d=r*.82; X.moveTo(-d,-d); X.lineTo(d,d); X.moveTo(d,-d); X.lineTo(-d,d); X.stroke(); } else { X.arc(0,0,p.st==='acq'?r*.92:r,0,7); p.st==='acq'?X.fill():X.stroke(); } } }
+      if(sel||hv){ X.strokeStyle=mix(ink,ink,0); X.lineWidth=(sel?2.6:1.3)/k; X.stroke(p.g); }
+      X.restore();
+      if(big&&p.a>.5){ X.globalAlpha=p.a; X.fillStyle=num[u>=1||p.st==='non'?p.st:'non']; X.font=`700 ${Math.min(17,R*.62)}px Roboto,system-ui,sans-serif`; X.textAlign='center'; X.textBaseline='middle'; X.fillText(p.n,x,y+.5); X.globalAlpha=1; } }
+    if(t0){ const n=document.getElementById('tisn'); if(n) n.textContent=el<end?acq:L.P.filter(p=>p.st==='acq').length; if(el>=end) t0=0; }
+    return busy; }
+  const loop=()=>{ if(!cv.isConnected) return; TIS.raf=draw()?requestAnimationFrame(loop):0; };
+  const kick=()=>{ if(!TIS.raf&&L) TIS.raf=requestAnimationFrame(loop); };
+  const hit=e=>{ const b=cv.getBoundingClientRect(), x=((e.clientX-b.left)/b.width*W-W/2)/cam.k+cam.x, y=((e.clientY-b.top)/b.height*H-H/2)/cam.k+cam.y; let m=null,d=1e9; L.P.forEach(p=>{ const q=Math.hypot(p.x-x,p.y-y); if(q<d){ d=q; m=p; } }); return d<L.s*.95?m:null; };
+  TIS.sync=()=>{ document.getElementById('tisp').innerHTML=tisPanel(); const l=document.querySelector('.tis-l'); l.classList.toggle('has',!!TIS.st); l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(TIS.st===b.dataset.v))); document.querySelector('.tis-b').hidden=!TIS.c; cv.classList.toggle('z',!!TIS.c);
+    if(!L) return; from=cam; tgt=aim(); if(calm||(Math.abs(from.k-tgt.k)<.001&&Math.abs(from.x-tgt.x)<.5&&Math.abs(from.y-tgt.y)<.5)){ cam=tgt; tgt=null; } else ct=now(); kick(); };
+  TIS.play=()=>{ if(calm||!L) return; t0=now(); kick(); };
+  cv.onclick=e=>{ if(!L) return; const p=hit(e); if(!p){ TIS.c=TIS.q=null; } else if(TIS.c===p.c){ TIS.q=TIS.q===p.id?null:p.id; } else { TIS.c=p.c; TIS.q=null; TIS.st=null; } TIS.sync(); };
+  cv.onpointermove=e=>{ if(e.pointerType!=='mouse'||!L) return; const p=hit(e); if(p!==hov){ hov=p; cv.title=p&&!TIS.c?CN[p.c]:''; kick(); } };
+  cv.onpointerleave=()=>{ if(hov){ hov=null; kick(); } };
+  cv.onkeydown=e=>{ if(e.key==='Escape'&&TIS.c){ TIS.c=TIS.q=null; TIS.sync(); } };
+  build(); if(play&&!calm){ t0=now(); const n=document.getElementById('tisn'); if(n&&L) n.textContent=0; } TIS.sync(); 
+  if(window.ResizeObserver){ if(TIS.ro) TIS.ro.disconnect(); TIS.ro=new ResizeObserver(()=>{ if(cv.isConnected&&cv.clientWidth&&Math.abs(cv.clientWidth-W)>2){ build(); kick(); } }); TIS.ro.observe(cv); }
+  const Z=document.querySelectorAll('.tis-d .z'), show=()=>Z.forEach(z=>{ z.classList.remove('wait'); if(play) z.classList.add('go1'); });
+  if(!play||!Z.length||!('IntersectionObserver' in window)) show(); else { const io=new IntersectionObserver(E=>{ if(E.some(x=>x.isIntersecting)){ io.disconnect(); show(); } },{threshold:.3}); io.observe(Z[0].parentElement.parentElement); }
 }
 /* ---------- flashcards TMP ---------- */
 const GRP={1:['Groupe 1','Intoxications · liste indicative'],2:['Groupe 2','Infections · liste limitative'],3:['Groupe 3','Ambiances & attitudes · liste limitative']};
@@ -3085,6 +3241,7 @@ function render(keep){
   if('IntersectionObserver' in window){ if(!window._pio) window._pio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.open=true; window._pio.unobserve(e.target); } }),{threshold:0.9});
     document.querySelectorAll('details.poly:not([open])').forEach(d=>window._pio.observe(d)); }
   if(S.view==='reader'&&S.rd&&PDFS[MP()+S.rd.c]) setTimeout(layoutReader,0); if(S.view==='notes') setTimeout(paintNoteThumbs,0);
+  if(S.view==='mastery') tisMount(!keep);
   if(keep) scrollTo(0,y);
   const dq=document.getElementById('dq'); if(dq){ dq.focus(); dq.setSelectionRange(dq.value.length,dq.value.length); dq.addEventListener('input',e=>{S.dq=e.target.value; render(true);}); }
   const gs=document.getElementById('gs'); if(gs){ if(!keep||S.focusGS){ gs.focus(); gs.setSelectionRange(gs.value.length,gs.value.length);} gs.addEventListener('input',e=>{ S.gq=e.target.value; clearTimeout(gs._t); gs._t=setTimeout(()=>{ S.gopen=new Set(); S.bopen=new Set(); refreshSearch(); },140); }); }
@@ -3290,7 +3447,13 @@ function act(a,v,el,ev){
     case 'ndel': delete S.notes[v]; LS.set('mt_notes',S.notes); render(true); return;
     case 'noteq': newSession([v],'Ma note'); return;
     case 'notesall': newSession(Object.keys(S.notes).filter(k=>QI[k]),'Mes notes'); return;
-    case 'reset': S.hist={}; LS.set('mt_hist',{}); render(true); return;
+    case 'tisst': TIS.st=TIS.st===v?null:v; TIS.c=TIS.q=null; TIS.sync(); return;
+    case 'tisc': TIS.c=v; TIS.st=TIS.q=null; TIS.sync(); document.querySelector('.tis').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); return;
+    case 'tisback': TIS.c=TIS.q=null; TIS.sync(); return;
+    case 'tisplay': TIS.st=TIS.c=TIS.q=null; TIS.sync(); TIS.play(); return;
+    case 'tisall': TIS.all=true; document.querySelectorAll('.tis-r .x').forEach(e=>e.classList.remove('x')); document.querySelector('.tis-m').remove(); return;
+    case 'tisq': newSession([v],CN[QI[v].c]); return;
+    case 'reset': if(!confirm('Effacer toute votre progression dans ce module ? Cette action est définitive.')) return; S.hist={}; LS.set('mt_hist',{}); render(true); return;
     case 'sopen': { const x=sessList().find(y=>y.start===+v); if(!x) return; S.sess=x; S.sess.qstart=Date.now(); save(); S.view='quiz'; S.open=new Set(); render(); focusQ(); return; }
     case 'sres': { const x=sessList().find(y=>y.start===+v); if(!x) return; S.sess=x; save(); S.view='end'; render(); scrollTo(0,0); return; }
     case 'caseauto': S.caseAuto=!S.caseAuto; LS.set('mt_caseauto',S.caseAuto); S.caseQ={}; toast(S.caseAuto?'L’énoncé du cas sera masqué à partir de la 2e question':'L’énoncé du cas restera toujours affiché'); render(true); return;
