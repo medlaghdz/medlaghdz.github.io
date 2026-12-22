@@ -53,3 +53,8 @@ admin.html → « Installer ». Les règles Firebase doivent donner ces clés au
 Module `micro` (248 questions, 6 examens, corrections courtes, sans captures ni essai gratuit : `notrial:1`).
 Clés `secret/tmicro` (texte) et `secret/micro` (captures, inutilisée pour l'instant), installées depuis
 admin.html → « Installer ». Règles Firebase : mêmes règles que `tendo3` et `endo3`.
+
+## 22/12/2026 : commentaires nouvelle génération (neuro)
+Une astuce qui commence par `!` s'affiche en carte à droite du commentaire (dessous sur téléphone) : `!Titre`, puis `X = sens`.
+Dans le commentaire : `# Titre`, `1. étape`, `=> cause → effet`. Les captures `of3/` portent la lettre de la proposition justifiée.
+`mod/neuro-essai.enc` (clé `eneuro`) doit être régénéré en même temps que `mod/neuro.enc`.

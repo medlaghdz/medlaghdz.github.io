@@ -703,6 +703,53 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .astuce{background:rgba(255,255,255,.045)}}
 @media(max-width:860px){.astuce{padding:10px 12px}.astuce .at{font-size:.97rem}}
 
+
+/* commentaire nouvelle génération : titres, étapes, enchaînements, astuce à droite */
+.cmx{container-type:inline-size;--tp:#fff4dc;--tb:#ecd3a0;--tt:#3a2a08;--mk:#ffd24a}
+.cmx::after,.cmx>.gx2::after{content:'';display:block;clear:both}
+.gx .gh{margin:1.05em 0 .4em;font-size:1.06em;font-weight:900;color:var(--bn);line-height:1.3}
+.gx .gh:first-child{margin-top:0}
+.gx2 p{line-height:1.62;margin:0 0 .6em}
+.gx2 .tscroll{margin:.55em 0 .85em}
+.gx2 .tscroll table{margin:0}
+.gx2 ol{list-style:none;padding:0;margin:.5em 0 .8em;counter-reset:n;overflow:hidden}
+.gx2 ol li{counter-increment:n;position:relative;padding:.32em 0 .32em 2.35em;margin:0;line-height:1.5}
+.gx2 ol li::before{content:counter(n);position:absolute;left:0;top:.36em;width:1.6em;height:1.6em;border-radius:50%;background:var(--bn);color:#fff;font-weight:900;font-size:.88em;display:grid;place-items:center}
+.gx2 ul{margin:.4em 0 .8em;overflow:hidden}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px 6px;margin:.6em 0 .95em;overflow:hidden}
+.flow span{padding:.36em .75em;border-radius:9px;background:color-mix(in srgb,var(--acc3) 13%,var(--surface));font-weight:600;font-size:.95em;line-height:1.3}
+.flow span:last-child{background:var(--bn);color:#fff}
+.flow span:last-child .bn,.flow span:last-child .kw{color:#fff}
+.flow i{font-style:normal;font-weight:900;color:var(--orange2)}
+.tipc{background:var(--tp);border:1px solid var(--tb);color:var(--tt);border-radius:16px;padding:13px 16px 15px;font-size:1rem;line-height:1.45}
+.tipc .ah2{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:800;color:#a06100;margin-bottom:7px}
+.tipc .ah2 svg{width:17px;height:17px}
+.tipc .big{font-size:1.36rem;font-weight:900;line-height:1.32;margin-bottom:.5em;letter-spacing:-.005em}
+.tipc .big span{background:linear-gradient(transparent 58%,var(--mk) 58%,var(--mk) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em}
+.tipc p{margin:.5em 0 0}
+.tipc .bn,.tipc .kw{color:var(--tt);font-weight:900;background:none}
+.tipc .tk{display:flex;gap:10px;align-items:center;padding:4px 0}
+.tipc .tl{flex:none;min-width:1.9em;height:1.9em;padding:0 .4em;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900}
+.tipc .tw{display:block;padding:6px 0;border-top:1px solid var(--tb)}
+.tipc .tw b{display:block;font-weight:900}
+.tipc .big+.tw{border-top:0;padding-top:0}
+@container (max-width:460px){.c4 .gx2 table,.c5 .gx2 table,.c4>.gx2 table{font-size:.84rem}.c4>.gx2 th,.c4>.gx2 td,.c5>.gx2 th,.c5>.gx2 td{padding:.45em .42em}.c4>.gx2 td.nw{padding-right:.42em}}
+.tipc.tside{display:none}.tipc.below{margin-top:14px}
+@container (min-width:600px){.cmx.c2>.tipc.tside,.c2>.tipc.tside{display:block;float:right;width:min(41%,290px);margin:0 0 14px 22px}.c2>.tipc.below{display:none}}
+@container (min-width:700px){.c3>.tipc.tside{display:block;float:right;width:min(35%,290px);margin:0 0 14px 22px}.c3>.tipc.below{display:none}}
+@container (min-width:860px){.c4>.tipc.tside,.c5>.tipc.tside{display:block;float:right;width:280px;margin:0 0 14px 22px}.c4>.tipc.below,.c5>.tipc.below{display:none}}
+:root[data-theme="dark"] .cmx{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}
+:root[data-theme="dark"] .tipc .ah2{color:#ffc861}
+:root[data-theme="dark"] .gx2 ol li::before,:root[data-theme="dark"] .flow span:last-child{color:#12142e}
+:root[data-theme="dark"] .flow span:last-child .bn{color:#12142e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmx{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}
+ :root:not([data-theme="light"]) .tipc .ah2{color:#ffc861}
+ :root:not([data-theme="light"]) .gx2 ol li::before,:root:not([data-theme="light"]) .flow span:last-child,:root:not([data-theme="light"]) .flow span:last-child .bn{color:#12142e}}
+.kleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.kleg span{display:flex;align-items:center;gap:7px}
+.kleg b{width:1.65em;height:1.65em;border-radius:50%;display:grid;place-items:center;background:#b26800;color:#fff;font-size:.82rem}
+.kleg b.g{background:#16803c}
+
 /* lacunes */
 .sbar{display:flex;height:9px;border-radius:7px;overflow:hidden;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
 .sbar i{display:block;height:100%}
@@ -1363,7 +1410,7 @@ const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:436,nex:8,ntip:185,ncard:0},
  {id:'endo',y:5,kc:'endo',name:'Endocrinologie',sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:82,ncard:0},
- {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:237,nex:4,ntip:44,ncard:0},
+ {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:237,nex:4,ntip:237,ncard:0},
  {id:'pharma',y:3,kc:'pharma',name:'Pharmacologie',book:'Pharmaco en bolus',sub:'Pharmacologie générale et SNA · 3e année',nq:130,nex:2,ntip:129,ncard:0},
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
  {id:'immuno',y:3,kc:'immuno',name:'Immunologie',book:'Immuno en poche',sub:'Immunologie clinique · 3e année',nq:130,nex:4,ntip:85,ncard:0},
@@ -1387,7 +1434,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261221234500';   // version du build (remplacée à la compilation)
+const BUILDV='20261222081500';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1549,7 +1596,7 @@ function openEditor(q){
      <div class="qe-hint">**gras** · un tableau s'écrit avec des | comme dans les autres questions · chaque retour à la ligne est gardé</div>
      <div class="qe-l">Images de l'explication</div>${imgRow('gimg')}
      <label class="qe-l" for="qe-tip">Astuce</label>
-     <textarea id="qe-tip" rows="3">${esc(E.tip)}</textarea>
+     <textarea id="qe-tip" rows="6">${esc(E.tip)}</textarea><p class="muted" style="font-size:.8rem;margin:4px 0 8px">Carte à droite : 1re ligne <b>!Titre</b>, puis une ligne par idée, par exemple <b>R = Repos</b>. Dans le commentaire : <b># Titre</b>, <b>1. étape</b>, <b>=> cause → effet</b>.</p>
      <div class="qe-l">Images de l'astuce</div>${imgRow('timg')}
      <div class="qe-msg" id="qe-msg" role="status"></div>
     </div>
@@ -1661,7 +1708,7 @@ const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="kw">$1</span>').replace(/\*\*(.+?)\*\*/g,'<span class="bn">$1</span>');
 const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
-const isRF=q=>/fausse/i.test(q.fmt||'')||/\((C?RF)\)|\bRF\b|inexacte|est fausse|r[ée]ponses? fausses?|sauf|n.appartient pas|ne constitue pas|n.est pas|moins spécifique|moins directement|n.oriente pas/i.test(q.stem);
+const isRF=q=>q.rf===0?false:/fausse/i.test(q.fmt||'')||/\((C?RF)\)|\bRF\b|inexacte|est fausse|r[ée]ponses? fausses?|sauf|n.appartient pas|ne constitue pas|n.est pas|moins spécifique|moins directement|n.oriente pas/i.test(q.stem);
 const S={caseQ:{}, caseAuto:LS.get('mt_caseauto',true), view:'home', theme:LS.get('mt_theme',null), sound:LS.get('mt_sound',true), by:LS.get('mt_by2','cours'), fcs:LS.get('mt_fcs',[]), fy:LS.get('mt_fy',''), fe:LS.get('mt_fe2','2026c'), ft:LS.get('mt_ft','all'),
   mode:LS.get('mt_mode','rev'), dur:LS.get('mt_dur',0), order:LS.get('mt_order2','annee'), eorder:LS.get('mt_eorder','exam'), hist:LS.get('mt_hist',{}), fav:new Set(LS.get('mt_fav',[])), notes:LS.get('mt_notes',{}),
   drop:null, dq:'', zoom:null, sess:LS.get('mt_last',null), open:new Set(), hideT:new Set(), shownote:false, hl:LS.get('mt_hl',{}), noside:LS.get('mt_noside',false), sbOpen:false, sbMini:LS.get('mt_sbmini',false), pen:null, hlbar:false, hlc:LS.get('mt_hlc','#ffe066'), flk:LS.get('mt_flk',{}), fdeck:LS.get('mt_fdeck','exam'), fdir:LS.get('mt_fdir','num'), fl:null};
@@ -2504,9 +2551,21 @@ const fsOK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function toggleFS(){ try{ if(isFS()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else { const e=document.documentElement; (e.requestFullscreen||e.webkitRequestFullscreen).call(e); } }catch(e){ toast('Plein écran indisponible ici'); } }
 document.addEventListener('fullscreenchange',()=>render(true)); document.addEventListener('webkitfullscreenchange',()=>render(true));
+/* astuce « carte » : 1re ligne « !Titre », puis « X = sens » (pastilles) ou texte libre. Placée à droite quand il y a la place. */
+function tipCard(q){
+  const L=String(q.tip).slice(1).split('\n').map(x=>x.trim()).filter(Boolean);
+  const RK=/^([^=]{1,64}?)\s=\s(.+)$/, short=L.slice(1).every(l=>{ const m=l.match(RK); return !m||m[1].replace(/\*\*/g,'').length<=4; });
+  const rows=L.slice(1).map(l=>{ const m=l.match(/^([^=]{1,64}?)\s=\s(.+)$/); if(!m) return `<p>${rich(m?m[2]:l)}</p>`;
+    const k=m[1].replace(/\*\*/g,''); return short?`<div class="tk"><b class="tl">${esc(k)}</b><span>${rich(m[2])}</span></div>`:`<div class="tk tw"><b>${esc(k)}</b><span>${rich(m[2])}</span></div>`; }).join('');
+  return `<div class="ah2">§bulb§ Astuce</div><div class="big"><span>${rich(L[0]||'')}</span></div>${rows}${pimgs(q.timg,q.id,'timg')}`;
+}
+const tipNew=q=>/^!/.test(String(q.tip||''));
+const noteCols=g=>Math.max(2,...String(g||'').split('\n').filter(l=>/^\|.*\|$/.test(l.trim())).map(l=>l.trim().slice(1,-1).split('|').length));
 function noteHTML(g){
   const L=String(g||'').split('\n').map(x=>x.trim()).filter(Boolean); const blocks=[];
   for(const l of L){ let m, t;
+    if((m=l.match(/^#\s+(.+)$/))){ blocks.push({t:'h',items:[m[1]]}); continue; }
+    if((m=l.match(/^=>\s*(.+)$/))){ blocks.push({t:'fl',items:m[1].split(/\s+→\s+/)}); continue; }
     if(/^\|.*\|$/.test(l)){ t='tr'; m=l.slice(1,-1).split('|').map(x=>x.trim()); if(m.every(x=>/^:?-+:?$/.test(x))) continue; }
     else if((m=l.match(/^[•\-–]\s*(.*)$/))){ t='ul'; m=m[1]; }
     else if((m=l.match(/^\d+[.)]\s*(.*)$/))){ t='ol'; m=m[1]; }
@@ -2515,6 +2574,8 @@ function noteHTML(g){
   const pair=x=>{ const c=String(x).replace(/[;.]\s*$/,''); let m=c.match(/^(.{1,48}?)\s+→\s+(.+)$/); if(m&&!/→/.test(m[2])) return [m[1],m[2]]; m=c.match(/^(.{1,40}?)\s+:\s+(.+)$/); if(m) return [m[1],m[2]]; return null; };
   return blocks.map(b=>{
     if(b.t==='p') return `<p>${rich(b.items[0])}</p>`;
+    if(b.t==='h') return `<h4 class="gh">${rich(b.items[0])}</h4>`;
+    if(b.t==='fl') return `<div class="flow">${b.items.map(x=>`<span>${rich(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`;
     if(b.t==='tr') return `<div class="tscroll"><table><tr>${b.items[0].map(c=>`<th>${rich(c)}</th>`).join('')}</tr>${b.items.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
     if(b.t==='ul'&&b.items.length>=3){ const P=b.items.map(pair); if(P.every(Boolean)) return `<div class="tscroll"><table>${P.map(([a,c])=>`<tr><td class="${String(a).replace(/\*\*|\[\[|\]\]/g,'').length<=34?'nw':''}">${rich(a)}</td><td>${rich(c)}</td></tr>`).join('')}</table></div>`; }
     return `<${b.t}>${b.items.map(x=>`<li>${rich(x)}</li>`).join('')}</${b.t}>`;
@@ -2651,13 +2712,14 @@ function vQuiz(){
   if(S.shownote) h+=`<div class="notes"><textarea id="notearea" placeholder="Ma note sur cette question…">${esc(S.notes[q.id]||'')}</textarea></div>`;
   h+=`</div>`;
   if(done){
-    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}<div class="gx">${noteHTML(q.g)}</div>${pimgs(q.gimg,q.id,'gimg')}${q.tip||(q.timg||[]).length?`<div class="astuce"><b class="ah">§bulb§ Astuce</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
+    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}${tipNew(q)?`<div class="cmx c${Math.min(5,noteCols(q.g))}"><aside class="tipc tside">${tipCard(q)}</aside><div class="gx gx2">${noteHTML(q.g)}</div><aside class="tipc below">${tipCard(q)}</aside></div>`:`<div class="gx">${noteHTML(q.g)}</div>`}${pimgs(q.gimg,q.id,'gimg')}${!tipNew(q)&&(q.tip||(q.timg||[]).length)?`<div class="astuce"><b class="ah">§bulb§ Astuce</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
     if(q.cs) h+=`<div class="csum"><b class="h">§pdf§ Résumé du cas clinique</b>${rich(q.cs)}</div>`;
     if((q.o||[]).length) h+=`<div class="cap"><div class="lbl" style="margin-top:12px">§bookopen§ Cours officiel · ${authQ(q)}${CN[q.c]?' · '+esc(CN[q.c]):''} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(q.o.map(x=>'p. '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${q.o.map(([src,pg])=>`<img loading="lazy" src="${oimg(src)}" data-a="zoom" data-v="url:${src}" alt="Cours officiel, page ${pg}">`).join('')}</div>`;
     if((q.k||[]).length){ const kb=q.k.filter(x=>!x[2]), ksl=q.k.filter(x=>x[2]);
       const ci=([src,pg,cs])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="${cs?esc(cs)+', diapo '+pg:'Livre en poche, page '+pg}">`;
       h+=`<div class="cap">`;
       if(kb.length) h+=`<div class="lbl" style="margin-top:12px">§book§ Rappel du livre « ${esc((MOD[CUR]||{}).book||'Livre en poche')} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${kb.map(x=>'p. '+x[1]).join(', ')} · toucher pour agrandir</span></div>${kb.map(ci).join('')}`;
+      if(q.km) h+=`<div class="kleg"><span><b class="g">A</b> justifie la réponse</span><span><b>B</b> explique une autre proposition</span></div>`;
       if(ksl.length) [...new Set(ksl.map(x=>x[2]))].forEach(lb=>{ const g=ksl.filter(x=>x[2]===lb); h+=`<div class="lbl" style="margin-top:12px">§book§ ${esc(lb)} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(g.map(x=>'diapo '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${g.map(ci).join('')}`; });
       h+=`</div>`; }
     if((q.v||[]).length) h+=`<div class="cap">${[...new Set(q.v.map(x=>x[1]))].map(t=>`<div class="lbl" style="margin-top:12px">§play§ Vidéo de révision « ${esc(t)} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· toucher pour agrandir</span></div>${q.v.filter(x=>x[1]===t).map(([src])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="Capture de la vidéo ${esc(t)}">`).join('')}`).join('')}</div>`;
