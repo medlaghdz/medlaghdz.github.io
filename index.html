@@ -743,7 +743,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 /* mots-clés des justifications : rouge foncé si fausse, couleur du thème si juste */
 .why .bn,.why .kw,.opt.ok .why .bn,.opt.ko .why .bn,.opt.ok .why .kw,.opt.ko .why .kw{font-weight:800}
 :root .why.F .bn,:root .why.F .kw,:root .opt.ok .why.F .bn,:root .opt.ko .why.F .bn,:root .opt.ok .why.F .kw,:root .opt.ko .why.F .kw{color:#a3121f}
-:root .why.T .bn,:root .why.T .kw,:root .opt.ok .why.T .bn,:root .opt.ko .why.T .bn,:root .opt.ok .why.T .kw,:root .opt.ko .why.T .kw{color:#2d2a78}
+:root .why.T .bn,:root .why.T .kw,:root .opt.ok .why.T .bn,:root .opt.ko .why.T .bn,:root .opt.ok .why.T .kw,:root .opt.ko .why.T .kw{color:var(--navy2)}
 :root[data-theme="dark"] .opt:not(.ok):not(.ko) .why.F .bn,:root[data-theme="dark"] .opt:not(.ok):not(.ko) .why.F .kw{color:#ff7b7b}
 :root[data-theme="dark"] .opt:not(.ok):not(.ko) .why.T .bn,:root[data-theme="dark"] .opt:not(.ok):not(.ko) .why.T .kw{color:#a9a5ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .opt:not(.ok):not(.ko) .why.F .bn,:root:not([data-theme="light"]) .opt:not(.ok):not(.ko) .why.F .kw{color:#ff7b7b}
@@ -1437,7 +1437,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222140000';   // version du build (remplacée à la compilation)
+const BUILDV='20261222133054';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
