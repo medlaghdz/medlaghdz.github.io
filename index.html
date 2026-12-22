@@ -1534,7 +1534,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222175000';   // version du build (remplacée à la compilation)
+const BUILDV='20261222175100';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2819,9 +2819,16 @@ function vSearch(){ loadCourses(); return `${header()}<div class="wrap"><div cla
 const fsOK=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 function toggleFS(){ try{ if(isFS()) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else { const e=document.documentElement; (e.requestFullscreen||e.webkitRequestFullscreen).call(e); } }catch(e){ toast('Plein écran indisponible ici'); } }
-/* plein écran par défaut : le navigateur exige un geste, on l'active donc au premier toucher ; quitter le mode est mémorisé */
-let FSTRY=false; addEventListener('click',e=>{ if(FSTRY||!e.isTrusted||AU.state!=='in'||!fsOK()||isFS()||LS.get('mt_fs',1)===0||S.view!=='quiz'||e.target.closest('[data-a="fs"],input,textarea,select,a[href]')) return; FSTRY=true;
-  const d=document.documentElement; try{ const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d); p&&p.catch&&p.catch(()=>{}); }catch(x){} });
+/* Plein écran par défaut : le navigateur exige un geste (clic ou touche du clavier), n'importe où dans la plateforme. On réessaie tant que ça n'a pas réussi ;
+   si l'étudiant en sort (bouton ou Échap), on n'insiste plus jusqu'à sa prochaine visite. */
+let FSOFF=false; try{ FSOFF=sessionStorage.getItem('ml_fsoff')==='1'; }catch(e){}
+const fsLeave=()=>{ FSOFF=true; try{ sessionStorage.setItem('ml_fsoff','1'); }catch(e){} };
+const fsAuto=e=>{ if(FSOFF||!e.isTrusted||AU.state!=='in'||!fsOK()||isFS()||SHOPV.has(S.view)) return;
+  if(e.type==='keydown'&&(e.ctrlKey||e.altKey||e.metaKey||/^(Escape|Tab|Shift|Control|Alt|Meta|CapsLock|F\d+)$/.test(e.key))) return;
+  if(e.target.closest&&e.target.closest('[data-a="fs"],input,textarea,select,label,a[href]')) return;
+  setTimeout(()=>{ if(isFS()) return; const d=document.documentElement; try{ const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d); p&&p.catch&&p.catch(()=>{}); }catch(x){} },0); };
+addEventListener('click',fsAuto,true); addEventListener('keydown',fsAuto,true);
+for(const n of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(n,()=>{ if(!isFS()) fsLeave(); });
 document.addEventListener('fullscreenchange',()=>render(true)); document.addEventListener('webkitfullscreenchange',()=>render(true));
 /* astuce « carte » : 1re ligne « !Titre », puis « X = sens » (pastilles) ou texte libre. Placée à droite quand il y a la place. */
 /* capture déjà gardée dans Mes notes ? (clé de la note) + bouton discret au-dessus de chaque capture */
@@ -3510,7 +3517,7 @@ function act(a,v,el,ev){
     case 'sb': { const desk=matchMedia('(min-width:1000px)').matches&&S.view!=='quiz'; if(desk){ S.sbMini=!S.sbMini; LS.set('mt_sbmini',S.sbMini); } else S.sbOpen=!S.sbOpen; render(true); return; }
     case 'sbclose': S.sbOpen=false; render(true); return;
     case 'save': S.sbOpen=false; saveProgress(); return;
-    case 'fs': LS.set('mt_fs',isFS()?0:1); FSTRY=true; toggleFS(); return;
+    case 'fs': toggleFS(); return;
     case 'sidetg': S.noside=!S.noside; LS.set('mt_nums_haut',S.noside); render(true); return;
     case 'acc': S.acc=v; LS.set('mt_acc',v); if(v) document.documentElement.dataset.acc=v; else delete document.documentElement.dataset.acc; render(true); return;
     case 'gtab': S.gtab=v; refreshSearch(); return;
