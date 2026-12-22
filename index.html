@@ -770,12 +770,6 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ntip{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}}
 :root .go.golaunch:not([disabled]){background:#f59e0b!important;color:#17130a!important;box-shadow:0 6px 16px rgba(245,158,11,.35)}
 /* compte à rebours de l'accueil */
-.cdhm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.cdhl b{display:block;font-size:1.05rem;font-weight:900}.cdhl span{color:var(--muted);font-size:.86rem}
-.cdhm .cd{display:flex;gap:6px;margin:0;flex:0 1 auto}
-.cdhm .cdb{min-width:58px;padding:7px 6px;border-radius:10px;border:0;box-shadow:none;background:var(--navy);color:#fff;text-align:center}
-.cdhm .cdb b{font-size:1.45rem}.cdhm .cdb span{color:#fff;opacity:.8;font-size:.66rem}
-@media(max-width:480px){.cdhm .cd{flex:1 1 100%}.cdhm .cdb{flex:1;min-width:0}}
 
 /* lacunes */
 .sbar{display:flex;height:9px;border-radius:7px;overflow:hidden;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1201,6 +1195,9 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .mst{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;text-align:center}
 .mst b{display:block;font-family:Roboto,system-ui,sans-serif;font-weight:900;font-size:clamp(1.55rem,6.6vw,2.4rem);line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
 .mst span{color:var(--muted);font-size:.74rem}
+.hero2 .mst.mcd{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;justify-content:stretch;margin:0}
+.mcd .cdb{min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit}
+.mcd .cdb b{font-size:clamp(2rem,9vw,3rem)}.mcd .cdb span{color:var(--muted);font-size:.8rem}
 .cdt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .cdpill{flex:none;font-size:.78rem;font-weight:700;background:var(--orange);color:#3a2400;padding:.3em .8em;border-radius:20px}
 .cd.cdx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
@@ -1498,7 +1495,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222160700';   // version du build (remplacée à la compilation)
+const BUILDV='20261222160800';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2040,10 +2037,11 @@ function heroHTML(){
   const m=MOD[CUR]||{}, caps=new Set(); let tips=0;
   Q.forEach(q=>{ ['o','k','v'].forEach(f=>(q[f]||[]).forEach(x=>caps.add(Array.isArray(x)?x[0]:x))); (q.gimg||[]).forEach(x=>caps.add(x)); (q.timg||[]).forEach(x=>caps.add(x)); if(q.tip&&String(q.tip).trim()) tips++; });
   const D=[['Cours',COURSES.length],['Examens',REALEX.length],['Questions',Q.length],['Captures',caps.size],['Astuces',tips]];
-  const anim=!MSTAT_DONE[CUR]; if(anim){ MSTAT_DONE[CUR]=1; setTimeout(animModStats,60); }
+  const cd=EXAM_TS[CUR]>Date.now();   /* examen à venir : le compte à rebours remplace les nombres */
+  const anim=!cd&&!MSTAT_DONE[CUR]; if(anim){ MSTAT_DONE[CUR]=1; setTimeout(animModStats,60); }
   return `<div class="card hero2 hero1">
-   <div class="h2a"><div class="cdt"><p class="sec" style="margin:0">§book§ Module de ${esc((m.name||'').replace(/^./,c=>c.toLowerCase()))}</p><span class="cdpill">${esc([(m.sub||'').length<=22?m.sub:'',YEAR?ord(YEAR)+' année':''].filter(Boolean).join(' · '))}</span></div>
-   <div class="mst">${D.map(([l,v])=>`<div><b class="${anim?'msn':''}" data-v="${v}">${anim?0:v}</b><span>${l}</span></div>`).join('')}</div>${cdHome()}</div></div>`;
+   <div class="h2a"><div class="cdt"><p class="sec" style="margin:0">§book§ Module de ${esc((m.name||'').replace(/^./,c=>c.toLowerCase()))}</p><span class="cdpill">${cd?'Examen le '+esc(new Date(EXAM_TS[CUR]).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'Africa/Algiers'})):esc([(m.sub||'').length<=22?m.sub:'',YEAR?ord(YEAR)+' année':''].filter(Boolean).join(' · '))}</span></div>
+   ${cd?`<div class="mst mcd cd live">${cdHTML()}</div>`:`<div class="mst">${D.map(([l,v])=>`<div><b class="${anim?'msn':''}" data-v="${v}">${anim?0:v}</b><span>${l}</span></div>`).join('')}</div>`}</div></div>`;
 }
 const MSTAT_DONE={};
 function animModStats(){ const els=[...document.querySelectorAll('.msn')]; if(!els.length) return;
@@ -2278,8 +2276,6 @@ function cdHTML(){ const s=Math.floor(Math.max(0,(EXAM_TS[CUR]||EXAM_T)-Date.now
   const b=(v,l)=>`<div class="cdb"><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`;
   return b(d,'jours')+b(h,'heures')+b(m,'minutes')+b(x,'secondes'); }
 function tickCD(){ document.querySelectorAll('.cd.live').forEach(el=>{ el.innerHTML=cdHTML(); }); }
-/* compte à rebours de l'accueil : modules dont la date d'examen est connue et à venir */
-const cdHome=()=>EXAM_TS[CUR]>Date.now()?`<div class="cdhm"><div class="cdhl"><b>Examen dans</b><span>${esc(new Date(EXAM_TS[CUR]).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Algiers'}))}</span></div><div class="cd live">${cdHTML()}</div></div>`:'';
 function evoCard(){ const D=dayStats(14), pcs=D.map(d=>d.n?Math.round(d.ok/d.n*100):null);
   return `<div class="card" style="margin-top:16px"><p class="sec">§flame§ Mon évolution</p>
    <div class="cdwrap"><p class="cdlab">Examen dans</p><div class="cd live">${cdHTML()}</div></div>
