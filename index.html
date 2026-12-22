@@ -761,7 +761,12 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 /* légende des captures : très discrète */
 .kleg{gap:4px 10px;margin-top:6px;font-size:.6rem;opacity:.6;justify-content:flex-end}
 .kleg span{gap:4px}.kleg b{width:1.45em;height:1.45em;font-size:.58rem}
-.cadd{display:flex;justify-content:flex-end;margin:4px 0 -4px;color:var(--muted)}.cadd .tadd{padding:.3em .1em}
+/* bouton d'ajout posé dans le coin de la capture ou du tableau : il ne prend aucune hauteur */
+.cadd{position:relative;z-index:1;height:0;margin:0}
+.cadd .tadd{position:absolute;top:14px;right:8px;margin:0;padding:0 11px;min-height:30px;border-radius:99px;background:rgba(24,22,66,.86);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35);font-size:.74rem;text-decoration:none;opacity:1}
+.cadd .tadd:hover{background:#181642}.cadd .tadd.on{background:#16703a;color:#fff}
+.cadd .sm{display:none}
+@media(max-width:700px){.cadd .lg{display:none}.cadd .sm{display:inline}}
 /* mots-clés des justifications : rouge foncé si fausse, couleur du thème si juste */
 .why .bn,.why .kw,.opt.ok .why .bn,.opt.ko .why .bn,.opt.ok .why .kw,.opt.ko .why .kw{font-weight:800}
 :root .why.F .bn,:root .why.F .kw,:root .opt.ok .why.F .bn,:root .opt.ko .why.F .bn,:root .opt.ok .why.F .kw,:root .opt.ko .why.F .kw{color:#a3121f}
@@ -780,7 +785,11 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .ntips{columns:310px;column-gap:14px}
 .ntip{break-inside:avoid;margin-bottom:14px;--tp:#fff4dc;--tb:#ecd3a0;--tt:#3a2a08;--mk:#ffd24a}
 .ntab .gh{margin:0 0 8px}.ntab .ntf{display:flex;justify-content:space-between;padding:6px 2px 0}.ntab .lnk{width:auto;margin:0;padding:.3em 0;font-size:.82rem}
-.gx .cadd{margin:8px 0 2px}.gx .cadd+.tscroll{margin-top:0}
+.tabw{display:flow-root;position:relative}
+.gx .cadd .tadd{top:calc(.3em + 7px);right:7px;min-height:26px;padding:0 10px}
+.gx .cadd+.tscroll{margin-top:.3em}
+.gx .cadd+.tscroll tr:first-child>:last-child{padding-right:9.4em}
+@media(max-width:700px){.gx .cadd .tadd{top:calc(.3em + 4px);right:5px;min-width:24px;min-height:24px;padding:0}.gx .cadd .tadd::after{content:"";position:absolute;inset:-9px}.gx .cadd+.tscroll tr:first-child>:last-child{padding-right:36px}}
 .ntip .ntf{display:flex;justify-content:space-between;padding:4px 6px 0}.ntip .lnk{width:auto;margin:0;padding:.3em 0;font-size:.82rem}
 :root[data-theme="dark"] .ntip{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ntip{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}}
@@ -1524,7 +1533,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222172100';   // version du build (remplacée à la compilation)
+const BUILDV='20261222173000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2238,7 +2247,7 @@ function vNotes(){
    <div class="card"><p class="sec">§note§ Mes notes</p>
      <div class="seg nseg"><button class="${TB==='n'?'on':''}" data-a="ntab" data-v="n">Mes notes (${NE.length})</button><button class="${TB==='a'?'on':''}" data-a="ntab" data-v="a">Mes astuces (${AE.length})</button><button class="${TB==='t'?'on':''}" data-a="ntab" data-v="t">Mes tableaux (${BE.length})</button></div>
      ${E.length?`<label class="lbl" for="nfc" style="display:block;margin:6px 0 4px">Trier par cours</label><select id="nfc" class="nfsel">${opts.map(([v,n])=>`<option value="${v}" ${F===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
-     <p class="muted" style="margin:10px 0 0">${TB==='t'?(E.length?'Vos tableaux, classés par cours.':'Aucun tableau pour l\'instant : dans une correction, touchez « + Ajouter à mes tableaux » au-dessus d\'un tableau.'):TB==='a'?(E.length?'Vos astuces, classées par cours : relisez-les avant l\'examen.':'Aucune astuce pour l\'instant : dans une correction, touchez « + Ajouter à mes astuces » en haut de la carte jaune.'):E.length?'« + Une note » ajoute une note libre. Dans une explication, « + Ajouter à mes notes » au-dessus d\'une capture la garde ici.':'Aucune note pour l\'instant. « + Une note » ajoute une note libre ; pendant un QCM, le crayon note la question et une capture du cours s\'ajoute avec « + Ajouter à mes notes ».'}</p></div>
+     <p class="muted" style="margin:10px 0 0">${TB==='t'?(E.length?'Vos tableaux, classés par cours.':'Aucun tableau pour l\'instant : dans une correction, touchez « + » en haut à droite d\'un tableau.'):TB==='a'?(E.length?'Vos astuces, classées par cours : relisez-les avant l\'examen.':'Aucune astuce pour l\'instant : dans une correction, touchez « + Ajouter à mes astuces » en haut de la carte jaune.'):E.length?'« + Une note » ajoute une note libre. Dans une explication, « + Ajouter à mes notes », en haut à droite d\'une capture, la garde ici.':'Aucune note pour l\'instant. « + Une note » ajoute une note libre ; pendant un QCM, le crayon note la question et une capture du cours s\'ajoute avec « + Ajouter à mes notes ».'}</p></div>
    ${groups}</div>`;
 }
 function vStats(){
@@ -2816,7 +2825,7 @@ document.addEventListener('fullscreenchange',()=>render(true)); document.addEven
 /* astuce « carte » : 1re ligne « !Titre », puis « X = sens » (pastilles) ou texte libre. Placée à droite quand il y a la place. */
 /* capture déjà gardée dans Mes notes ? (clé de la note) + bouton discret au-dessus de chaque capture */
 const capNote=(qid,src)=>Object.keys(S.notes).find(k=>{ if(!k.startsWith('cap:')) return false; try{ const x=JSON.parse(S.notes[k]); return x.s===src&&x.q===qid; }catch(e){ return false; } });
-const capBtn=(q,src)=>{ const on=!!capNote(q.id,src); return `<div class="cadd"><button class="tadd${on?' on':''}" data-a="zn" data-v="${esc(src)}" aria-pressed="${on}">${on?'✓ Dans mes notes':'+ Ajouter à mes notes'}</button></div>`; };
+const capBtn=(q,src)=>{ const on=!!capNote(q.id,src); return `<div class="cadd"><button class="tadd${on?' on':''}" data-a="zn" data-v="${esc(src)}" aria-pressed="${on}" aria-label="${on?'Retirer de mes notes':'Ajouter à mes notes'}"><span class="lg">${on?'✓ Dans mes notes':'+ Ajouter à mes notes'}</span><span class="sm">${on?'✓ Notes':'+ Notes'}</span></button></div>`; };
 const tipBtn=q=>{ const on=!!S.notes['tip:'+q.id]; return `<button class="tadd${on?' on':''}" data-a="tipadd" data-v="${esc(q.id)}" aria-pressed="${on}">${on?'✓ Dans mes astuces':'+ Ajouter à mes astuces'}</button>`; };
 function tipCard(q,nb){
   const L=String(q.tip).slice(1).split('\n').map(x=>x.trim()).filter(Boolean);
@@ -2831,7 +2840,7 @@ const noteCols=g=>Math.max(2,...String(g||'').split('\n').filter(l=>/^\|.*\|$/.t
 /* qid : bouton « Ajouter à mes tableaux » au-dessus de chaque tableau ; only : ne rend que le tableau n° only (partie Mes tableaux) */
 function noteHTML(g,qid,only){
   let tn=0; const tw=x=>{ const n=tn++; if(only!=null) return n===only?x:''; if(!qid) return x; const on=!!S.notes['tab:'+n+':'+qid];
-    return `<div class="cadd"><button class="tadd${on?' on':''}" data-a="tabadd" data-v="${n}:${esc(qid)}" aria-pressed="${on}">${on?'✓ Dans mes tableaux':'+ Ajouter à mes tableaux'}</button></div>${x}`; };
+    return `<div class="tabw"><div class="cadd"><button class="tadd${on?' on':''}" data-a="tabadd" data-v="${n}:${esc(qid)}" aria-pressed="${on}" title="${on?'Retirer de mes tableaux':'Ajouter à mes tableaux'}" aria-label="${on?'Retirer de mes tableaux':'Ajouter à mes tableaux'}"><span class="lg">${on?'✓ Mes tableaux':'+ Mes tableaux'}</span><span class="sm">${on?'✓':'+'}</span></button></div>${x}</div>`; };
   const L=String(g||'').split('\n').map(x=>x.trim()).filter(Boolean); const blocks=[];
   for(const l of L){ let m, t;
     if((m=l.match(/^#\s+(.+)$/))){ blocks.push({t:'h',items:[m[1]]}); continue; }
