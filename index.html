@@ -689,6 +689,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .gx2 p{line-height:1.62;margin:0 0 .6em}
 .gx2 .tscroll{margin:.55em 0 .85em}
 .gx2 .tscroll table{margin:0}
+@media(max-width:520px){.gx2 .tscroll th,.gx2 .tscroll td{padding:7px 7px;font-size:.84rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;white-space:normal}}
 .gx2 ol{list-style:none;padding:0;margin:.5em 0 .8em;counter-reset:n;overflow:hidden}
 .gx2 ol li{counter-increment:n;position:relative;padding:.32em 0 .32em 2.35em;margin:0;line-height:1.5}
 .gx2 ol li::before{content:counter(n);position:absolute;left:0;top:.36em;width:1.6em;height:1.6em;border-radius:50%;background:var(--bn);color:#fff;font-weight:900;font-size:.88em;display:grid;place-items:center}
@@ -1405,7 +1406,7 @@ let Q=[], QI={};
 let COURSES=[], CN={}, EXAMS=[], EN={}, REALEX=[], CAPS={}, TMPC=[], LOCK=null;
 function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q]));
   COURSES=d.courses||[]; CN=Object.fromEntries(COURSES);
-  EXAMS=d.exams||[]; EN=Object.fromEntries(EXAMS); LOCK=d.lock||null; REALEX=EXAMS.filter(e=>!e[0].startsWith('blanc'));
+  EXAMS=d.exams||[]; EN=Object.fromEntries(EXAMS); Q.forEach(q=>{ if(!q.label) q.label=EN[q.exam]||''; }); LOCK=d.lock||null; REALEX=EXAMS.filter(e=>!e[0].startsWith('blanc'));
   if(CUR&&Q.length&&!MESS[CUR]) try{ const c=JSON.parse(localStorage.getItem('ml_cnt')||'{}'); c[CUR]={nq:Q.length,nex:REALEX.length}; localStorage.setItem('ml_cnt',JSON.stringify(c)); }catch(e){}
   CAPS=d.caps||{}; TMPC=d.cards||[]; BOOK=d.book||[]; SIDX=null; IMGD=null; IMGL=false;
   CTXT=[]; for(const [c,L] of Object.entries(d.ctext||{})) for(const [pg,t] of L) CTXT.push({c,pg,t,n:norm(t)}); CTXT_ERR=false; }
@@ -1439,7 +1440,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222160500';   // version du build (remplacée à la compilation)
+const BUILDV='20261222160600';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2729,13 +2730,14 @@ function vQuiz(){
   if(done){
     { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}${tipNew(q)?`<div class="cmx c${Math.min(5,noteCols(q.g))}"><aside class="tipc tside">${tipCard(q)}</aside><div class="gx gx2">${noteHTML(q.g)}</div><aside class="tipc below">${tipCard(q)}</aside></div>`:`<div class="gx">${noteHTML(q.g)}</div>`}${pimgs(q.gimg,q.id,'gimg')}${!tipNew(q)&&(q.tip||(q.timg||[]).length)?`<div class="astuce"><b class="ah">§bulb§ Astuce${q.tip?tipBtn(q):''}</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
     if(q.cs) h+=`<div class="csum"><b class="h">§pdf§ Résumé du cas clinique</b>${rich(q.cs)}</div>`;
+    if((q.o||[]).length&&q.km) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
     if((q.o||[]).length) h+=`<div class="cap"><div class="lbl" style="margin-top:12px">§bookopen§ Cours officiel · ${authQ(q)}${CN[q.c]?' · '+esc(CN[q.c]):''} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(q.o.map(x=>'p. '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${q.o.map(([src,pg])=>`<img loading="lazy" src="${oimg(src)}" data-a="zoom" data-v="url:${src}" alt="Cours officiel, page ${pg}">`).join('')}</div>`;
     if((q.k||[]).length){ const kb=q.k.filter(x=>!x[2]), ksl=q.k.filter(x=>x[2]);
       const ci=([src,pg,cs])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="${cs?esc(cs)+', diapo '+pg:'Livre en poche, page '+pg}">`;
       h+=`<div class="cap">`;
-      if(kb.length) h+=`<div class="lbl" style="margin-top:12px">§book§ Rappel du livre « ${esc((MOD[CUR]||{}).book||'Livre en poche')} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${kb.map(x=>'p. '+x[1]).join(', ')} · toucher pour agrandir</span></div>${kb.map(ci).join('')}`;
-      if(q.km) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
+      if(ksl.length&&q.km&&!(q.o||[]).length) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
       if(ksl.length) [...new Set(ksl.map(x=>x[2]))].forEach(lb=>{ const g=ksl.filter(x=>x[2]===lb); h+=`<div class="lbl" style="margin-top:12px">§book§ ${esc(lb)} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(g.map(x=>'diapo '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${g.map(ci).join('')}`; });
+      if(kb.length) h+=`<div class="lbl" style="margin-top:12px">§book§ Rappel du livre « ${esc((MOD[CUR]||{}).book||'Livre en poche')} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${kb.map(x=>'p. '+x[1]).join(', ')} · toucher pour agrandir</span></div>${kb.map(ci).join('')}`;
       h+=`</div>`; }
     if((q.v||[]).length) h+=`<div class="cap">${[...new Set(q.v.map(x=>x[1]))].map(t=>`<div class="lbl" style="margin-top:12px">§play§ Vidéo de révision « ${esc(t)} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· toucher pour agrandir</span></div>${q.v.filter(x=>x[1]===t).map(([src])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="Capture de la vidéo ${esc(t)}">`).join('')}`).join('')}</div>`;
     if((q.s||[]).length) h+=`<details class="cap poly" ${(q.o||[]).length?'':'open'}><summary class="lbl" style="margin-top:12px;cursor:pointer">§pdf§ Résumé · polycopié ${esc((MOD[CUR]||{}).sub||'')} ▾</summary>${q.s.map(k=>CAPS['s:'+k]?`<img loading="lazy" src="${cimg('s:'+k)}" data-a="zoom" data-v="s:${k}" alt="Extrait du polycopié">`:'').join('')}</details>`;
