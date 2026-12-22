@@ -1,22 +1,22 @@
 {
- "name": "MedLagh · Examens",
+ "name": "MedLagh",
  "short_name": "MedLagh",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#eef0f7",
- "theme_color": "#1d1b4f",
+ "background_color": "#040817",
+ "theme_color": "#040817",
  "lang": "fr",
  "description": "QCM des examens de la faculté de médecine de Laghouat, corrigés avec les cours officiels.",
  "icons": [
   {
-   "src": "icon-192.png",
+   "src": "icon-nuit-192.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any maskable"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-nuit-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any maskable"

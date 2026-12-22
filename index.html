@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <script>/* visiteur non connecté : page d'accueil MedLagh */
-try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]login\b/.test(location.search)) location.replace('bienvenue.html'); }catch(e){}</script>
+try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]login\b/.test(location.search)) location.replace('bienvenue.html');
+ if(localStorage.getItem('mt_auth')||localStorage.getItem('ml_go')) document.documentElement.style.background='#040817'; }catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta property="og:type" content="website"><meta property="og:site_name" content="MedLagh"><meta property="og:title" content="MedLagh – 1ère plateforme de QCM exclusive à la faculté de Laghouat"><meta property="og:description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta property="og:url" content="https://medlaghdz.github.io/"><meta property="og:image" content="https://medlaghdz.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MedLagh – 1ère plateforme de QCM exclusive à la faculté de Laghouat"><meta name="twitter:description" content="Entraînez-vous avec les QCM et examens des années passées, avec les passages du cours à réviser : gynécologie-obstétrique et STE."><meta name="twitter:image" content="https://medlaghdz.github.io/og.png">
 <meta name="theme-color" content="#161142"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
@@ -11,8 +12,8 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 @media (min-width:1024px) and (pointer:fine){html{zoom:.9}:root{--vh:calc(1vh/.9);--dvh:calc(1dvh/.9);--svh:calc(1svh/.9)}}
 
 /* ===== MedLagh · ouverture : fin du teaser (nuit étoilée, logo qui se dessine, aube sur la faculté), logo au centre ===== */
-#ml-intro{position:fixed;inset:0;z-index:2147483000;background:#040817;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;container-type:size;--w:max(130vw,105vh);--lw:min(72vw,48vh,540px)}
-#ml-intro>*{--w:max(130cqw,105cqh);--lw:min(72cqw,48cqh,540px)}
+#ml-intro{position:fixed;inset:0;z-index:2147483000;background:#040817;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;container-type:size;--w:max(130vw,105vh);--lw:min(88vw,52vh,610px)}
+#ml-intro>*{--w:max(130cqw,105cqh);--lw:min(88cqw,52cqh,610px)}
 #ml-intro .nt,#ml-intro .dw,#ml-intro .st{position:absolute;inset:0}
 #ml-intro .nt{background:linear-gradient(180deg,#00040c 0%,#04091a 35%,#0c142d 68%,#0e1733 100%)}
 #ml-intro .dw{background:linear-gradient(180deg,#151336 0%,#221c42 14%,#342555 28%,#61395c 40%,#9c5663 50%,#d8775d 59%,#f3995c 65%,#ffc974 72%,#ffd98a 100%);opacity:0}
@@ -22,23 +23,26 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 #ml-intro .fc img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ml-intro .fc .j{opacity:0}
 #ml-intro .vg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,20,0) 78%,rgba(4,6,20,.55) 100%)}
-#ml-intro .lg{position:absolute;left:50%;top:50%;width:var(--lw);aspect-ratio:895/384;transform:translate(-50%,-58%)}
+#ml-intro .lg{position:absolute;left:50%;top:50%;width:var(--lw);aspect-ratio:895/384;transform:translate(-50%,-55%)}
 #ml-intro .lg:before{content:"";position:absolute;inset:-34% -16%;background:radial-gradient(closest-side,rgba(255,196,120,.34),rgba(255,180,100,.12) 55%,rgba(255,180,100,0));opacity:0}
-#ml-intro .lg img{position:relative;width:100%;height:100%;object-fit:contain;display:block;-webkit-mask:linear-gradient(100deg,#000 0 40%,transparent 60%) 100% 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 0 40%,transparent 60%) 100% 0/260% 100% no-repeat}
-#ml-intro.go .lg img{animation:mli-draw .85s cubic-bezier(.35,.1,.25,1) .05s forwards}
+#ml-intro .lg img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+#ml-intro .w{position:absolute;inset:-2%;overflow:hidden;transform:translate3d(-101%,0,0)}
+#ml-intro .w i{position:absolute;inset:0;padding:2%;box-sizing:border-box;display:block;transform:translate3d(101%,0,0)}
+#ml-intro .dw,#ml-intro .st,#ml-intro .j,#ml-intro .mo,#ml-intro .fc,#ml-intro .w,#ml-intro .w i{will-change:transform,opacity;backface-visibility:hidden}
+#ml-intro.go .w,#ml-intro.go .w i{animation:mli-draw .9s cubic-bezier(.4,.1,.25,1) .1s forwards}
 #ml-intro.go .lg:before{animation:mli-in .5s ease-out .45s forwards,mli-glow 2.2s ease-in-out 1.6s infinite}
 #ml-intro.go .mo{animation:mli-moon 1.35s cubic-bezier(.3,.2,.4,1) forwards}
 #ml-intro.go .dw,#ml-intro.go .fc .j{animation:mli-in .85s cubic-bezier(.45,0,.35,1) .7s forwards}
 #ml-intro.go .st{animation:mli-fade .7s ease-in .75s forwards}
 #ml-intro.go .fc{animation:mli-rise 1.9s cubic-bezier(.16,1,.3,1) both}
-@keyframes mli-draw{to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes mli-draw{to{transform:none}}
 @keyframes mli-in{to{opacity:1}}
 @keyframes mli-fade{to{opacity:0}}
 @keyframes mli-glow{50%{opacity:.55}}
 @keyframes mli-moon{0%{opacity:0;transform:translate(0,12px)}18%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(68cqw,-2cqh)}}
 @keyframes mli-rise{from{transform:translateY(2.2%) scale(1.03)}}
 #ml-intro.out{pointer-events:none;animation:mli-fade .35s cubic-bezier(.4,0,.2,1) forwards}
-@media (prefers-reduced-motion:reduce){#ml-intro .dw,#ml-intro .fc .j{opacity:1}#ml-intro .st{opacity:0}#ml-intro .lg img{-webkit-mask:none;mask:none}#ml-intro.go *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#ml-intro .dw,#ml-intro .fc .j{opacity:1}#ml-intro .st{opacity:0}#ml-intro .w,#ml-intro .w i{transform:none}#ml-intro.go *{animation:none!important}}
 .qedb{float:right;font-size:.8rem;padding:.3em .8em}
 .qupd{font-size:.78rem;color:var(--good);font-weight:700;margin:-4px 0 8px}
 .qed{position:fixed;inset:0;z-index:200;background:#0b0d1fcc;display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
@@ -63,7 +67,7 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#eef0f7; --surface:#ffffff; --surface2:#f4f5fb; --ink:#161a33; --muted:#5f6584; --line:#dfe2ee;
@@ -740,14 +744,14 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .qhead{align-items:center;justify-content:space-between;margin-bottom:8px}.qhead .qtitle{margin:0}
 .pills .pill{padding:.28em .8em;font-size:.76rem;letter-spacing:.01em;text-transform:none;line-height:1.35;cursor:default;gap:5px}
 .pills.tags{gap:5px;margin-bottom:12px}
-.pills.tags .pill{flex:1 1 auto;justify-content:center;min-width:0;white-space:nowrap;border-radius:7px;padding:.2em .7em;font-weight:700}
+.pills.tags .pill{flex:1 1 auto;justify-content:center;min-width:0;white-space:nowrap;border-radius:7px;padding:.36em .7em;font-weight:700}
 .pills.tags .pill.cr{order:9;flex-basis:100%;overflow:hidden;text-overflow:ellipsis;display:block;text-align:center}
 @media(min-width:700px){.pills.tags .pill.cr{order:0;flex-basis:auto}}
-@media(max-width:420px){.pills.tags .pill{font-size:.74rem;padding:.2em .5em}}
+@media(max-width:420px){.pills.tags .pill{font-size:.74rem;padding:.36em .5em}}
 /* légende des captures : très discrète */
-.kleg{gap:4px 12px;margin-top:10px;font-size:.68rem;opacity:.75;justify-content:flex-end}
+.kleg{gap:4px 10px;margin-top:6px;font-size:.6rem;opacity:.6;justify-content:flex-end}
 .kleg span{gap:4px}.kleg b{width:1.45em;height:1.45em;font-size:.58rem}
-.kleg+.lbl{margin-top:2px!important}
+.cadd{display:flex;justify-content:flex-end;margin:4px 0 -4px;color:var(--muted)}.cadd .tadd{padding:.3em .1em}
 /* mots-clés des justifications : rouge foncé si fausse, couleur du thème si juste */
 .why .bn,.why .kw,.opt.ok .why .bn,.opt.ko .why .bn,.opt.ok .why .kw,.opt.ko .why .kw{font-weight:800}
 :root .why.F .bn,:root .why.F .kw,:root .opt.ok .why.F .bn,:root .opt.ko .why.F .bn,:root .opt.ok .why.F .kw,:root .opt.ko .why.F .kw{color:#a3121f}
@@ -765,6 +769,8 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .nseg{margin:10px 0 4px}
 .ntips{columns:310px;column-gap:14px}
 .ntip{break-inside:avoid;margin-bottom:14px;--tp:#fff4dc;--tb:#ecd3a0;--tt:#3a2a08;--mk:#ffd24a}
+.ntab .gh{margin:0 0 8px}.ntab .ntf{display:flex;justify-content:space-between;padding:6px 2px 0}.ntab .lnk{width:auto;margin:0;padding:.3em 0;font-size:.82rem}
+.gx .cadd{margin:8px 0 2px}.gx .cadd+.tscroll{margin-top:0}
 .ntip .ntf{display:flex;justify-content:space-between;padding:4px 6px 0}.ntip .lnk{width:auto;margin:0;padding:.3em 0;font-size:.82rem}
 :root[data-theme="dark"] .ntip{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ntip{--tp:#33290f;--tb:#5e4a1c;--tt:#fbeccb;--mk:#8a6400}}
@@ -1300,23 +1306,24 @@ html,body{overflow-x:clip;max-width:100%}
 </style>
 
 </head><body>
-<div id="ml-intro" role="presentation" aria-hidden="true"><div class="nt"></div><canvas class="st"></canvas><div class="mo"></div><div class="dw"></div><div class="fc"><img src="img/fac-nuit.webp" alt=""><img class="j" src="img/fac-jour.webp" alt=""></div><div class="vg"></div><div class="lg"><img src="img/logo-w2.webp" alt="" decoding="async" fetchpriority="high"></div></div>
+<div id="ml-intro" role="presentation" aria-hidden="true"><div class="nt"></div><canvas class="st"></canvas><div class="mo"></div><div class="dw"></div><div class="fc"><img src="img/fac-nuit.webp" alt=""><img class="j" src="img/fac-jour.webp" alt=""></div><div class="vg"></div><div class="lg"><div class="w"><i><img src="img/logo-w2.webp" alt="" fetchpriority="high"></i></div></div></div>
 <script>
 /* Ouverture : fin du teaser, logo au centre. Reste affichée pendant la connexion et le déchiffrement (en arrière-plan), puis s'efface dès que la page est prête. */
 (function(){
   var el=document.getElementById('ml-intro'); if(!el) return;
   var auth=false; try{ auth=!!(localStorage.getItem('mt_auth')||localStorage.getItem('ml_go')); }catch(e){}
   if(!auth){ el.remove(); return; }
-  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches, CORE=RM?200:1750, t0=0, ready=false, started=false, gone=false;
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches, CORE=RM?200:1800, t0=0, ready=false, started=false, gone=false;
   function start(){ if(started) return; started=true; t0=performance.now(); el.classList.add('go'); }
-  function done(){ if(gone) return; gone=true; el.classList.add('out'); setTimeout(function(){ el.remove(); },370); }
+  function done(){ if(gone) return; gone=true; el.classList.add('out'); document.documentElement.style.background=''; setTimeout(function(){ el.remove(); },370); }
   function maybe(){ if(ready&&started) setTimeout(done,Math.max(0,CORE-(performance.now()-t0))); }
-  var n=0, go=function(){ if(++n>=2){ start(); maybe(); } };
-  var L=el.querySelectorAll('.fc img:first-child,.lg img');          /* photo de nuit + logo : l'aube arrive ensuite */
-  L.forEach(function(i){ if(i.complete) go(); else i.onload=i.onerror=go; });
+  /* on ne lance l'animation qu'une fois les 3 images prêtes et dessinées : pas de saccade */
+  var I=[].slice.call(el.querySelectorAll('img'));
+  Promise.all(I.map(function(i){ return i.decode?i.decode().catch(function(){}):new Promise(function(r){ if(i.complete) r(); else i.onload=i.onerror=r; }); }))
+    .then(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ start(); maybe(); }); }); });
   (function(){ var c=el.querySelector('.st'),d=Math.min(2,devicePixelRatio||1),w=c.width=el.clientWidth*d,h=c.height=el.clientHeight*d,x=c.getContext('2d'),n=Math.min(170,Math.round(w*h/d/d/5200)),s=7,r=function(){ s=(s*16807)%2147483647; return s/2147483647; };
     for(var k=0;k<n;k++){ x.globalAlpha=.25+r()*.75; x.fillStyle=r()<.35?'#ffc878':'#fff'; x.beginPath(); x.arc(r()*w,r()*h*.62,(.45+r()*r()*1.25)*d,0,7); x.fill(); } })();
-  setTimeout(function(){ start(); maybe(); },450);                 /* photo lente : on démarre quand même */
+  setTimeout(function(){ start(); maybe(); },1600);                /* images lentes : on démarre quand même */
   window.__mlIntroReady=function(){                                /* appelé après le 1er rendu : on attend la vraie page */
     var k=setInterval(function(){ if(!document.querySelector('.splash,.mload')){ clearInterval(k); ready=true; maybe(); } },60); };
   setTimeout(function(){ ready=true; start(); done(); },7000);     /* filet de sécurité */
@@ -1495,7 +1502,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261222160800';   // version du build (remplacée à la compilation)
+const BUILDV='20261222160900';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2174,9 +2181,10 @@ function vNotes(){
   for(const k of Object.keys(S.notes)){
     if(QI[k]&&String(S.notes[k]).trim()) E.push({k,kind:'q',c:QI[k].c,o:Q.indexOf(QI[k])});
     else if(k.startsWith('tip:')){ const q=QI[k.slice(4)]; if(q&&q.tip) E.push({k,kind:'tip',c:q.c,o:Q.indexOf(q),q}); }
+    else if(k.startsWith('tab:')){ const m=k.match(/^tab:(\d+):(.+)$/), q=m&&QI[m[2]]; if(q){ const t=noteHTML(q.g,null,+m[1]); if(t) E.push({k,kind:'tab',c:q.c,o:Q.indexOf(q)*20+ +m[1],q,n:+m[1],t}); } }
     else if(k.startsWith('note:')) E.push({k,kind:'f',c:S.ncs[k]||'',o:-(+k.slice(5))});
     else if(k.startsWith('cap:')){ const x=capOf(k); if(x) E.push({k,kind:'cap',c:x.c||'',o:-(+k.slice(4)),x}); } }
-  const AE=E.filter(e=>e.kind==='tip'), NE=E.filter(e=>e.kind!=='tip'), TB=S.ntab||(AE.length&&!NE.length?'a':'n'); E.length=0; E.push(...(TB==='a'?AE:NE));
+  const AE=E.filter(e=>e.kind==='tip'), BE=E.filter(e=>e.kind==='tab'), NE=E.filter(e=>e.kind!=='tip'&&e.kind!=='tab'), TB=S.ntab||(NE.length?'n':AE.length?'a':BE.length?'t':'n'); E.length=0; E.push(...(TB==='a'?AE:TB==='t'?BE:NE));
   const cnt={}; E.forEach(e=>cnt[e.c]=(cnt[e.c]||0)+1);
   const F=S.nfc||''; const vis=F===''?E:E.filter(e=>F==='_'?!e.c:e.c===F);
   const fdate=ts=>{ const d=new Date(+ts); return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'}); };
@@ -2195,7 +2203,9 @@ function vNotes(){
      <button class="ncap" data-a="zoom" data-v="url:${esc(x.s)}" aria-label="Agrandir la capture"><img loading="lazy" src="${esc(src)}" alt="Capture du cours"></button>
      <div class="row" style="justify-content:flex-end;margin-top:10px;gap:8px">${x.q&&QI[x.q]?`<button class="btn navy" data-a="noteq" data-v="${x.q}">§play§ Voir le QCM</button>`:''}<button class="btn" data-a="ndel" data-v="${k}">Supprimer</button></div></div>`; };
   const tcard=e=>`<div class="ntip"><div class="tipc">${tipNew(e.q)?tipCard(e.q,1):`<div class="ah2">§bulb§ Astuce</div><div>${rich(e.q.tip)}</div>${pimgs(e.q.timg,e.q.id,'timg')}`}</div><div class="ntf"><button class="lnk" data-a="noteq" data-v="${esc(e.q.id)}">Voir le QCM</button><button class="lnk" data-a="tipadd" data-v="${esc(e.q.id)}">Retirer</button></div></div>`;
-  const one=e=>e.kind==='tip'?tcard(e):e.kind==='q'?qcard(e.k):e.kind==='f'?fcard(e.k):ccard(e.k,e.x);
+  const ttl=q=>{ const t=tipNew(q)?String(q.tip).slice(1).split('\n')[0].split(/\s+\|\s+/)[0]:''; return t||(String(q.g||'').match(/^#\s+(.+)$/m)||[])[1]||String(q.stem).replace(/\*\*/g,'').slice(0,90); };
+  const bcard=e=>`<div class="card nt ntab"><h4 class="gh">${rich(ttl(e.q).replace(/\s*[:.]\s*$/,''))} :</h4><div class="gx gx2">${e.t}</div><div class="ntf"><button class="lnk" data-a="noteq" data-v="${esc(e.q.id)}">Voir le QCM</button><button class="lnk" data-a="tabadd" data-v="${e.n}:${esc(e.q.id)}">Retirer</button></div></div>`;
+  const one=e=>e.kind==='tab'?bcard(e):e.kind==='tip'?tcard(e):e.kind==='q'?qcard(e.k):e.kind==='f'?fcard(e.k):ccard(e.k,e.x);
   const order=['poche',...COURSES.map(([id])=>id),''];
   const groups=order.filter(c=>vis.some(e=>e.c===c)).map(c=>{ const g=vis.filter(e=>e.c===c).sort((a,b)=>a.o-b.o);
      return `<h3 class="ngrp">${c==='poche'?esc((MOD[CUR]||{}).book||'Livre en poche'):c?esc(CN[c]||c):'Sans cours'} <span>${g.length}</span></h3>${TB==='a'?`<div class="ntips">${g.map(one).join('')}</div>`:g.map(one).join('')}`; }).join('');
@@ -2204,9 +2214,9 @@ function vNotes(){
   return `${header()}<div class="wrap"><div class="row back"><button class="btn" data-a="home">← Accueil</button>
    <div class="row" style="margin-left:auto;gap:8px"><button class="btn orange" data-a="nnew">+ Une note</button>${nq?`<button class="btn green" data-a="notesall">§play§ Réviser les ${nq} QCM annotés</button>`:''}</div></div>
    <div class="card"><p class="sec">§note§ Mes notes</p>
-     <div class="seg nseg"><button class="${TB==='n'?'on':''}" data-a="ntab" data-v="n">Mes notes (${NE.length})</button><button class="${TB==='a'?'on':''}" data-a="ntab" data-v="a">Mes astuces (${AE.length})</button></div>
+     <div class="seg nseg"><button class="${TB==='n'?'on':''}" data-a="ntab" data-v="n">Mes notes (${NE.length})</button><button class="${TB==='a'?'on':''}" data-a="ntab" data-v="a">Mes astuces (${AE.length})</button><button class="${TB==='t'?'on':''}" data-a="ntab" data-v="t">Mes tableaux (${BE.length})</button></div>
      ${E.length?`<label class="lbl" for="nfc" style="display:block;margin:6px 0 4px">Trier par cours</label><select id="nfc" class="nfsel">${opts.map(([v,n])=>`<option value="${v}" ${F===v?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
-     <p class="muted" style="margin:10px 0 0">${TB==='a'?(E.length?'Vos astuces, classées par cours : relisez-les avant l\'examen.':'Aucune astuce pour l\'instant : dans une correction, touchez « + Ajouter à mes astuces » en haut de la carte jaune.'):E.length?'« + Une note » ajoute une note libre. Dans une explication, ouvrez une capture du cours puis touchez « Ajouter aux notes ».':'Aucune note pour l\'instant. « + Une note » ajoute une note libre ; pendant un QCM, le crayon note la question et une capture du cours s\'ajoute avec « Ajouter aux notes ».'}</p></div>
+     <p class="muted" style="margin:10px 0 0">${TB==='t'?(E.length?'Vos tableaux, classés par cours.':'Aucun tableau pour l\'instant : dans une correction, touchez « + Ajouter à mes tableaux » au-dessus d\'un tableau.'):TB==='a'?(E.length?'Vos astuces, classées par cours : relisez-les avant l\'examen.':'Aucune astuce pour l\'instant : dans une correction, touchez « + Ajouter à mes astuces » en haut de la carte jaune.'):E.length?'« + Une note » ajoute une note libre. Dans une explication, « + Ajouter à mes notes » au-dessus d\'une capture la garde ici.':'Aucune note pour l\'instant. « + Une note » ajoute une note libre ; pendant un QCM, le crayon note la question et une capture du cours s\'ajoute avec « + Ajouter à mes notes ».'}</p></div>
    ${groups}</div>`;
 }
 function vStats(){
@@ -2728,6 +2738,9 @@ let FSTRY=false; addEventListener('click',e=>{ if(FSTRY||!e.isTrusted||AU.state!
   const d=document.documentElement; try{ const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d); p&&p.catch&&p.catch(()=>{}); }catch(x){} });
 document.addEventListener('fullscreenchange',()=>render(true)); document.addEventListener('webkitfullscreenchange',()=>render(true));
 /* astuce « carte » : 1re ligne « !Titre », puis « X = sens » (pastilles) ou texte libre. Placée à droite quand il y a la place. */
+/* capture déjà gardée dans Mes notes ? (clé de la note) + bouton discret au-dessus de chaque capture */
+const capNote=(qid,src)=>Object.keys(S.notes).find(k=>{ if(!k.startsWith('cap:')) return false; try{ const x=JSON.parse(S.notes[k]); return x.s===src&&x.q===qid; }catch(e){ return false; } });
+const capBtn=(q,src)=>{ const on=!!capNote(q.id,src); return `<div class="cadd"><button class="tadd${on?' on':''}" data-a="zn" data-v="${esc(src)}" aria-pressed="${on}">${on?'✓ Dans mes notes':'+ Ajouter à mes notes'}</button></div>`; };
 const tipBtn=q=>{ const on=!!S.notes['tip:'+q.id]; return `<button class="tadd${on?' on':''}" data-a="tipadd" data-v="${esc(q.id)}" aria-pressed="${on}">${on?'✓ Dans mes astuces':'+ Ajouter à mes astuces'}</button>`; };
 function tipCard(q,nb){
   const L=String(q.tip).slice(1).split('\n').map(x=>x.trim()).filter(Boolean);
@@ -2739,7 +2752,10 @@ function tipCard(q,nb){
 }
 const tipNew=q=>/^!/.test(String(q.tip||''));
 const noteCols=g=>Math.max(2,...String(g||'').split('\n').filter(l=>/^\|.*\|$/.test(l.trim())).map(l=>l.trim().slice(1,-1).split('|').length));
-function noteHTML(g){
+/* qid : bouton « Ajouter à mes tableaux » au-dessus de chaque tableau ; only : ne rend que le tableau n° only (partie Mes tableaux) */
+function noteHTML(g,qid,only){
+  let tn=0; const tw=x=>{ const n=tn++; if(only!=null) return n===only?x:''; if(!qid) return x; const on=!!S.notes['tab:'+n+':'+qid];
+    return `<div class="cadd"><button class="tadd${on?' on':''}" data-a="tabadd" data-v="${n}:${esc(qid)}" aria-pressed="${on}">${on?'✓ Dans mes tableaux':'+ Ajouter à mes tableaux'}</button></div>${x}`; };
   const L=String(g||'').split('\n').map(x=>x.trim()).filter(Boolean); const blocks=[];
   for(const l of L){ let m, t;
     if((m=l.match(/^#\s+(.+)$/))){ blocks.push({t:'h',items:[m[1]]}); continue; }
@@ -2751,11 +2767,12 @@ function noteHTML(g){
     const last=blocks[blocks.length-1]; if(last&&last.t===t&&t!=='p') last.items.push(m); else blocks.push({t,items:[m]}); }
   const pair=x=>{ const c=String(x).replace(/[;.]\s*$/,''); let m=c.match(/^(.{1,48}?)\s+→\s+(.+)$/); if(m&&!/→/.test(m[2])) return [m[1],m[2]]; m=c.match(/^(.{1,40}?)\s+:\s+(.+)$/); if(m) return [m[1],m[2]]; return null; };
   return blocks.map(b=>{
+    const isT=b.t==='tr'||(b.t==='ul'&&b.items.length>=3&&b.items.map(pair).every(Boolean)); if(only!=null&&!isT) return '';
     if(b.t==='p') return `<p>${rich(b.items[0])}</p>`;
     if(b.t==='h') return `<h4 class="gh">${rich(b.items[0].replace(/\s*[:.]\s*$/,''))}${/[?!…]\s*$/.test(b.items[0])?'':' :'}</h4>`;
     if(b.t==='fl') return `<div class="flow">${b.items.map(x=>`<span>${rich(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`;
-    if(b.t==='tr') return `<div class="tscroll"><table><tr>${b.items[0].map(c=>`<th>${rich(c)}</th>`).join('')}</tr>${b.items.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-    if(b.t==='ul'&&b.items.length>=3){ const P=b.items.map(pair); if(P.every(Boolean)) return `<div class="tscroll"><table>${P.map(([a,c])=>`<tr><td class="${String(a).replace(/\*\*|\[\[|\]\]/g,'').length<=34?'nw':''}">${rich(a)}</td><td>${rich(c)}</td></tr>`).join('')}</table></div>`; }
+    if(b.t==='tr') return tw(`<div class="tscroll"><table><tr>${b.items[0].map(c=>`<th>${rich(c)}</th>`).join('')}</tr>${b.items.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table></div>`);
+    if(b.t==='ul'&&b.items.length>=3){ const P=b.items.map(pair); if(P.every(Boolean)) return tw(`<div class="tscroll"><table>${P.map(([a,c])=>`<tr><td class="${String(a).replace(/\*\*|\[\[|\]\]/g,'').length<=34?'nw':''}">${rich(a)}</td><td>${rich(c)}</td></tr>`).join('')}</table></div>`); }
     return `<${b.t}>${b.items.map(x=>`<li>${rich(x)}</li>`).join('')}</${b.t}>`;
   }).join('');
 }
@@ -2889,18 +2906,17 @@ function vQuiz(){
   if(S.shownote) h+=`<div class="notes"><textarea id="notearea" placeholder="Ma note sur cette question…">${esc(S.notes[q.id]||'')}</textarea></div>`;
   h+=`</div>`;
   if(done){
-    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}${tipNew(q)?`<div class="cmx c${Math.min(5,noteCols(q.g))}"><aside class="tipc tside">${tipCard(q)}</aside><div class="gx gx2">${noteHTML(q.g)}</div><aside class="tipc below">${tipCard(q)}</aside></div>`:`<div class="gx">${noteHTML(q.g)}</div>`}${pimgs(q.gimg,q.id,'gimg')}${!tipNew(q)&&(q.tip||(q.timg||[]).length)?`<div class="astuce"><b class="ah">§bulb§ Astuce${q.tip?tipBtn(q):''}</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
+    { const wa=warnSplit(q)[1]; h+=`<div class="card comm"><h3>§msg§ Commentaire :${isEditor()?`<button class="btn sm qedb" data-a="qedit">✎ Modifier</button>`:''}</h3>${q._pat?`<div class="qupd">Mise à jour le ${new Date(q._pat).toLocaleDateString('fr-FR')}</div>`:''}${wa.length?`<div class="note wrem"><b>Remarque :</b> ${wa.map(rich).join(' ')}</div>`:''}${tipNew(q)?`<div class="cmx c${Math.min(5,noteCols(q.g))}"><aside class="tipc tside">${tipCard(q)}</aside><div class="gx gx2">${noteHTML(q.g,q.id)}</div><aside class="tipc below">${tipCard(q)}</aside></div>`:`<div class="gx">${noteHTML(q.g,q.id)}</div>`}${pimgs(q.gimg,q.id,'gimg')}${!tipNew(q)&&(q.tip||(q.timg||[]).length)?`<div class="astuce"><b class="ah">§bulb§ Astuce${q.tip?tipBtn(q):''}</b>${q.tip?`<div class="at">${rich(q.tip)}</div>`:''}${pimgs(q.timg,q.id,'timg')}</div>`:''}`; }
     if(q.cs) h+=`<div class="csum"><b class="h">§pdf§ Résumé du cas clinique</b>${rich(q.cs)}</div>`;
-    if((q.o||[]).length&&q.km) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
-    if((q.o||[]).length) h+=`<div class="cap"><div class="lbl" style="margin-top:12px">§bookopen§ Cours officiel · ${authQ(q)}${CN[q.c]?' · '+esc(CN[q.c]):''} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(q.o.map(x=>'p. '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${q.o.map(([src,pg])=>`<img loading="lazy" src="${oimg(src)}" data-a="zoom" data-v="url:${src}" alt="Cours officiel, page ${pg}">`).join('')}</div>`;
+    if((q.o||[]).length) h+=`<div class="cap"><div class="lbl" style="margin-top:12px">§bookopen§ Cours officiel · ${authQ(q)}${CN[q.c]?' · '+esc(CN[q.c]):''} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(q.o.map(x=>'p. '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${q.o.map(([src,pg])=>`${capBtn(q,src)}<img loading="lazy" src="${oimg(src)}" data-a="zoom" data-v="url:${src}" alt="Cours officiel, page ${pg}">`).join('')}</div>`;
     if((q.k||[]).length){ const kb=q.k.filter(x=>!x[2]), ksl=q.k.filter(x=>x[2]);
-      const ci=([src,pg,cs])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="${cs?esc(cs)+', diapo '+pg:'Livre en poche, page '+pg}">`;
+      const ci=([src,pg,cs])=>`${capBtn(q,src)}<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="${cs?esc(cs)+', diapo '+pg:'Livre en poche, page '+pg}">`;
       h+=`<div class="cap">`;
-      if(ksl.length&&q.km&&!(q.o||[]).length) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
       if(ksl.length) [...new Set(ksl.map(x=>x[2]))].forEach(lb=>{ const g=ksl.filter(x=>x[2]===lb); h+=`<div class="lbl" style="margin-top:12px">§book§ ${esc(lb)} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${[...new Set(g.map(x=>'diapo '+x[1]))].join(', ')} · toucher pour agrandir</span></div>${g.map(ci).join('')}`; });
       if(kb.length) h+=`<div class="lbl" style="margin-top:12px">§book§ Rappel du livre « ${esc((MOD[CUR]||{}).book||'Livre en poche')} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${kb.map(x=>'p. '+x[1]).join(', ')} · toucher pour agrandir</span></div>${kb.map(ci).join('')}`;
       h+=`</div>`; }
-    if((q.v||[]).length) h+=`<div class="cap">${[...new Set(q.v.map(x=>x[1]))].map(t=>`<div class="lbl" style="margin-top:12px">§play§ Vidéo de révision « ${esc(t)} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· toucher pour agrandir</span></div>${q.v.filter(x=>x[1]===t).map(([src])=>`<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="Capture de la vidéo ${esc(t)}">`).join('')}`).join('')}</div>`;
+    if((q.v||[]).length) h+=`<div class="cap">${[...new Set(q.v.map(x=>x[1]))].map(t=>`<div class="lbl" style="margin-top:12px">§play§ Vidéo de révision « ${esc(t)} » <span style="text-transform:none;letter-spacing:0;font-weight:400">· toucher pour agrandir</span></div>${q.v.filter(x=>x[1]===t).map(([src])=>`${capBtn(q,src)}<img loading="lazy" src="${MP()+src}" data-a="zoom" data-v="url:${src}" alt="Capture de la vidéo ${esc(t)}">`).join('')}`).join('')}</div>`;
+    if(q.km) h+=`<div class="kleg"><span><b class="g">A</b>réponse</span><span><b>B</b>autre proposition</span></div>`;
     if((q.s||[]).length) h+=`<details class="cap poly" ${(q.o||[]).length?'':'open'}><summary class="lbl" style="margin-top:12px;cursor:pointer">§pdf§ Résumé · polycopié ${esc((MOD[CUR]||{}).sub||'')} ▾</summary>${q.s.map(k=>CAPS['s:'+k]?`<img loading="lazy" src="${cimg('s:'+k)}" data-a="zoom" data-v="s:${k}" alt="Extrait du polycopié">`:'').join('')}</details>`;
     for(const t of (q.t||[])){ if(!CAPS['t:'+t]) continue; const hid=S.hideT.has(t);
       h+=`<div class="tmp"><div class="th">§clip§ Tableau de maladie professionnelle n° ${t}<button class="btn" style="padding:.25em .7em;font-size:.8rem" data-a="tmp" data-v="${t}">${hid?'Afficher':'Masquer'}</button></div>${hid?'':`<img loading="lazy" src="${cimg('t:'+t)}" data-a="zoom" data-v="t:${t}" alt="Tableau n° ${t}">`}</div>`; }
@@ -3433,12 +3449,14 @@ function act(a,v,el,ev){
     case 'install': doInstall(); return;
     case 'noted': S.view='notes'; render(); scrollTo(0,0); return;
     case 'nnew': { const k='note:'+Date.now(); S.notes[k]=''; S.nfocus=k; if(S.nfc&&S.nfc!=='_'){ const n=LS.get('mt_ncs',{}); n[k]=S.nfc; LS.set('mt_ncs',n); } render(true); return; }
-    case 'zn': { const q=cur&&S.sess?cur():null; const src=(S.zoom||'').slice(4); if(!q||!src) return;
+    case 'zn': { const q=cur&&S.sess?cur():null; const src=v||(S.zoom||'').slice(4); if(!q||!src) return;
       const o=(q.o||[]).find(x=>x[0]===src), kp=(q.k||[]).find(x=>x[0]===src), vd=(q.v||[]).find(x=>x[0]===src); const it={s:src,t:vd&&!o&&!kp?'vid':kp&&!o?'kp':'of',p:vd&&!o&&!kp?'':(o||kp||[])[1]||'',c:q.c,q:q.id};
-      const dup=Object.keys(S.notes).some(k=>k.startsWith('cap:')&&(()=>{ try{ const x=JSON.parse(S.notes[k]); return x.s===src&&x.q===q.id; }catch(e){ return false; } })());
+      const dup=capNote(q.id,src);
+      if(dup&&v){ delete S.notes[dup]; LS.set('mt_notes',S.notes); toast('Capture retirée de Mes notes'); render(true); return; }
       if(dup){ toast('Déjà dans Mes notes'); return; }
       S.notes['cap:'+Date.now()]=JSON.stringify(it); LS.set('mt_notes',S.notes); toast('✓ Capture ajoutée à Mes notes · '+(CN[q.c]||'')); render(true); return; }
     case 'ntab': S.ntab=v; S.nfc=''; render(true); return;
+    case 'tabadd': { const k='tab:'+v; if(S.notes[k]){ delete S.notes[k]; toast('Tableau retiré'); } else { S.notes[k]=String(Date.now()); toast('✓ Tableau ajouté : Mes notes → Mes tableaux'); } LS.set('mt_notes',S.notes); render(true); return; }
     case 'tipadd': { const k='tip:'+v; if(S.notes[k]){ delete S.notes[k]; toast('Astuce retirée'); } else { S.notes[k]=String(Date.now()); toast('✓ Astuce ajoutée : Mes notes → Mes astuces'); } LS.set('mt_notes',S.notes); render(true); return; }
     case 'ndel': delete S.notes[v]; LS.set('mt_notes',S.notes); render(true); return;
     case 'noteq': newSession([v],'Ma note'); return;
