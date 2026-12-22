@@ -2,11 +2,11 @@
    Les captures, cours et PDF sont stockés chiffrés (fichier + ".x").
    Ce service worker les déchiffre à la volée avec la clé de l'année,
    reçue de Firebase après connexion (jamais présente dans le dépôt). */
-const C='medlagh-v72', KC='mt-keys', KU='/__mt_keys';
+const C='medlagh-v73', KC='mt-keys', KU='/__mt_keys';
 const PROT=/^\/(mod\/[^/]+\/.+|cours\/.+|of2\/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$/;
 const TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml',
   pdf:'application/pdf',json:'application/json',mp4:'video/mp4',txt:'text/plain'};
-const KEYN={micro:'micro',endo3:'endo3',parasito:'parasito',immuno:'immuno',anapath:'anapath',pharma:'pharma',gygy:'5',pedia:'pedia',endo:'endo',neuro:'neuro',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
+const KEYN={digest:'digest',micro:'micro',endo3:'endo3',parasito:'parasito',immuno:'immuno',anapath:'anapath',pharma:'pharma',gygy:'5',pedia:'pedia',endo:'endo',neuro:'neuro',ste:'6',sys:'sys'};          // nom de la clé (Firebase secret/<nom>) de chaque module
 /* fichiers des modules de 5e et 6e année : hébergés dans les dépôts annee5 et annee6 (medlagh.com/annee5/…) */
 const HOST={gygy:'/annee5',pedia:'/annee5',endo:'/annee5',ste:'/annee6',sys:'/annee6'};
 const hostOf=p=>{ const m=p.match(/^\/mod\/([^/]+)\//); return (m&&HOST[m[1]])||''; };
