@@ -19,7 +19,7 @@ h2{margin:0 0 10px;font-size:1.05rem;font-weight:900;display:flex;align-items:ce
 button{font:inherit;cursor:pointer;border-radius:10px;padding:.5em .9em;font-weight:700;background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
 button:disabled{opacity:.5;cursor:default}
 .ok{background:var(--good);border-color:var(--good);color:#fff}.no{color:var(--bad)}.navy{background:var(--navy2);border-color:var(--navy2);color:#fff}
-input,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:.55em .8em;background:var(--surface2);color:var(--ink);outline:none;width:100%}
+input,select,.gta{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:.55em .8em;background:var(--surface2);color:var(--ink);outline:none;width:100%}
 .muted{color:var(--muted)}.sm{font-size:.84rem}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
@@ -77,7 +77,7 @@ const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'
 const ago=t=>{ if(!t) return 'jamais'; const d=(Date.now()-t)/86400000; return d<1/24?'à l\'instant':d<1?Math.floor(d*24)+' h':d<2?'hier':Math.floor(d)+' j'; };
 function pcode(uid){ let h=2166136261; for(const c of uid||'') h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
   const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<5;i++){ s+=A[h%31]; h=Math.floor(h/31); } return 'ML-'+s; }
-let TOK=null, U={}, CF={}, MS={}, Q='', OPEN=new Set(), IMG={};
+let TOK=null, U={}, CF={}, MS={}, Q='', OPEN=new Set(), IMG={}, G={t:'',y:0,r:[]};   // G : don d'un pack par e-mail
 async function api(path,method,body){
   TOK=await auth.currentUser.getIdToken();
   const o={method:method||'GET'}; if(body!==undefined){ o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(body); }
@@ -129,6 +129,12 @@ function draw(){
         <div class="acts"><button data-see="${id}">${OPEN.has(id)?'Masquer':'Voir le reçu'}</button>
           <button class="ok" data-acc="${id}">Accepter</button><button class="no" data-ref="${id}">Refuser</button></div></div>`; }).join('')
       :'<p class="empty">Aucun reçu en attente.</p>'}</div>
+  <div class="card"><h2>Donner un pack par e-mail</h2>
+    <p class="sm muted" style="margin-top:0">Sans achat ni reçu. L'étudiant doit déjà avoir créé son compte sur MedLagh. Un ou plusieurs e-mails, un par ligne.</p>
+    <textarea id="gt" class="gta" rows="3" placeholder="etudiant@gmail.com" aria-label="E-mails des étudiants" autocapitalize="off" spellcheck="false" style="display:block">${esc(G.t)}</textarea>
+    <div class="chips" style="margin:10px 0">${YRS.map(y=>`<button class="chip ${G.y===y?'on':''}" data-gy="${y}" aria-pressed="${G.y===y}" style="min-height:40px;padding:.34em 1em">Pack ${y}ᵉ année</button>`).join('')}</div>
+    <button class="navy" data-gift style="width:100%;padding:.75em">Donner le pack</button>
+    ${G.r.length?`<div class="sm" style="margin-top:10px" role="status">${G.r.map(([c,t])=>`<div style="padding:4px 0"><span class="pill p-${c}">${c==='ok'?'✓':c==='wt'?'=':'✕'}</span> ${esc(t)}</div>`).join('')}</div>`:''}</div>
   <div class="card"><h2>Étudiants</h2>
     <input id="q" placeholder="Rechercher : nom, e-mail ou code ML-…" value="${esc(Q)}">
     <div style="margin-top:6px">${list.map(x=>{ const t=trA(x.v), bl=x.v.blocked===true;
@@ -162,8 +168,26 @@ function draw(){
       const cur=(await api('/secret'))||{}; const rep=ks.filter(([k,v])=>cur[k]&&cur[k]!==v).map(([k])=>k);
       if(!confirm(`Installer ${ks.length} clé(s) : ${ks.map(x=>x[0]).join(', ')} ?${rep.length?`\n\nAttention : ${rep.join(', ')} remplace(nt) une clé existante.`:''}`)) return;
       for(const [k,v] of ks) await api('/secret/'+k,'PUT',v); toast('✓ Clés installées'); }catch(e){ toast(e.message); } };
+  const gt=$('#gt'); gt.oninput=()=>{ G.t=gt.value; };
   const qi=$('#q'); qi.oninput=()=>{ Q=qi.value; clearTimeout(qi._t); qi._t=setTimeout(()=>{ draw(); const n=$('#q'); n.focus(); n.setSelectionRange(Q.length,Q.length); },250); };
 }
+/* Donner un pack à partir des e-mails : liste relue dans Firebase, noms confirmés avant d'écrire */
+async function gift(b){
+  const y=G.y, M=[...new Set(G.t.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+  if(!M.length) return toast('Écrivez au moins un e-mail'); if(!y) return toast('Choisissez le pack');
+  b.disabled=true; U=(await api('/users'))||{}; const all=L(), R=[], go=[], keep=[];
+  for(const m of M){ const H=all.filter(x=>(x.p.email||'').trim().toLowerCase()===m), x=H[0];
+    if(!/^[^@]+@[^@]+\.[^@]+$/.test(m)){ R.push(['no',m+' : e-mail mal écrit']); keep.push(m); }
+    else if(!x){ R.push(['no',m+' : aucun compte. Demandez-lui de s\'inscrire avec cet e-mail, puis réessayez.']); keep.push(m); }
+    else if(H.length>1){ R.push(['no',m+' : plusieurs comptes ('+H.map(h=>(h.p.name||'—')+' '+h.code).join(', ')+'). Donnez le pack dans la liste « Étudiants », avec le bon code.']); keep.push(m); }
+    else if(x.v.blocked===true){ R.push(['no',m+' : compte bloqué, débloquez-le d\'abord']); keep.push(m); }
+    else if(expA(x.v,y)) R.push(['wt',(x.p.name||m)+' : a déjà ce pack']);
+    else go.push(x); }
+  if(go.length&&!confirm(`Donner le Pack ${y}ᵉ année sans reçu, jusqu'au ${fd(PACK_END)}, à ${go.length} étudiant${go.length>1?'s':''} ?\n\n`+go.map(x=>`• ${x.p.name||'—'} · ${x.p.email} · ${x.code}`).join('\n'))){ b.disabled=false; return; }
+  let n=0; for(const x of go){ const p=x.v.pay&&x.v.pay['y'+y], w={['exp/'+y]:PACK_END}; if(p&&(p.st==='ok'||p.st==='no')) w['pay/y'+y]=null;      // ancienne demande terminée : effacée
+    try{ await api('/users/'+x.uid,'PATCH',w); x.v.exp=Object.assign(x.v.exp||{},{[y]:PACK_END}); if('pay/y'+y in w) delete x.v.pay['y'+y]; n++; R.push(['ok',(x.p.name||x.p.email)+' : Pack '+y+'ᵉ année ouvert']); }
+    catch(e){ R.push(['no',x.p.email+' : '+e.message]); keep.push(x.p.email); } }
+  G.r=R; G.t=keep.join('\n'); draw(); if(n) toast(`✓ Pack donné à ${n} étudiant${n>1?'s':''}`); }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b||!auth.currentUser) return; const d=b.dataset;
   try{
@@ -179,6 +203,8 @@ document.addEventListener('click',async e=>{
       const w=prompt('Motif du refus (l\'étudiant le verra) :\n'+REFUS.map((r,i)=>(i+1)+'. '+r).join('\n')+'\n\nTapez un numéro ou votre propre motif.',''); if(w===null) return;
       const why=(REFUS[+w-1]||w.trim()||'Reçu non valide').slice(0,280);
       await api('/users/'+uid+'/pay/y'+y,'PATCH',{st:'no',why}); x.pay['y'+y].st='no'; x.pay['y'+y].why=why; draw(); toast('Reçu refusé'); }
+    else if(d.gy){ G.y=+d.gy; draw(); }
+    else if('gift' in d){ await gift(b); }
     else if(d.pk){ const [uid,y]=d.pk.split('|'); const x=U[uid], on=!!expA(x,+y), nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
       const lib=!on&&x.pay&&x.pay['y'+y]&&x.pay['y'+y].st==='ok';
       if(!confirm(on?`Retirer le Pack ${y}ᵉ année à ${nm} ?`:lib?`Débloquer l'envoi du reçu pour ${nm} (Pack ${y}ᵉ année) ?\nPour donner le pack sans reçu, touchez ensuite une deuxième fois.`:`Donner le Pack ${y}ᵉ année à ${nm} jusqu'au ${fd(PACK_END)} (sans reçu) ?`)) return;
