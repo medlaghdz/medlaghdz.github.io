@@ -77,3 +77,8 @@ Recherche dans les cours : champ `ctext` des mêmes paquets = {cours: [[page, te
 Toute reconstruction d'un paquet (complet ou essai) doit garder `cck` et `ctext`.
 Surlignages : `mt_chl_<module>` = `début-fin-couleur` ou `#x,y,l,h-couleur` ; les anciens numéros de lignes restent lus.
 Cours remplacé : augmenter `cv` du module dans `RES` (sinon les appareils gardent l'ancien fichier) et refaire son `ctext`.
+
+## 23/12/2026 : Endocrinologie (5e année) nouvelle génération
+Explications au format neuro (titres, étapes numérotées, astuces en carte). Captures du cours = slide entière (`mod/endo/of3/`),
+captures du livre « Endocrinologie en poche » (`mod/endo/kp3/`), avec la lettre de la proposition ; fichiers `.x` dans annee5 (clé `secret/endo`).
+Le livre est lisible dans la plateforme (Drive promo → Livre), sans téléchargement : `mod/endo/cours/poche.enc`, chiffré avec la clé texte `tendo`.
