@@ -1535,7 +1535,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261223005308';   // version du build (remplacée à la compilation)
+const BUILDV='20261223150000';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -3276,10 +3276,27 @@ function afterShop(){
   if(f) f.onchange=async()=>{ const x=f.files&&f.files[0]; if(!x) return; S.payerr='';
     try{ S.rimg=await shrink(x); }catch(e){ S.payerr='Photo illisible : essayez une capture d\'écran ou une autre photo.'; } render(); };
 }
+/* Félicitations : une fois par activation et par appareil. La marque « vue » porte la date de l'activation (pas seulement l'année) :
+   un pack retiré puis redonné, ou donné sans reçu, refait donc apparaître la fenêtre. Elle revient à chaque ouverture tant qu'on n'a pas touché « Commencer ». */
+const CEL_V2=Date.parse('2026-12-23T15:00:00+01:00');
+const celK=y=>'ml_cel_'+AU.u.uid+'_'+y, celGet=y=>{ try{ return localStorage.getItem(celK(y)); }catch(e){ return null; } }, celSet=(y,v)=>{ try{ v==null?localStorage.removeItem(celK(y)):localStorage.setItem(celK(y),v); }catch(e){} };
+const celStamp=y=>{ const p=payOf(y); return p&&p.st==='ok'?String(p.ok||p.at||'r'):'a'+expY(y); };
+function celDue(){ return YEARS.concat([1,2,4]).find(y=>{ if(!expY(y)){ if(AU.node&&AU.node.profile) celSet(y,null); return false; }
+  const s=celStamp(y), v=celGet(y); if(v==='1'&&!(+s>CEL_V2)){ celSet(y,s); return false; }      /* déjà vue avec l'ancienne marque */
+  return v!==s; }); }
 function showCeleb(){ if(AU.state!=='in'||!AU.u||document.getElementById('celeb')) return;
-  const y=YEARS.concat([1,2,4]).find(y=>{ const p=payOf(y); return p&&p.st==='ok'&&expY(y)&&!localStorage.getItem('ml_cel_'+AU.u.uid+'_'+y); });
+  const y=celDue();
   const demo=!y&&/[?&]fete\b/.test(location.search)&&!showCeleb.vu; if(!y&&!demo) return; showCeleb.vu=1;   // medlagh.com/?fete : revoir la fenêtre
   const d=document.createElement('div'); d.innerHTML=celebHTML(y||YEAR||3,demo); document.body.appendChild(d.firstElementChild); feteRun(document.getElementById('celeb')); }
+/* reçu en vérification : on regarde si l'administrateur a répondu, au retour sur la page et toutes les 45 s quand elle est affichée */
+async function payWatch(){ if(payWatch.on||document.visibilityState==='hidden'||!AU.u||!AU.node||S.paybusy) return; const W=[1,2,3,4,5,6].filter(y=>{ const p=payOf(y); return p&&p.st==='wait'; }); if(!W.length) return;
+  payWatch.on=1; try{ if(window.__fbToken) try{ AU.tok=await window.__fbToken(); }catch(e){}
+    const r=await fetch(SY.b()+'/users/'+AU.u.uid+'/pay.json'+SY.q(),{cache:'no-store'}); const P=r.ok?await r.json():null;
+    if(P&&W.some(y=>P['y'+y]&&P['y'+y].st==='ok')){ if(S.view==='quiz') { const n=await (await fetch(SY.b()+'/users/'+AU.u.uid+'.json'+SY.q(),{cache:'no-store'})).json(); if(n){ AU.node=n; AU.acc=accOf(n); AU.state=AU.acc.length?'in':AU.state; showCeleb(); } } else await onAuth(AU.u,AU.tok); }
+    else if(P&&W.some(y=>P['y'+y]&&P['y'+y].st==='no')){ AU.node.pay=P; if(SHOPV.has(S.view)&&!S.rimg) render(true); } }catch(e){} payWatch.on=0; }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') payWatch(); });
+addEventListener('pageshow',e=>{ if(e.persisted) payWatch(); });
+setInterval(payWatch,45000);
 async function shopAct(a,v){
   switch(a){
     case 'pack': S.py=+v; S.cy=+v; S.view='pack'; S.rimg=null; S.payerr=''; render(); scrollTo(0,0); return true;
@@ -3311,7 +3328,7 @@ async function shopAct(a,v){
     case 'evdone': try{ const ok=await window.__fbReload(); if(ok){ AU.u.ev=true; try{ AU.tok=await window.__fbToken(); }catch(e){} S.everr=''; } else S.everr='Adresse pas encore confirmée : ouvrez le lien reçu par e-mail.'; }
       catch(e){ S.everr='Vérification impossible : vérifiez votre connexion.'; } render(true); return true;
     case 'celx': { const c=document.getElementById('celeb'); if(c) c.remove(); return true; }
-    case 'celok': { try{ localStorage.setItem('ml_cel_'+AU.u.uid+'_'+v,'1'); }catch(e){} const c=document.getElementById('celeb'); if(c) c.remove();
+    case 'celok': { celSet(v,celStamp(+v)); const c=document.getElementById('celeb'); if(c) c.remove();
       YEAR=+v; LS.set('mt_year',YEAR); S.view='mods'; render(); setTimeout(showCeleb,300); return true; }
   }
   return false;
