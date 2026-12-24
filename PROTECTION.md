@@ -115,3 +115,5 @@ Module `hge` (Gastro-entérologie, 4e année, 217 questions : 2023/2024 = 60, 20
 Extrait dans Firebase `/essai/<module>` (pas de fichier `-essai.enc`, pas de clé `e…`), créé par le bouton « Créer les essais » de admin.html : examen le plus ancien (2022/2023 pour `infec`) sans ses 10 dernières questions. À recréer après chaque modification de `mod/pneumo.enc` ou `mod/infec.enc`. La règle de `trial/mod` refuse le module tant que son extrait n'existe pas.
 
 Module `uro` (Uro-néphrologie, 5e année, 149 questions : 2024/2025 P2 = 40, 2024/2025 P1 = 25, 2023/2024 = 20, 2022/2023 = 40, 2020/2021 = 24). Fichier `mod/uro.enc` dans le dépôt principal. Clés `secret/turo` (texte) et `secret/uro` (captures, à venir). Règles Firebase : comme `tpsy` et `psy` (pack 5e année).
+
+Module `ortho` (Orthopédie-Rhumatologie, 5e année, 189 questions : Promo 2020 Février = 34, Juin = 35, Promo 2019 = 50, Rattrapage 2019 = 30, Promo 2018 = 40). Fichier `mod/ortho.enc`. Clés `secret/tortho` (texte) et `secret/ortho` (captures, à venir). Règles Firebase : comme `turo` et `uro` (pack 5e année).
