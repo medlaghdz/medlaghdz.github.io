@@ -74,6 +74,8 @@ const auth=getAuth(initializeApp(CFG));
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t._h);t._h=setTimeout(()=>t.className='',3200)};
 const esc=x=>String(x==null?'':x).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+/* reçu : seulement une vraie image JPEG en base64 ; tout autre contenu est refusé (il pourrait contenir du code) */
+const okImg=v=>typeof v==='string'&&v.length<400000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/]+={0,2}$/.test(v);
 const fd=t=>t?new Date(t).toLocaleDateString('fr-FR'):'—';
 const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
 const ago=t=>{ if(!t) return 'jamais'; const d=(Date.now()-t)/86400000; return d<1/24?'à l\'instant':d<1?Math.floor(d*24)+' h':d<2?'hier':Math.floor(d)+' j'; };
@@ -140,8 +142,8 @@ function draw(){
     ${reqs.length?'<p class="sm" style="margin-top:0;color:#b91c1c">Une photo de reçu peut être retouchée. Acceptez seulement si le virement apparaît dans votre propre historique CCP ou BaridiMob.</p>':''}
     ${reqs.length?reqs.map(({x,y,p})=>{ const id=x.uid+'|'+y;
       return `<div class="req"><div class="top"><div><div class="nm">${esc(x.p.name||x.p.email||'—')}</div><div class="sm muted">${esc(x.p.email)}</div></div>
-        <div style="text-align:right"><div><b>Pack ${y}ᵉ année</b> · ${p.amt||'?'} DA</div><div class="sm muted">envoyé ${fdt(p.at)} · <span class="code">${esc(p.code||x.code)}</span></div></div></div>
-        ${OPEN.has(id)?(IMG[id]?`<img src="${IMG[id]}" alt="Reçu">`:'<p class="sm muted">Chargement du reçu…</p>'):''}
+        <div style="text-align:right"><div><b>Pack ${y}ᵉ année</b> · ${esc(p.amt||'?')} DA</div><div class="sm muted">envoyé ${fdt(p.at)} · <span class="code">${esc(p.code||x.code)}</span></div></div></div>
+        ${OPEN.has(id)?(IMG[id]==='bad'?'<p class="sm" style="color:var(--bad)"><b>Reçu invalide ou absent : affichage bloqué.</b> Ce n\'est pas une photo envoyée normalement par le site. Refusez-le.</p>':IMG[id]?`<img src="${esc(IMG[id])}" alt="Reçu">`:'<p class="sm muted">Chargement du reçu…</p>'):''}
         <div class="acts"><button data-see="${id}">${OPEN.has(id)?'Masquer':'Voir le reçu'}</button>
           <button class="ok" data-acc="${id}">Accepter</button><button class="no" data-ref="${id}">Refuser</button></div></div>`; }).join('')
       :'<p class="empty">Aucun reçu en attente.</p>'}</div>
@@ -155,7 +157,7 @@ function draw(){
     <input id="q" placeholder="Rechercher : nom, e-mail ou code ML-…" value="${esc(Q)}">
     <div style="margin-top:6px">${list.map(x=>{ const t=trA(x.v), bl=x.v.blocked===true;
       return `<div class="stu"><div class="row" style="justify-content:space-between"><div><b>${esc(x.p.name||'—')}</b> ${bl?'<span class="pill p-no">bloqué</span>':''}
-          <div class="sm muted">${esc(x.p.email)} · <span class="code">${x.code}</span> · vu ${ago(x.v.seen&&x.v.seen.at)}${x.v.seen&&x.v.seen.n?` · ${x.v.seen.n} QCM faits`:''}</div></div></div>
+          <div class="sm muted">${esc(x.p.email)} · <span class="code">${x.code}</span> · vu ${ago(x.v.seen&&x.v.seen.at)}${x.v.seen&&x.v.seen.n?` · ${esc(x.v.seen.n)} QCM faits`:''}</div></div></div>
         <div class="chips">${YRS.map(y=>{ const e=expA(x.v,y), p=x.v.pay&&x.v.pay['y'+y];
           return `<button class="chip ${e?'on':''}" data-pk="${x.uid}|${y}" title="${e?'Retirer':'Donner'} le pack ${y}ᵉ année">${y}ᵉ ${e?'→ '+fd(e):p&&p.st==='no'?': refusé':p&&p.st==='wait'?': en attente':p&&p.st==='ok'?': retiré · débloquer le reçu':': —'}</button>`; }).join('')}
           ${t?`<button class="chip ${t.on?'on':''}" data-rt="${x.uid}" title="Réinitialiser l'essai (l'étudiant pourra en refaire un)">Essai ${esc(MN[t.mod]||t.mod)} : ${t.on?'fin '+fdt(t.end):'terminé'} ✕</button>`:'<span class="chip muted">pas d\'essai</span>'}
@@ -212,7 +214,7 @@ document.addEventListener('click',async e=>{
     if('open' in d){ const v=CF.open!==true; await api('/cfg/open','PUT',v); CF.open=v; draw(); toast(v?'✓ Essais gratuits ouverts':'Essais gratuits fermés'); }
     else if(d.mod){ const on=MS[d.mod]!==false; await api('/mods/'+d.mod,'PUT',on?false:null); if(on) MS[d.mod]=false; else delete MS[d.mod]; draw(); }
     else if(d.see){ if(OPEN.has(d.see)){ OPEN.delete(d.see); draw(); return; } OPEN.add(d.see); draw();
-      const [uid,y]=d.see.split('|'); IMG[d.see]=await api('/rcpt/'+uid+'/y'+y); draw(); }
+      const [uid,y]=d.see.split('|'); const im=await api('/rcpt/'+uid+'/y'+y); IMG[d.see]=okImg(im)?im:'bad'; draw(); }
     else if(d.acc){ const [uid,y]=d.acc.split('|'); const x=U[uid], nm=(x.profile&&(x.profile.name||x.profile.email))||uid;
       if(!confirm(`Avant d'accepter : avez-vous vérifié dans VOTRE historique CCP / BaridiMob que ${(x.pay&&x.pay['y'+y]&&x.pay['y'+y].amt)||'les'} DA sont bien arrivés, à la date du reçu ?\nN'acceptez jamais sur la photo seule.\n\nAccepter le paiement de ${nm} et ouvrir le Pack ${y}ᵉ année jusqu'au ${fd(PACK_END)} ?`)) return; b.disabled=true;
       await api('/users/'+uid,'PATCH',{['exp/'+y]:PACK_END,['pay/y'+y+'/st']:'ok',['pay/y'+y+'/ok']:{'.sv':'timestamp'}});
