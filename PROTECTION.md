@@ -117,3 +117,11 @@ Extrait dans Firebase `/essai/<module>` (pas de fichier `-essai.enc`, pas de cl�
 Module `uro` (Uro-néphrologie, 5e année, 149 questions : 2024/2025 P2 = 40, 2024/2025 P1 = 25, 2023/2024 = 20, 2022/2023 = 40, 2020/2021 = 24). Fichier `mod/uro.enc` dans le dépôt principal. Clés `secret/turo` (texte) et `secret/uro` (captures, à venir). Règles Firebase : comme `tpsy` et `psy` (pack 5e année).
 
 Module `ortho` (Orthopédie-Rhumatologie, 5e année, 189 questions : Promo 2020 Février = 34, Juin = 35, Promo 2019 = 50, Rattrapage 2019 = 30, Promo 2018 = 40). Fichier `mod/ortho.enc`. Clés `secret/tortho` (texte) et `secret/ortho` (captures, à venir). Règles Firebase : comme `turo` et `uro` (pack 5e année).
+
+## 24/12/2026 : Pack 1re année, tout en anglais (premier module : Biochemistry)
+Modules de 1re année : `y:1` et `en:1` dans `MODS`. `en:1` affiche l'interface en anglais (dictionnaire `EN1`, règles `EN1R`, juste avant le dernier `render()`), sans toucher aux autres années.
+Tout nouveau texte français de l'interface doit être ajouté dans `EN1`, sinon il reste en français dans ces modules.
+Module `biochem` (149 questions : 2023/2024 P1 = 40 avec corrigé officiel, rattrapages 2021 = 40, 2020 = 40, 2019 = 29). Clés `secret/tbiochem` (texte) et `secret/biochem` (figures `mod/biochem/imgs.json`).
+Les clés des 10 modules prévus sont dans un seul fichier `cles-1re-annee.json`. Règles Firebase : comme `thge` et `hge`, avec `exp/1`.
+
+Pack complet publié le 24/12/2026 : 10 modules (`biochem`, `cyto`, `anato`, `embryo`, `physio`, `histo`, `ssh`, `biophy`, `biostat`, `chimie`), 771 questions, 700 DA sans prix barré ni essai (`PACKS[1]={price:700}`). Captures de cours chiffrées dans `mod/<id>/of3/*.webp.x` (clé `secret/<id>`), aucune pour biochimie, biophysique, biostatistique et chimie. Les validations Firebase de `pay` et `rcpt` doivent accepter `y1`.
