@@ -109,7 +109,7 @@ Clés `secret/tneuro4` et `secret/neuro4`, installées depuis admin.html. Règle
 
 Module `hemonco` (Hémato-oncologie, 4e année, 70 QCM : 2020/2021 = 20, 2022/2023 = 50). Clés `secret/themonco` (texte) et `secret/hemonco` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
 
-Module `hge` (Gastro-entérologie, 4e année, 217 questions : 2023/2024 = 60, 2022/2023 = 50, 2021/2022 = 37, 2019 = 60, QROC = 10). Clés `secret/thge` (texte) et `secret/hge` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
+Module `hge` (Gastro-entérologie, 4e année, 217 questions : 2023/2024 = 60, 2022/2023 = 50, 2021/2022 = 37, 2019 = 60, P1-2026 = 10 QROC). Clés `secret/thge` (texte) et `secret/hge` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
 
 ## Essai gratuit de la 4e année : `pneumo` et `infec` seulement
 Extrait dans Firebase `/essai/<module>` (pas de fichier `-essai.enc`, pas de clé `e…`), créé par le bouton « Créer les essais » de admin.html : examen le plus ancien (2022/2023 pour `infec`) sans ses 10 dernières questions. À recréer après chaque modification de `mod/pneumo.enc` ou `mod/infec.enc`. La règle de `trial/mod` refuse le module tant que son extrait n'existe pas.
