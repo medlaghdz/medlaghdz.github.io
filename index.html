@@ -1518,12 +1518,12 @@ const MODS=[
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:436,nex:8,ntip:185,ncard:0},
  {id:'endo',y:5,kc:'endo',name:'Endocrinologie',book:'Endocrinologie en poche',boff:0,benc:1,sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:198,ncard:0},
  {id:'psy',y:5,kc:'psy',name:'Psychiatrie',book:'Psychiatrie en poche',sub:'5e année',nq:120,nex:2,ntip:99,ncard:0},
- {id:'infec',y:4,kc:'infec',name:'Maladies infectieuses',sub:'QCM, cas cliniques et QROC',nq:159,nex:4,ntip:159,ncard:0,notrial:1},
- {id:'pneumo',y:4,kc:'pneumo',name:'Pneumo-phtisiologie',sub:'Cas cliniques et QCM',nq:118,nex:2,ntip:118,ncard:0,notrial:1},
+ {id:'infec',y:4,kc:'infec',name:'Maladies infectieuses',sub:'QCM, cas cliniques et QROC',nq:159,nex:4,ntip:159,ncard:0,edb:1},
+ {id:'pneumo',y:4,kc:'pneumo',name:'Pneumo-phtisiologie',sub:'Cas cliniques et QCM',nq:118,nex:2,ntip:118,ncard:0,edb:1},
  {id:'hge',y:4,kc:'hge',name:'Gastro-entérologie',sub:'Hépato-gastro-entérologie · 4e année',nq:217,nex:5,ntip:0,ncard:0,notrial:1},
  {id:'hemonco',y:4,kc:'hemonco',name:'Hémato-oncologie',sub:'Hématologie et oncologie · 4e année',nq:70,nex:2,ntip:0,ncard:0,notrial:1},
  {id:'cardio',y:4,kc:'cardio',name:'Cardiologie',sub:'Cas cliniques, QCM et QROC · 4e année',nq:149,nex:5,ntip:0,ncard:0,notrial:1},
- {id:'neuro4',y:4,kc:'neuro4',name:'Neurologie',sub:'Neurologie et neurochirurgie · 4e année',nq:155,nex:5,ntip:0,ncard:0},
+ {id:'neuro4',y:4,kc:'neuro4',name:'Neurologie',sub:'Neurologie et neurochirurgie · 4e année',nq:155,nex:5,ntip:0,ncard:0,notrial:1},
  {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:237,nex:4,ntip:237,ncard:0},
  {id:'pharma',y:3,kc:'pharma',name:'Pharmacologie',book:'Pharmaco en bolus',sub:'Pharmacologie générale et SNA · 3e année',nq:130,nex:2,ntip:129,ncard:0},
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
@@ -1549,7 +1549,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261224151501';   // version du build (remplacée à la compilation)
+const BUILDV='20261224153430';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -1744,7 +1744,15 @@ function openEditor(q){
 async function loadMod(id){                    // télécharge et déchiffre un module
   const m=MOD[id]; if(!m) return;
   const ess=trialOnly(id), kn=ess?'e'+(m.kc||m.y):tk(m);
-  if(!MCACHE[id]||MESS[id]!==ess){
+  if(ess&&m.edb){ if(!MCACHE[id]||!MESS[id]){      // extrait d'essai lu dans Firebase (/essai/<module>), créé depuis admin.html
+      const ge=()=>fetch(SY.b()+'/essai/'+id+'.json'+SY.q(),{cache:'no-store'});
+      let r=await ge(); if((r.status===401||r.status===403)&&window.__fbToken){ try{ AU.tok=await window.__fbToken(); r=await ge(); }catch(e){} }
+      if(!r.ok) throw new Error('essai '+r.status);
+      const j=await r.json(); if(typeof j!=='string') throw new Error('essai absent');
+      const d=JSON.parse(j); MESS[id]=true; delete PLOADED[id];
+      try{ await yearKey(m.y,m.kc||m.y); }catch(e){}
+      MCACHE[id]=d; } }
+  else if(!MCACHE[id]||MESS[id]!==ess){
     const r=await fetch('mod/'+id+(ess?'-essai':'')+'.enc?v='+BUILDV,{cache:'no-cache'});
     if(!r.ok) throw new Error('module '+r.status);
     const raw=B64((await r.text()).trim());
@@ -3211,7 +3219,7 @@ function vPacks(){ const y=S.cy||3, P=PACKS[y]||{}, ms=packMods(y), e=expY(y), o
      <div class="slide${on?'':' off'}" style="--pk:${PKC[y]}"><span class="sp">Médecine</span>
        <h3>${ORD(y)} année</h3>
        <p class="sd">${on?'1 pack est disponible :':'Bientôt disponible'}</p>
-       ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>${P.trial&&!e&&!trialInfo()?`<button class="sltry" data-a="trialgo">Essayer gratuitement</button>`:''}`:''}
+       ${on?`<p class="sn">Pack Laghouat ${ORD(y)} année 2027</p><button class="pill or" data-a="pack" data-v="${y}">${e?'Voir mon pack':'Achat en ligne'}</button>${P.trial&&!e&&!trialInfo()?`<button class="sltry" data-a="trialgo" data-v="${y}">Essayer gratuitement</button>`:''}`:''}
      </div>
      <button class="carr r" data-a="cy" data-v="${y===6?1:y+1}" aria-label="Année suivante">${ico('next',26)}</button>
    </div>
@@ -3238,7 +3246,7 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
        ${S.rimg?`<button class="lnk" data-a="rclear">Choisir une autre photo</button>`:''}
        <p class="gerr" id="payerr" role="alert">${esc(S.payerr||'')}</p>
        <button class="go or" data-a="paysend" data-v="${y}" ${S.rimg&&!S.paybusy?'':'disabled'}>${S.paybusy?'Envoi…':'Envoyer le reçu'}</button></div></div>
-      ${canTrial?`<button class="btn-trial" data-a="trialgo">${ico('sparkles',16)}<span>Essai gratuit · 4 jours</span><span class="arrow" aria-hidden="true">→</span></button>`:''}
+      ${canTrial?`<button class="btn-trial" data-a="trialgo" data-v="${y}">${ico('sparkles',16)}<span>Essai gratuit · 4 jours</span><span class="arrow" aria-hidden="true">→</span></button>`:''}
       ${P.trial&&t&&t.on?`<p class="pkn">Essai en cours : <b>${esc(t.m?t.m.name:'')}</b>, il reste ${left(t.end)}.</p>`:''}`;
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
    <div class="actv" style="--pk:${PKC[y]}"><div class="actl">
@@ -3248,11 +3256,12 @@ function vPack(y){ const P=PACKS[y]||{}, ms=packMods(y), e=expY(y), p=payOf(y), 
      <p class="pbsum">${ms.length} module${ms.length>1?'s':''} · ${nx} examens · ${nq} questions classées</p>
      <ul class="pbmods">${ms.map(m=>`<li><span>${esc(m.name)}</span><small>${mcnt(m).nq} Q · ${mcnt(m).nex} ex.</small></li>`).join('')}</ul>
    </div><div class="actr">${right}</div></div>`; }
-function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y].trial&&isOpen(m)&&!m.notrial);
+function vTrial(){ const t=trialInfo(), all=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y].trial&&isOpen(m)&&!m.notrial), ty=S.ty||4, ms=all.filter(m=>m.y===ty);
   let body;
   if(t) body=`<div class="shopnote">Vous avez déjà utilisé votre essai gratuit (<b>${esc(t.m?t.m.name:t.mod)}</b>${t.on?`, il reste ${left(t.end)}`:`, terminé le ${fmtD(t.end)}`}). Un seul essai par compte.</div>`;
   else if(!CFGS.open) body=`<div class="shopnote">Les essais gratuits sont fermés pour le moment. Vous pouvez acheter le pack directement.</div>`;
   else body=`<p class="pkn">Choisissez <b>un seul module</b>. Il s'ouvre tout de suite, pendant <b>4 jours</b>. Vous ne pourrez pas changer de module ensuite.</p>
+     <div style="display:flex;gap:8px;margin:14px 0;text-transform:none">${[...new Set(all.map(m=>m.y))].sort().map(y=>`<button style="text-transform:none" class="pill ${y===ty?'or':'ghost'}" data-a="trialgo" data-v="${y}" aria-pressed="${y===ty}"><span>${ORD(y)} année</span></button>`).join('')}</div>
      <div class="mcards">${ms.map(m=>`<button class="mcard${S.tsel===m.id?' sel':''}" data-a="tsel" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
        <div class="mcs">${/année/.test(m.sub)?'':ORD(m.y)+' année · '}${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
      <p class="gerr" id="trerr" role="alert">${esc(S.trerr||'')}</p>
@@ -3354,13 +3363,13 @@ async function shopAct(a,v){
         S.rimg=null; S.view='pack'; toast('✓ Reçu envoyé. Votre pack s\'ouvrira dès sa vérification.'); }
       catch(e){ S.payerr=e.message==='refusé'?'Envoi refusé : un reçu est peut-être déjà en vérification pour ce pack. Rechargez la page.':'Envoi impossible : vérifiez votre connexion et réessayez.'; }
       S.paybusy=false; render(); scrollTo(0,0); return true; }
-    case 'trialgo': S.view='trial'; S.tsel=null; S.trerr=''; render(); scrollTo(0,0); return true;
+    case 'trialgo': S.ty=+v||S.cy||4; if(!PACKS[S.ty]||!PACKS[S.ty].trial) S.ty=4; S.view='trial'; S.tsel=null; S.trerr=''; render(); scrollTo(0,0); return true;
     case 'tsel': S.tsel=v; S.trerr=''; render(true); return true;
     case 'trialok': { if(!S.tsel||S.trbusy) return true; S.trbusy=true; S.trerr=''; render(true);
       try{ await fbW('PUT','/users/'+AU.u.uid+'/trial',{mod:S.tsel,at:{'.sv':'timestamp'}});
         const r=await fetch(SY.b()+'/users/'+AU.u.uid+'/trial.json'+SY.q(),{cache:'no-store'}); const t=await r.json();
         AU.node=AU.node||{}; AU.node.trial=t; S.view='trialok'; }
-      catch(e){ S.trerr=e.message==='refusé'?'Activation refusée : essai déjà utilisé, essais fermés ou e-mail non confirmé.':'Activation impossible : vérifiez votre connexion.'; }
+      catch(e){ S.trerr=e.message==='refusé'?'Activation refusée : essai déjà utilisé, essais fermés ou module pas encore prêt.':'Activation impossible : vérifiez votre connexion.'; }
       S.trbusy=false; render(); scrollTo(0,0); return true; }
     case 'trialenter': S.view='mods'; AU.state='load'; render(); await onAuth(AU.u,AU.tok); return true;
     case 'evsend': try{ await window.__fbVerify(); S.everr='✓ E-mail renvoyé.'; }catch(e){ S.everr='Envoi impossible pour le moment, réessayez dans quelques minutes.'; } render(true); return true;

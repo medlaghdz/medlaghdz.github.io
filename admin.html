@@ -96,6 +96,18 @@ $('#in').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>toa
 $('#out').onclick=()=>signOut(auth).then(()=>location.reload());
 $('#rf').onclick=()=>load();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&auth.currentUser) load(true); });
+/* extrait d'essai : examen le plus ancien, sans ses 10 dernières questions ; enregistré dans /essai/<module> */
+function essaiOf(d){ const yr=x=>+((String(x[1]).match(/\d{4}/)||[9999])[0]);
+  const E=d.exams.reduce((a,b)=>yr(b)<=yr(a)?b:a)[0], qs=d.q.filter(q=>q.exam===E), n=Math.min(10,Math.floor(qs.length/2)), q=qs.slice(0,qs.length-n);
+  const cs=new Set(q.map(x=>x.case).filter(Boolean));
+  return {...d,q,exams:d.exams.filter(x=>x[0]===E),cases:Object.fromEntries(Object.entries(d.cases||{}).filter(([k])=>cs.has(k))),essai:1,
+    lock:{tail:{exam:E,n},exams:d.exams.filter(x=>x[0]!==E).map(([k,l])=>[k,l,d.q.filter(x=>x.exam===k).length])}}; }
+async function makeEssai(id){ const u=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+  const k=await api('/secret/t'+id); if(!k) throw new Error('clé t'+id+' non installée');
+  const r=await fetch('mod/'+id+'.enc',{cache:'no-store'}); if(!r.ok) throw new Error('module '+id+' introuvable'); const raw=u(await r.text());
+  const key=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);
+  const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
+  const e=essaiOf(d); await api('/essai/'+id,'PUT',JSON.stringify(e)); return e.q.length; }
 async function load(quiet){
   try{ [U,CF,MS]=await Promise.all([api('/users'),api('/cfg'),api('/mods')]); U=U||{}; CF=CF||{}; MS=MS||{}; draw(); if(!quiet) toast('✓ À jour'); }
   catch(e){ $('#app').innerHTML=`<div class="warn"><b>${esc(e.message)}</b></div>`; }
@@ -151,7 +163,7 @@ function draw(){
     ${MODS.map(([id,n,y])=>{ const on=MS[id]!==false; return `<div class="swrow"><div><b>${n}</b> <span class="sm muted">${y}ᵉ année</span></div><button class="sw ${on?'on':''}" data-mod="${id}" aria-label="${on?'Fermer':'Ouvrir'} ${n}"><i></i></button></div>`; }).join('')}</div>`;
   $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Clés des modules</h2>
     <p class="sm muted" style="margin-top:0">Pour ajouter ou corriger un module dans une nouvelle discussion avec Claude : téléchargez les clés et joignez le fichier à la discussion. Ne les publiez jamais ailleurs.</p>
-    <div class="row"><button id="kdl">Télécharger les clés</button></div>
+    <div class="row"><button id="kdl">Télécharger les clés</button><button id="mke">Créer les essais Pneumo et Infectieuses</button></div>
     <p class="sm muted" style="margin:14px 0 6px">Installer la clé d'un nouveau module (fichier <code>cles-…json</code> donné par Claude) :</p>
     <div class="row"><input type="file" id="kup" accept=".json,application/json" style="flex:1"><button class="navy" id="kgo">Installer</button></div></div>`);
   $('#app').insertAdjacentHTML('beforeend',`<div class="card"><h2>Retrouver l'origine d'une copie</h2>
@@ -162,6 +174,8 @@ function draw(){
     const h=parseInt(m[1].replace(/\u200b/g,'0').replace(/\u200c/g,'1'),2);
     const hit=Object.entries(U).filter(([uid])=>{ let k=0; for(const c of uid) k=(k*31+c.charCodeAt(0))>>>0; return k===h; });
     out.innerHTML=hit.length?hit.map(([uid,v])=>`<b>${esc((v.profile&&v.profile.name)||'—')}</b> · ${esc((v.profile&&v.profile.email)||'')} · <span class="code">${pcode(uid)}</span>`).join('<br>'):'Signature trouvée, mais aucun compte inscrit ne correspond.'; };
+  $('#mke').onclick=async()=>{ const b=$('#mke'); if(b.disabled) return; b.disabled=true; toast('Création des essais…');
+    try{ const done=[]; for(const id of ['pneumo','infec']) done.push(MN[id]+' : '+await makeEssai(id)+' questions'); alert('✓ Essais créés\n\n'+done.join('\n')); }catch(e){ alert('Essais non créés : '+e.message); } b.disabled=false; };
   $('#kdl').onclick=async()=>{ try{ const k=await api('/secret'); const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(k||{},null,1)],{type:'application/json'})); a.download='cles-medlagh.json'; a.click(); }catch(e){ toast(e.message); } };
   $('#kgo').onclick=async()=>{ const f=$('#kup').files[0]; if(!f) return toast('Choisissez le fichier de clés');
