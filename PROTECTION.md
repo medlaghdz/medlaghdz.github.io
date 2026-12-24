@@ -105,3 +105,5 @@ Règles Firebase : comme `tpneumo` et `pneumo`. Cours du lecteur `mod/infec/cour
 ## 24/12/2026 : module Neurologie (4e année)
 Module `neuro4` (à ne pas confondre avec `neuro`, 3e année), corrections courtes, sans captures ni essai (`notrial:1`).
 Clés `secret/tneuro4` et `secret/neuro4`, installées depuis admin.html. Règles Firebase : comme `tcardio` et `cardio`.
+
+Module `hemonco` (Hémato-oncologie, 4e année, 70 QCM : 2020/2021 = 20, 2022/2023 = 50). Clés `secret/themonco` (texte) et `secret/hemonco` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
