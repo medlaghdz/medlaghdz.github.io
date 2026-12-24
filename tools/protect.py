@@ -6,8 +6,8 @@ Les clés ne sont JAMAIS dans le dépôt : variables d'environnement MEDLAGH_K5,
 Usage : MEDLAGH_K5=... MEDLAGH_KPEDIA=... MEDLAGH_K6=... MEDLAGH_KSYS=... python3 tools/protect.py ."""
 import os,re,sys,base64
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-K={n:base64.b64decode(os.environ['MEDLAGH_K'+n.upper()]) for n in ('5','pedia','6','sys','endo','neuro','pharma','anapath','immuno','parasito','endo3','micro','digest','psy','pneumo','cardio','infec','neuro4','hemonco') if os.environ.get('MEDLAGH_K'+n.upper())}
-KEYN={'hemonco':'hemonco','neuro4':'neuro4','infec':'infec','cardio':'cardio','pneumo':'pneumo','psy':'psy','digest':'digest','micro':'micro','endo3':'endo3','parasito':'parasito','immuno':'immuno','anapath':'anapath','pharma':'pharma','gygy':'5','pedia':'pedia','endo':'endo','neuro':'neuro','ste':'6','sys':'sys'}
+K={n:base64.b64decode(os.environ['MEDLAGH_K'+n.upper()]) for n in ('5','pedia','6','sys','endo','neuro','pharma','anapath','immuno','parasito','endo3','micro','digest','psy','pneumo','cardio','infec','neuro4','hemonco','hge') if os.environ.get('MEDLAGH_K'+n.upper())}
+KEYN={'hge':'hge','hemonco':'hemonco','neuro4':'neuro4','infec':'infec','cardio':'cardio','pneumo':'pneumo','psy':'psy','digest':'digest','micro':'micro','endo3':'endo3','parasito':'parasito','immuno':'immuno','anapath':'anapath','pharma':'pharma','gygy':'5','pedia':'pedia','endo':'endo','neuro':'neuro','ste':'6','sys':'sys'}
 PROT=re.compile(r'^(mod/[^/]+/.+|cours/.+|of2/.+|imgs\.json|oimg2\.json|tmpimg\.json|courses\.json|STE_[^/]+\.pdf)$')
 root=sys.argv[1] if len(sys.argv)>1 else '.'; n=0
 for dp,dn,fn in os.walk(root):

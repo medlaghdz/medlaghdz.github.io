@@ -108,3 +108,5 @@ Essai gratuit : `mod/neuro4-essai.enc` (clé `eneuro4`, examen 2019/2020 sauf se
 Clés `secret/tneuro4` et `secret/neuro4`, installées depuis admin.html. Règles Firebase : comme `tcardio` et `cardio`.
 
 Module `hemonco` (Hémato-oncologie, 4e année, 70 QCM : 2020/2021 = 20, 2022/2023 = 50). Clés `secret/themonco` (texte) et `secret/hemonco` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
+
+Module `hge` (Gastro-entérologie, 4e année, 217 questions : 2023/2024 = 60, 2022/2023 = 50, 2021/2022 = 37, 2019 = 60, QROC = 10). Clés `secret/thge` (texte) et `secret/hge` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
