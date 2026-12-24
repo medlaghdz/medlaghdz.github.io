@@ -87,3 +87,10 @@ Le livre est lisible dans la plateforme (Drive promo → Livre), sans téléchar
 Module `psy` (120 QCM à combinaisons, 2 variantes de 60 dont 50 communes), générés à partir des notes QCM de la 2e rotation 2025/2026.
 Clés `secret/tpsy` (texte) et `secret/psy` (captures), installées depuis admin.html → « Installer ». Règles Firebase : comme `tendo` et `endo` (pack 5e année).
 Captures du livre « Psychiatrie en poche » : `mod/psy/kp3/*.x`, dans annee5. Une remarque (`warn`) qui commence par « QCM générés » s'affiche avant la réponse.
+
+## 24/12/2026 : module Pneumo-phtisiologie (4e année, premier module de l'année)
+Module `pneumo` (118 QCM : 2023/2024 = 60, 2022/2023 = 58 ; Q55 et Q56 de 2022/2023 absentes, page manquante au scan).
+Clés `secret/tpneumo` (texte) et `secret/pneumo` (captures `mod/pneumo/of3/`, images des sujets `imgs.json`), installées depuis admin.html → « Installer ».
+Règles Firebase : comme `tdigest` et `digest`, avec `exp/4`. Fichiers dans ce dépôt (pas dans annee5/annee6).
+Cours du lecteur `mod/pneumo/cours/*.pdf.x` : clé `cck` du paquet, comme en 3e année. NE PAS les chiffrer avec protect.py.
+Le Pack 4e année reste « bientôt » (`PACKS[4]`) tant que son prix n'est pas fixé.
