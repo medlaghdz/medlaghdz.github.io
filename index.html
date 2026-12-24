@@ -1521,7 +1521,7 @@ const MODS=[
  {id:'pneumo',y:4,kc:'pneumo',name:'Pneumo-phtisiologie',sub:'Cas cliniques et QCM',nq:118,nex:2,ntip:118,ncard:0,notrial:1},
  {id:'hemonco',y:4,kc:'hemonco',name:'Hémato-oncologie',sub:'Hématologie et oncologie · 4e année',nq:70,nex:2,ntip:0,ncard:0,notrial:1},
  {id:'cardio',y:4,kc:'cardio',name:'Cardiologie',sub:'Cas cliniques, QCM et QROC · 4e année',nq:149,nex:5,ntip:0,ncard:0,notrial:1},
- {id:'neuro4',y:4,kc:'neuro4',name:'Neurologie',sub:'Neurologie et neurochirurgie · 4e année',nq:155,nex:5,ntip:0,ncard:0,notrial:1},
+ {id:'neuro4',y:4,kc:'neuro4',name:'Neurologie',sub:'Neurologie et neurochirurgie · 4e année',nq:155,nex:5,ntip:0,ncard:0},
  {id:'neuro',y:3,kc:'neuro',name:'Neuro-sensorielle (UEI 2)',sub:'Sémiologie neurologique, locomotrice et cutanée',nq:237,nex:4,ntip:237,ncard:0},
  {id:'pharma',y:3,kc:'pharma',name:'Pharmacologie',book:'Pharmaco en bolus',sub:'Pharmacologie générale et SNA · 3e année',nq:130,nex:2,ntip:129,ncard:0},
  {id:'anapath',y:3,kc:'anapath',name:'Anatomie pathologique',book:'Anapath en poche',sub:'Anapath générale · 3e année',nq:140,nex:3,ntip:68,ncard:0},
@@ -1547,7 +1547,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261224143030';   // version du build (remplacée à la compilation)
+const BUILDV='20261224150507';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -3121,7 +3121,7 @@ const GBTN=`<button class="gog" data-a="signin"><svg viewBox="0 0 48 48" width="
    rcpt/<uid>/y<année>       photo du reçu (JPEG compressé), lue seulement par l'étudiant et l'administrateur */
 const TG='https://t.me/+FBd2UbkqAoVhYzdk';
 const PAY={ccp:'0029093144',cle:'16',rip:'00799999002909314416'};
-const PACKS={1:{soon:1},2:{soon:1},3:{price:800,old:900,trial:1},4:{soon:1},5:{price:400,old:600},6:{price:600,old:900}};
+const PACKS={1:{soon:1},2:{soon:1},3:{price:800,old:900,trial:1},4:{price:400,old:600,trial:1},5:{price:400,old:600},6:{price:600,old:900}};
 /* prix affiché : ancien prix barré puis prix actuel */
 const prH=(P,u)=>`${P.old?`<s class="pold">${P.old} ${u}</s> `:''}${P.price} ${u}`;
 const PACK_END=Date.parse('2027-09-01T00:00:00+01:00');    // fin des packs 2026-2027
@@ -3161,7 +3161,7 @@ function packCard(y){ const P=PACKS[y], ms=packMods(y), e=expY(y), p=payOf(y);
     <div class="pkp">${P.old?`<s class="pold">${P.old}</s> `:''}${P.price} <small>DA</small></div>${st}
     <span class="mgo">${e?'Voir le pack':'Choisir ce pack'} §next§</span></button>`; }
 function shopFoot(){ return `<p class="tghelp">En cas de problème, <a href="${TG}" target="_blank" rel="noopener">n'hésitez pas à nous contacter</a>.</p>`; }
-const PKC={1:'#64748b',2:'#64748b',3:'#0f766e',4:'#64748b',5:'#c2410c',6:'#9d174d'};
+const PKC={1:'#64748b',2:'#64748b',3:'#0f766e',4:'#4d7c0f',5:'#c2410c',6:'#9d174d'};
 const ORD=y=>y===1?'1<sup>ère</sup>':y+'<sup>e</sup>';
 const firstName=()=>((AU.node&&AU.node.profile&&AU.node.profile.name)||(AU.u&&AU.u.name)||'').split(' ')[0];
 function shopNotes(){ const t=trialInfo(), n=[];
@@ -3188,7 +3188,7 @@ function vWelcome(){ const t=trialInfo(), pre=firstName();
    <p class="wk">Faculté de médecine de Laghouat · 2026-2027</p>
    <h2 class="wh">Bienvenue${pre?', '+esc(pre):''}</h2>
    <section class="wcard"><h3>${ico('card',20)} Vous n'avez pas encore d'abonnement</h3>
-     <p>Vos modules sont vides. Prenez le pack de votre année pour ouvrir ses examens, ses questions corrigées et les captures du cours${t?'':`, ou essayez un module de 3<sup>e</sup> année gratuitement pendant 4 jours`}.</p>
+     <p>Vos modules sont vides. Prenez le pack de votre année pour ouvrir ses examens, ses questions corrigées et les captures du cours${t?'':`, ou essayez un module de 3<sup>e</sup> ou de 4<sup>e</sup> année gratuitement pendant 4 jours`}.</p>
      <div class="wact"><button class="go or" data-a="packs">Voir les packs</button>${t?'':`<button class="wtry" data-a="trialgo">Essayer gratuitement</button>`}</div></section>
    ${shopNotes()}
   </div>`; }
@@ -3252,11 +3252,11 @@ function vTrial(){ const t=trialInfo(), ms=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y]
   else if(!CFGS.open) body=`<div class="shopnote">Les essais gratuits sont fermés pour le moment. Vous pouvez acheter le pack directement.</div>`;
   else body=`<p class="pkn">Choisissez <b>un seul module</b>. Il s'ouvre tout de suite, pendant <b>4 jours</b>. Vous ne pourrez pas changer de module ensuite.</p>
      <div class="mcards">${ms.map(m=>`<button class="mcard${S.tsel===m.id?' sel':''}" data-a="tsel" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
-       <div class="mcs">${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
+       <div class="mcs">${/année/.test(m.sub)?'':ORD(m.y)+' année · '}${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
      <p class="gerr" id="trerr" role="alert">${esc(S.trerr||'')}</p>
      <button class="go or" data-a="trialok" ${S.tsel&&!S.trbusy?'':'disabled'}>${S.trbusy?'Activation…':S.tsel?`Activer l'essai : ${esc(MOD[S.tsel].name)}`:'Choisissez un module'}</button>`;
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
-   <h2 class="hello">Essai gratuit · 4 jours</h2><p class="pkn" style="margin-top:-6px">Un seul module de 3<sup>e</sup> année, un seul essai par compte.</p><div class="trw">${body}</div>`; }
+   <h2 class="hello">Essai gratuit · 4 jours</h2><p class="pkn" style="margin-top:-6px">Un seul module de 3<sup>e</sup> ou de 4<sup>e</sup> année, un seul essai par compte.</p><div class="trw">${body}</div>`; }
 /* ===== Fenêtre de félicitations : billet d'accès devant la faculté, feu d'artifice en boucle qui écrit le prénom ===== */
 const prenom=()=>{ const n=String((AU.u&&AU.u.name)||'').trim().split(/\s+/)[0].slice(0,14); return n?n[0].toUpperCase()+n.slice(1).toLowerCase():''; };
 function feteHTML(o){ const n=prenom();

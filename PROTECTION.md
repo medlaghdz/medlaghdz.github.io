@@ -93,7 +93,7 @@ Module `pneumo` (118 QCM : 2023/2024 = 60, 2022/2023 = 58 ; Q55 et Q56 de 2022/2
 Clés `secret/tpneumo` (texte) et `secret/pneumo` (captures `mod/pneumo/of3/`, images des sujets `imgs.json`), installées depuis admin.html → « Installer ».
 Règles Firebase : comme `tdigest` et `digest`, avec `exp/4`. Fichiers dans ce dépôt (pas dans annee5/annee6).
 Cours du lecteur `mod/pneumo/cours/*.pdf.x` : clé `cck` du paquet, comme en 3e année. NE PAS les chiffrer avec protect.py.
-Le Pack 4e année reste « bientôt » (`PACKS[4]`) tant que son prix n'est pas fixé.
+Pack 4e année en vente depuis le 24/12/2026 : 400 DA (ancien prix 600), essai gratuit 4 jours.
 
 ## 24/12/2026 : module Maladies infectieuses (4e année)
 Module `infec` (159 questions : 2025/2026 P1 = 50, P2 = 50, 2022/2023 = 39, 2019/2020 = 20, dont 15 QROC et 1 association).
@@ -103,7 +103,8 @@ Clés `secret/tinfec` (texte) et `secret/infec` (captures `mod/infec/of3/`), ins
 Règles Firebase : comme `tpneumo` et `pneumo`. Cours du lecteur `mod/infec/cours/*.pdf.x` : clé `cck` du paquet, NE PAS les chiffrer avec protect.py.
 
 ## 24/12/2026 : module Neurologie (4e année)
-Module `neuro4` (à ne pas confondre avec `neuro`, 3e année), corrections courtes, sans captures ni essai (`notrial:1`).
+Module `neuro4` (à ne pas confondre avec `neuro`, 3e année), corrections courtes, sans captures.
+Essai gratuit : `mod/neuro4-essai.enc` (clé `eneuro4`, examen 2019/2020 sauf ses 10 dernières questions), à régénérer en même temps que `mod/neuro4.enc`.
 Clés `secret/tneuro4` et `secret/neuro4`, installées depuis admin.html. Règles Firebase : comme `tcardio` et `cardio`.
 
 Module `hemonco` (Hémato-oncologie, 4e année, 70 QCM : 2020/2021 = 20, 2022/2023 = 50). Clés `secret/themonco` (texte) et `secret/hemonco` (captures, à venir). Règles Firebase : comme `tcardio` et `cardio`.
