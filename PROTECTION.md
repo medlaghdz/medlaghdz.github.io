@@ -82,3 +82,8 @@ Cours remplacé : augmenter `cv` du module dans `RES` (sinon les appareils garde
 Explications au format neuro (titres, étapes numérotées, astuces en carte). Captures du cours = slide entière (`mod/endo/of3/`),
 captures du livre « Endocrinologie en poche » (`mod/endo/kp3/`), avec la lettre de la proposition ; fichiers `.x` dans annee5 (clé `secret/endo`).
 Le livre est lisible dans la plateforme (Drive promo → Livre), sans téléchargement : `mod/endo/cours/poche.enc`, chiffré avec la clé texte `tendo`.
+
+## 24/12/2026 : module Psychiatrie (5e année)
+Module `psy` (120 QCM à combinaisons, 2 variantes de 60 dont 50 communes), générés à partir des notes QCM de la 2e rotation 2025/2026.
+Clés `secret/tpsy` (texte) et `secret/psy` (captures), installées depuis admin.html → « Installer ». Règles Firebase : comme `tendo` et `endo` (pack 5e année).
+Captures du livre « Psychiatrie en poche » : `mod/psy/kp3/*.x`, dans annee5. Une remarque (`warn`) qui commence par « QCM générés » s'affiche avant la réponse.
