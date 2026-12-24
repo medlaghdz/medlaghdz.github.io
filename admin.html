@@ -97,8 +97,9 @@ $('#out').onclick=()=>signOut(auth).then(()=>location.reload());
 $('#rf').onclick=()=>load();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&auth.currentUser) load(true); });
 /* extrait d'essai : examen le plus ancien, sans ses 10 dernières questions ; enregistré dans /essai/<module> */
-function essaiOf(d){ const yr=x=>+((String(x[1]).match(/\d{4}/)||[9999])[0]);
-  const E=d.exams.reduce((a,b)=>yr(b)<=yr(a)?b:a)[0], qs=d.q.filter(q=>q.exam===E), n=Math.min(10,Math.floor(qs.length/2)), q=qs.slice(0,qs.length-n);
+function essaiOf(d,want){ const yr=x=>+((String(x[1]).match(/\d{4}/)||[9999])[0]);
+  const W=want&&d.exams.find(x=>yr(x)===want); if(want&&!W) throw new Error('examen '+want+' introuvable');
+  const E=(W||d.exams.reduce((a,b)=>yr(b)<=yr(a)?b:a))[0], qs=d.q.filter(q=>q.exam===E), n=Math.min(10,Math.floor(qs.length/2)), q=qs.slice(0,qs.length-n);
   const cs=new Set(q.map(x=>x.case).filter(Boolean));
   return {...d,q,exams:d.exams.filter(x=>x[0]===E),cases:Object.fromEntries(Object.entries(d.cases||{}).filter(([k])=>cs.has(k))),essai:1,
     lock:{tail:{exam:E,n},exams:d.exams.filter(x=>x[0]!==E).map(([k,l])=>[k,l,d.q.filter(x=>x.exam===k).length])}}; }
@@ -107,7 +108,8 @@ async function makeEssai(id){ const u=s=>Uint8Array.from(atob(s.trim()),c=>c.cha
   const r=await fetch('mod/'+id+'.enc',{cache:'no-store'}); if(!r.ok) throw new Error('module '+id+' introuvable'); const raw=u(await r.text());
   const key=await crypto.subtle.importKey('raw',u(k),'AES-GCM',false,['decrypt']);
   const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))));
-  const e=essaiOf(d); await api('/essai/'+id,'PUT',JSON.stringify(e)); return e.q.length; }
+  const e=essaiOf(d,{infec:2022}[id]);   // Infectieuses : examen 2022/2023 (celui de 2019/2020 est trop court)
+   await api('/essai/'+id,'PUT',JSON.stringify(e)); return e.q.length; }
 async function load(quiet){
   try{ [U,CF,MS]=await Promise.all([api('/users'),api('/cfg'),api('/mods')]); U=U||{}; CF=CF||{}; MS=MS||{}; draw(); if(!quiet) toast('✓ À jour'); }
   catch(e){ $('#app').innerHTML=`<div class="warn"><b>${esc(e.message)}</b></div>`; }
