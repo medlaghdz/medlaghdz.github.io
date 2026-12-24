@@ -101,3 +101,7 @@ P2 reprend les 50 questions de P1 avec les propositions dans un autre ordre (ét
 Sujet 2025/2026 : Q51 à Q60 absentes (page manquante au scan) ; Q50 : propositions D et E ajoutées (absentes du scan).
 Clés `secret/tinfec` (texte) et `secret/infec` (captures `mod/infec/of3/`), installées depuis admin.html → « Installer ».
 Règles Firebase : comme `tpneumo` et `pneumo`. Cours du lecteur `mod/infec/cours/*.pdf.x` : clé `cck` du paquet, NE PAS les chiffrer avec protect.py.
+
+## 24/12/2026 : module Neurologie (4e année)
+Module `neuro4` (à ne pas confondre avec `neuro`, 3e année), corrections courtes, sans captures ni essai (`notrial:1`).
+Clés `secret/tneuro4` et `secret/neuro4`, installées depuis admin.html. Règles Firebase : comme `tcardio` et `cardio`.
