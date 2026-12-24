@@ -1370,10 +1370,29 @@ html,body{overflow-x:clip;max-width:100%}
 .cp-q svg{overflow:visible;pointer-events:none}
 .cp-c svg{position:absolute;left:-7px;top:-7px;width:32px;height:32px}
 .cp-q>svg{width:24px;height:24px;margin-left:5px;flex:none}
-.cp-l{list-style:none;columns:2 300px;column-gap:44px;margin:10px 0 0;padding:0}
-.cp-l li{break-inside:avoid;display:flex;align-items:baseline;gap:8px;font-size:15.5px;line-height:1.3;padding:4px 0;min-height:38px}
-.cp-l li span{min-width:0}.cp-l u{flex:1;min-width:14px;border-bottom:1.5px dotted var(--cpk);opacity:.7;text-decoration:none}
-.cp-l em{font-family:Cedar,cursive;font-style:normal;font-size:24px;color:var(--cpr);line-height:1.2;white-space:nowrap}
+.cp-z>.cp-big{color:var(--cpink);font-size:clamp(25px,3.4vw,36px);font-weight:900;line-height:1.22;letter-spacing:-.015em;margin:10px 0 12px;max-width:24em;text-wrap:balance}
+.cp-big span{position:relative;color:var(--cpr);white-space:nowrap}
+.cp-big svg{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.34em;overflow:visible}
+.cp-e{margin-top:16px}
+.cp-m{display:block;width:calc(100% + 16px);margin:0 -8px;padding:5px 8px 0;text-align:left;border:0;background:none;color:inherit;border-radius:8px}
+button.cp-m:hover,button.cp-m.on{background:var(--cph)}
+.cp-ml{position:relative;z-index:1;display:flex;gap:10px;align-items:baseline;font-size:15.5px;font-weight:500;line-height:1.3;text-shadow:0 0 3px var(--cp),0 0 3px var(--cp),0 0 4px var(--cp)}
+.cp-ml b{margin-left:auto;white-space:nowrap;font-weight:700;color:var(--cpr)}.cp-ml b.k{color:var(--cpb)}.cp-ml b.z{color:var(--cpm)}
+.cp-mt{position:relative;display:block;height:26px;margin-top:4px;background:repeating-linear-gradient(90deg,var(--cpl) 0 1px,transparent 1px 25%);border-right:1px solid var(--cpl)}
+.cp-mt i{position:absolute;top:0;bottom:0;min-width:2px;transform-origin:0 50%;transform:scaleX(0);animation:cpGx var(--cpt) calc(var(--cpd) - var(--cpo,0s)) cubic-bezier(.3,0,.2,1) forwards}
+@keyframes cpGx{to{transform:none}}
+.cp-mt .k{background:var(--cpb)}
+.cp-mt .g{background:repeating-linear-gradient(115deg,var(--cpr) 0 3px,transparent 3px 7px),rgba(196,22,28,.24)}
+.cp-mt .z{background:repeating-linear-gradient(115deg,var(--cpk) 0 2px,transparent 2px 7px),rgba(138,144,160,.18)}
+.cp-mt u{position:absolute;top:26px;height:39px;border-left:1.5px dashed var(--cpk);opacity:0;animation:cpFd .2s calc(var(--cpd) + var(--cpt) - var(--cpo,0s)) forwards}
+@keyframes cpFd{to{opacity:1}}
+.cp-ax{display:flex;justify-content:space-between;font-size:13px;color:var(--cpm);margin-top:6px;font-variant-numeric:tabular-nums}
+.cp-w8 .cp-mt i,.cp-w8 .cp-mt u,.cp-w8 .cp-p{animation-play-state:paused}
+.cp-x{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--cph);border-radius:12px;padding:12px 14px;margin:4px 0 12px}
+.cp-x>div{flex:1 1 220px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px;color:var(--cpm)}
+.cp-x>div button{min-width:38px;height:36px;padding:0 8px;border-radius:8px;border:1.3px solid var(--cpr);background:var(--cp);color:var(--cpr);font-weight:700;font-size:14.5px}
+.cp-x .cp-b{min-height:44px}
+.cp-ok{margin:16px 0 0!important;padding-top:14px;border-top:1.5px solid var(--cpl)}.cp-ok b{color:var(--cpb)}
 .cp-f{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;justify-content:center;pointer-events:none;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
 .cp-f>div{pointer-events:auto;width:min(100%,560px);background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 14px 44px rgba(0,0,0,.36);padding:16px 18px;animation:cpUp .34s cubic-bezier(.2,.9,.25,1)}
 .cp-f.cp-fx>div{animation:none}
@@ -1392,7 +1411,7 @@ html,body{overflow-x:clip;max-width:100%}
  .cp-z{padding:20px 12px}.cp-s{columns:2;column-gap:8px}.cp-q{gap:3px}.cp-q>b{width:22px;margin-right:1px;font-size:12px}.cp-c{gap:4px 2.5px}.cp-c i{width:19px}.cp-c em{width:104px}.cp-q>svg{margin-left:2px;width:20px}
 }
 @media(max-width:374px){.cp-c i{width:17px;font-size:10px}.cp-c em{width:95px}.cp-q>svg{width:18px}}
-@media(prefers-reduced-motion:reduce){.cp-p{animation:none;stroke-dashoffset:0}.cp-r span{animation:none;opacity:1}.cp-f>div{animation:none}}
+@media(prefers-reduced-motion:reduce){.cp-p{animation:none;stroke-dashoffset:0}.cp-mt i{animation:none;transform:none}.cp-mt u{animation:none;opacity:1}.cp-r span{animation:none;opacity:1}.cp-f>div{animation:none}}
 </style>
 
 </head><body>
@@ -3194,7 +3213,7 @@ const CPKO=[['M4 4C10 9 15 15 21 21','M21 3C15 9 9 15 3 22'],['M3 5C9 10 16 15 2
 function cpSt(id){ const s=S.sess,q=QI[id],a=s.ans[id]; if(!a) return 'un'; if(q.type==='open'&&!a.self) return 'qr'; if(a.ok) return 'ok';
   return q.type!=='open'&&q.type!=='match'&&!(a.ch||[]).length?'un':'ko'; }
 const cpLow=n=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(n)&&!/^[A-ZÀ-Ý]\S*\s[A-ZÀ-Ý]/.test(n)?n[0].toLowerCase()+n.slice(1):n;
-let CPSEEN='', CPT=0, CPF=null;   // session affichée, début de l'animation, fiche ouverte
+let CPSEEN='', CPT=0, CPF=null, CPL=0, CPC=null, CPA=false;   // session affichée, début de l'animation, fiche ouverte
 function vEnd(){
   const s=S.sess, ids=s.ids, n=ids.length, an=ids.filter(i=>s.ans[i]), ok=an.filter(i=>s.ans[i].ok).length;
   const st=ids.map(cpSt), wrong=ids.filter(i=>!(s.ans[i]&&s.ans[i].ok)), nun=st.filter(x=>x==='un').length, nqr=st.filter(x=>x==='qr').length, nko=n-ok-nun-nqr;
@@ -3206,7 +3225,7 @@ function vEnd(){
     note>=16?'Excellent travail.'+(top?` Reste à revoir : ${W[0]}.`:''):note>=10?`${note>=13?'Bon travail.':'Travail correct.'}`+(top?` À reprendre en priorité : ${top}.`:' Reprenez vos erreurs.'):
     'Des bases à consolider.'+(top?` Commencez par : ${top}.`:' Relisez le cours, puis recommencez.');
   const [sv,end]=cpNote(note.toFixed(1).replace(/\.0$/,'').replace('.',','));
-  const sk=s.start+'|'+an.length+'|'+ok, now=Date.now(); if(CPSEEN!==sk){ CPSEEN=sk; CPT=now; CPF=null; }   // page redessinée : l'animation continue où elle en était
+  const sk=s.start+'|'+an.length+'|'+ok, now=Date.now(); if(CPSEEN!==sk){ CPSEEN=sk; CPT=now; CPF=null; CPL=0; CPC=null; CPA=false; }   // page redessinée : l'animation continue où elle en était
   if(CPF!=null) setTimeout(()=>{ if(S.view==='end'&&CPF!=null) cpFiche(CPF,true); },0);
   const step=Math.min(.085,3.2/n);
   const rows=ids.map((id,i)=>{ const q=QI[id], a=s.ans[id]||{}, x=st[i], fx=i>79, d=.5+i*step, shown=x!=='un'||s.finished;
@@ -3224,7 +3243,27 @@ function vEnd(){
    <p class="cp-r">${rem.split(' ').map((w,i)=>`<span style="--cpd:${(end+.15+i*.13).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</p></div>
    <div class="cp-z"><div class="cp-a"><button class="cp-b o" data-a="review">Voir la correction</button>${redo?`<button class="cp-b l" data-a="redo">${redo}</button>`:''}<button class="cp-b t" data-a="home">Accueil</button></div></div>
    <div class="cp-z"><h2>Votre feuille de réponses</h2><p>${ok} juste${ok>1?'s':''}${nko?`, ${nko} fausse${nko>1?'s':''}`:''}${nun?`, ${nun} sans réponse`:''}${nqr?`, ${nqr} QROC à évaluer dans la correction`:''}. ${nko||(nun&&s.finished)?'En rouge, le correcteur : entouré, il fallait le cocher ; barré, il ne fallait pas. ':''}Touchez une ligne pour revoir la question.</p><div class="cp-s">${rows}</div></div>
-   ${L.length>1?`<div class="cp-z"><h2>Par cours</h2><ul class="cp-l">${L.map(([c,[o,t]])=>`<li><span>${esc(CN[c]||'Sans cours')}</span><u></u><em>${o}/${t}</em></li>`).join('')}</ul></div>`:''}</div></div>`;
+   ${L.length>1?cpStairs(L,ok,n,nun):''}</div></div>`;
+}
+/* l'escalier : de la note obtenue jusqu'à 20, une marche par cours à reprendre, la plus grande d'abord */
+function cpStairs(L,ok,n,nun){
+  const s=S.sess, f=x=>{ const v=x.toFixed(1).replace(/\.0$/,'').replace('.',','); return v==='0'&&x>0?'0,1':v; }, pc=x=>(x*100/n).toFixed(3)+'%';
+  const B=L.map(([c,[o,t]])=>({c,o,t,e:t-o})).filter(x=>x.e).sort((a,b)=>b.e-a.e||a.o/a.t-b.o/b.t), G=L.filter(([,[o,t]])=>o===t);
+  const T=CPA||B.length<8?B:B.slice(0,6), R=B.slice(T.length), P=x=>x/n*20, nm=c=>esc(CN[c]||'Sans cours');
+  const k=B.slice(0,3), kp=P(k.reduce((a,x)=>a+x.e,0)), pts=`<span>${f(kp)} point${kp>=2?'s':''}<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path class="cp-p" pathLength="1" vector-effect="non-scaling-stroke" d="M1 6C22 2 46 3 99 4C70 5 40 6 16 9" stroke-width="3" style="--cpd:.9s;--cpt:.5s"/></svg></span>`;
+  const head=!B.length?'Aucune lacune : tous les cours sont acquis.':nun&&!s.finished?`Il reste ${nun} question${nun>1?'s':''} à faire dans cette session.`:
+    k.length>1?`Vos ${k.length===3?'trois':'deux'} plus grosses lacunes coûtent ${pts} sur 20.`:`Une seule lacune : elle coûte ${pts} sur 20.`;
+  const st=Math.min(.33,2/Math.max(1,T.length)); let x=ok, h=`<div class="cp-m"><span class="cp-ml">Votre note<b class="k">${f(P(ok))} / 20</b></span><span class="cp-mt">${ok?`<i class="k" style="left:0;width:${pc(ok)};--cpd:.15s;--cpt:.7s"></i>`:''}${B.length?`<u style="left:${pc(ok)};--cpd:.15s;--cpt:.7s"></u>`:''}</span></div>`;
+  T.forEach((d,i)=>{ const v=`--cpd:${(.85+i*st).toFixed(2)}s;--cpt:${st.toFixed(2)}s`, on=CPC===d.c, end=i===T.length-1&&!R.length;
+    h+=`<button class="cp-m${on?' on':''}" data-a="cpc" data-v="${esc(d.c)}" aria-expanded="${on}"><span class="cp-ml">${nm(d.c)}<b>+${f(P(d.e))}</b></span><span class="cp-mt"><i class="g" style="left:${pc(x)};width:${pc(d.e)};${v}"></i>${end||on?'':`<u style="left:${pc(x+d.e)};${v}"></u>`}</span></button>`; x+=d.e;
+    if(on){ const q=s.ids.map((id,j)=>[id,j]).filter(([id])=>QI[id].c===d.c&&!(s.ans[id]&&s.ans[id].ok));
+      h+=`<div class="cp-x"><div>${q.length} sur ${d.t} à revoir : ${q.map(([,j])=>`<button data-a="cpq" data-v="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join('')}</div><button class="cp-b o" data-a="cpredo" data-v="${esc(d.c)}">${q.length>1?`Refaire ces ${q.length} questions`:'Refaire cette question'}</button></div>`; } });
+  if(R.length) h+=`<button class="cp-m" data-a="cpall"><span class="cp-ml"><span style="text-decoration:underline;text-underline-offset:4px">Voir les ${R.length} autres cours</span><b class="z">+${f(P(n-x))}</b></span><span class="cp-mt"><i class="z" style="left:${pc(x)};width:${pc(n-x)};--cpd:${(.85+T.length*st).toFixed(2)}s;--cpt:.32s"></i></span></button>`;
+  /* l'animation démarre quand l'escalier arrive à l'écran, et continue où elle en était si la page est redessinée */
+  if(!CPL) setTimeout(()=>{ const el=document.querySelector('.cp-w8'); if(!el) return; const go=()=>{ if(!CPL) CPL=Date.now(); el.classList.remove('cp-w8'); };
+    if(!('IntersectionObserver' in window)) return go(); const io=new IntersectionObserver(e=>{ if(e.some(z=>z.isIntersecting)){ io.disconnect(); go(); } },{threshold:.25}); io.observe(el); },0);
+  return `<div class="cp-z${CPL?'':' cp-w8'}" style="--cpo:${CPL?((Date.now()-CPL)/1000).toFixed(2):0}s"><h2>Vos lacunes</h2><p class="cp-big">${head}</p>${B.length?`<p>Chaque marche montre les points à gagner dans un cours, de votre note jusqu'à 20. Touchez un cours pour revoir ses questions.</p>
+   <div class="cp-e">${h}<div class="cp-ax"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>`:''}${G.length&&B.length?`<p class="cp-ok"><b>Sans erreur (${G.length} cours) :</b> ${G.map(([c])=>esc(cpLow(CN[c]||'Sans cours'))).join(', ')}.</p>`:''}</div>`;
 }
 /* fiche d'une question, ouverte en touchant une ligne de la copie */
 function cpFiche(i,go){
@@ -3850,6 +3889,9 @@ function act(a,v,el,ev){
     case 'lockprev': if(S.lockv>0){ S.lockv--; render(); } else { S.lockv=null; go(s.ids.length-1); } return;
     case 'locknext': if(S.lockv+1<lockTail(s)){ S.lockv++; render(); } return;
     case 'lockback': S.lockv=null; go(s.ids.length-1); return;
+    case 'cpc': CPC=CPC===v?null:v; CPF=null; render(true); return;
+    case 'cpall': CPA=true; render(true); return;
+    case 'cpredo': { const l=s.ids.filter(i=>QI[i].c===v&&!(s.ans[i]&&s.ans[i].ok)); if(l.length) newSession(l,'Erreurs · '+(CN[v]||s.title)); return; }
     case 'cpq': cpFiche(v===''||v==null?null:+v,!!document.querySelector('.cp-f')); return;
     case 'jump': CPF=null; S.view='quiz'; go(+v); return;
     case 'finish': s.endAt=Date.now(); finishExam(); return;
