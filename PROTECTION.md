@@ -94,3 +94,10 @@ Clés `secret/tpneumo` (texte) et `secret/pneumo` (captures `mod/pneumo/of3/`, i
 Règles Firebase : comme `tdigest` et `digest`, avec `exp/4`. Fichiers dans ce dépôt (pas dans annee5/annee6).
 Cours du lecteur `mod/pneumo/cours/*.pdf.x` : clé `cck` du paquet, comme en 3e année. NE PAS les chiffrer avec protect.py.
 Le Pack 4e année reste « bientôt » (`PACKS[4]`) tant que son prix n'est pas fixé.
+
+## 24/12/2026 : module Maladies infectieuses (4e année)
+Module `infec` (159 questions : 2025/2026 P1 = 50, P2 = 50, 2022/2023 = 39, 2019/2020 = 20, dont 15 QROC et 1 association).
+P2 reprend les 50 questions de P1 avec les propositions dans un autre ordre (étiquette de répétition). Corriger une question de P1 = corriger aussi celle de P2.
+Sujet 2025/2026 : Q51 à Q60 absentes (page manquante au scan) ; Q50 : propositions D et E ajoutées (absentes du scan).
+Clés `secret/tinfec` (texte) et `secret/infec` (captures `mod/infec/of3/`), installées depuis admin.html → « Installer ».
+Règles Firebase : comme `tpneumo` et `pneumo`. Cours du lecteur `mod/infec/cours/*.pdf.x` : clé `cck` du paquet, NE PAS les chiffrer avec protect.py.
