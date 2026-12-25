@@ -1626,7 +1626,7 @@ const MODS=[
  {id:'anato',y:1,kc:'anato',en:1,name:'Anatomy',sub:'Limbs: bones, joints, muscles, nerves · 1st year',nq:116,nex:10,ntip:51,ncard:0,notrial:1},
  {id:'embryo',y:1,kc:'embryo',en:1,name:'Embryology',sub:'General embryology · 1st year',nq:97,nex:3,ntip:86,ncard:0,notrial:1},
  {id:'physio',y:1,kc:'physio',en:1,name:'Physiology',sub:'General physiology · 1st year',nq:70,nex:2,ntip:68,ncard:0,notrial:1},
- {id:'histo',y:1,kc:'histo',en:1,name:'Histology',sub:'Basic tissues · 1st year',nq:20,nex:1,ntip:20,ncard:0,notrial:1},
+ {id:'histo',y:1,kc:'histo',en:1,name:'Histology',sub:'Basic tissues · 1st year',nq:127,nex:4,ntip:127,ncard:0,notrial:1},
  {id:'ssh',y:1,kc:'ssh',en:1,name:'Health, Society and Humanity',sub:'SSH · ethics, deontology, public health · 1st year',nq:30,nex:1,ntip:27,ncard:0,notrial:1},
  {id:'biophy',y:1,kc:'biophy',en:1,name:'Biophysics',sub:'Solutions, electricity, optics · 1st year',nq:30,nex:3,ntip:29,ncard:0,notrial:1},
  {id:'biostat',y:1,kc:'biostat',en:1,name:'Biostatistics',sub:'Descriptive statistics, probability, tests · 1st year',nq:57,nex:4,ntip:48,ncard:0,notrial:1},
@@ -1648,7 +1648,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261225131615';   // version du build (remplacée à la compilation)
+const BUILDV='20261225173007';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
