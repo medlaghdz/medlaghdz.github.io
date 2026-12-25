@@ -1603,7 +1603,7 @@ function setData(d){ DATA=d; Q=d.q||[]; QI=Object.fromEntries(Q.map(q=>[q.id,q])
 const MODS=[
  {id:'gygy',y:5,name:'Gynécologie-Obstétrique',book:'Gynéco-Obstétrique en poche',sub:'Pr OUZIRI',     nq:189,nex:7,ntip:31, ncard:189},
  {id:'pedia',y:5,kc:'pedia',name:'Pédiatrie',book:'Pédiatrie en poche',boff:0,benc:1,sub:'Dr. KADI',nq:436,nex:8,ntip:185,ncard:0},
- {id:'endo',y:5,kc:'endo',name:'Endocrinologie',book:'Endocrinologie en poche',boff:0,benc:1,sub:'Dr H. BOUDINA',nq:199,nex:6,ntip:198,ncard:0},
+ {id:'endo',y:5,kc:'endo',name:'Endocrinologie',book:'Endocrinologie en poche',boff:0,benc:1,sub:'Dr H. BOUDINA',nq:239,nex:7,ntip:238,ncard:0},
  {id:'psy',y:5,kc:'psy',name:'Psychiatrie',book:'Psychiatrie en poche',sub:'5e année',nq:120,nex:2,ntip:99,ncard:0},
  {id:'ortho',y:5,kc:'ortho',name:'Orthopédie-Rhumatologie',sub:'Traumatologie, rhumatologie et MPR · 5e année',nq:189,nex:5,ntip:0,ncard:0,notrial:1},
  {id:'uro',y:5,kc:'uro',name:'Uro-néphrologie',sub:'Néphrologie et urologie · 5e année',nq:149,nex:5,ntip:0,ncard:0,notrial:1},
@@ -1648,7 +1648,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261225125116';   // version du build (remplacée à la compilation)
+const BUILDV='20261225131615';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -3107,7 +3107,7 @@ const kbdHTML=()=>!S.kbd?'':`<div class="kbp" data-a="kbd"><div class="kbbox" da
 /* remarques : seule la mention d'illisibilité s'affiche avant la réponse */
 function warnSplit(q){ const pre=[], post=[];
   for(const w of (q.warn||[])){
-    if(/^QCM générés/.test(w)){ pre.push('Remarque : '+w.replace(/\*\*/g,'')); continue; }   /* module sans sujet original : visible avant la réponse */
+    if(/^(QCM générés|Sujet reconstitué)/.test(w)){ pre.push('Remarque : '+w.replace(/\*\*/g,'')); continue; }   /* module sans sujet original : visible avant la réponse */
     if(/illisib/i.test(w)){ const m=w.match(/^(.*?illisib[^;:]*?)\s*[;:]\s*(.+)$/i);
       if(m){ pre.push(m[1].replace(/[\s.]*$/,'')+'.'); post.push(m[2].charAt(0).toUpperCase()+m[2].slice(1)); } else pre.push(w); }
     else post.push(w); }

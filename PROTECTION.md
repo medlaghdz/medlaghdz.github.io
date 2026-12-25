@@ -135,3 +135,7 @@ d'appareil, puis 1 fois tous les 30 jours ; sinon admin.html → « Appareils �
 Règles Firebase à ajouter sous `users/$uid` :
     "dev":  { "$t": { ".write": "auth != null && auth.uid === $uid && ($t === 'tel' || $t === 'tab' || $t === 'pc')" } },
     "sess": { ".write": "auth != null && auth.uid === $uid" }
+
+## 25/12/2026 : Endocrinologie (5e année), examen « 2025/2026 (rattrapage) »
+Clé d'examen `2026r`, 40 QCM : 29 du 2025/2026 (P1) et 11 des examens passés (Q1, 2, 8, 12, 15, 16, 17, 19, 20, 29, 37). Mêmes captures que les questions d'origine.
+Corriger une de ces questions = corriger aussi sa copie du rattrapage. Une remarque (`warn`) qui commence par « Sujet reconstitué » s'affiche avant la réponse.
