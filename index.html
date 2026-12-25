@@ -1883,6 +1883,54 @@ function reloadState(){                        // recharge l'état propre au mod
   S.fes=LS.get('mt_fes',[]).filter(k=>ex.some(e=>e[0]===k)); if(!S.fes.length&&S.fe) S.fes=[S.fe];
   S.open=new Set(); S.hideT=new Set(); S.drop=null; S.zoom=null; S.fl=null;
 }
+/* ===================== Anti-partage de compte (25/12/2026) =====================
+   Un compte = 1 téléphone + 1 tablette + 1 ordinateur, et une seule session active à la fois.
+   users/<uid>/dev/<tel|tab|pc>  {id, at, sw, swAt}   appareil lié à chaque type (sw = changements faits par l'étudiant)
+   users/<uid>/sess              {d, t, at, h}       appareil de la session active ; at = heure de connexion (s) ; h = prises de session (30 j)
+   Si Firebase refuse l'écriture (règles non publiées), rien n'est bloqué. L'administrateur n'est jamais concerné. */
+const DV={ id:'', t:'pc', at:0, other:null, canSw:false };
+DV.t=(()=>{ const ua=navigator.userAgent||'', tp=navigator.maxTouchPoints||0;
+  if(/iPad|Tablet|PlayBook|Silk|Kindle/i.test(ua)||(/Macintosh/.test(ua)&&tp>1)||(/Android/i.test(ua)&&!/Mobile/i.test(ua))) return 'tab';
+  if(/Mobi|iPhone|iPod|Android|Windows Phone|HarmonyOS/i.test(ua)) return 'tel'; return 'pc'; })();
+const DVN={tel:'téléphone',tab:'tablette',pc:'ordinateur'};
+try{ DV.id=localStorage.getItem('ml_dev')||''; if(!DV.id){ DV.id=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''); localStorage.setItem('ml_dev',DV.id); } }catch(e){ DV.id=''; }
+const DV_SW=2, DV_SWD=30*86400000;   // 2 changements libres d'appareil, puis 1 tous les 30 jours
+const jwtT=t=>{ try{ return +JSON.parse(atob(String(t).split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).auth_time||0; }catch(e){ return 0; } };
+const dvOff=()=>!DV.id||!AU.u||AU.u.email===ADMIN_EMAIL;
+async function sessClaim(S0){
+  const h=((S0&&S0.h)||[]).filter(x=>Date.now()-x<30*86400000).slice(-19); if(S0&&S0.d&&S0.d!==DV.id) h.push(Date.now());
+  try{ await fbW('PUT','/users/'+AU.u.uid+'/sess',{d:DV.id,t:DV.t,at:DV.at,h}); }catch(e){} }
+async function devGate(j,tok){
+  if(dvOff()) return null;
+  DV.at=Math.max(DV.at,jwtT(tok)); const s=j&&j.dev&&j.dev[DV.t], S0=j&&j.sess;
+  if(s&&s.id&&s.id!==DV.id){ DV.other=s; DV.canSw=(s.sw||0)<DV_SW||Date.now()-(s.swAt||0)>DV_SWD; return 'devfull'; }
+  if(!s){ try{ await fbW('PUT','/users/'+AU.u.uid+'/dev/'+DV.t,{id:DV.id,at:{'.sv':'timestamp'},sw:0}); }catch(e){} }
+  if(!DV.at) return null;
+  if(S0&&S0.d===DV.id){ DV.at=Math.max(DV.at,S0.at||0); return null; }
+  if(S0&&S0.d&&(S0.at||0)>DV.at) return 'kicked';            // connexion plus récente sur un autre appareil
+  await sessClaim(S0); return null;
+}
+function devOut(st){ AU.state=st; try{ for(const k of Object.keys(localStorage)) if(/^mt_k/.test(k)) localStorage.removeItem(k); }catch(e){}
+  for(const m of MODS) delete MCACHE[m.id]; swKeys(); LS.set('mt_auth',{uid:AU.u.uid,email:AU.u.email,ok:false}); S.view='mods'; render(); }
+async function devWatch(){
+  if(dvOff()||(AU.state!=='in'&&AU.state!=='shop')||navigator.onLine===false) return;
+  try{ if(window.__fbToken) AU.tok=await window.__fbToken();
+    const g=p=>fetch(SY.b()+'/users/'+AU.u.uid+'/'+p+'.json'+SY.q(),{cache:'no-store'}).then(r=>r.ok?r.json():undefined);
+    const [s,d]=await Promise.all([g('sess'),g('dev/'+DV.t)]); if(s===undefined||d===undefined) return;
+    if(d&&d.id&&d.id!==DV.id){ DV.other=d; DV.canSw=false; devOut('devfull'); return; }
+    if(!d) fbW('PUT','/users/'+AU.u.uid+'/dev/'+DV.t,{id:DV.id,at:{'.sv':'timestamp'},sw:0}).catch(()=>{});   // appareils remis à zéro par l'administrateur
+    if(s&&s.d&&s.d!==DV.id&&(s.at||0)>DV.at) devOut('kicked'); else if(!s) sessClaim(null);
+  }catch(e){} }
+setInterval(devWatch,150000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') devWatch(); });
+async function devAct(a){
+  if(!AU.u) return; const now=Math.floor(Date.now()/1000);
+  try{
+    if(a==='devswap'){ const o=DV.other||{}; await fbW('PUT','/users/'+AU.u.uid+'/dev/'+DV.t,{id:DV.id,at:{'.sv':'timestamp'},sw:(o.sw||0)+1,swAt:{'.sv':'timestamp'}}); }
+    const r=await fetch(SY.b()+'/users/'+AU.u.uid+'/sess.json'+SY.q(),{cache:'no-store'}); const S0=r.ok?await r.json():null;
+    DV.at=Math.max(now,(S0&&S0.at||0)+1); await sessClaim(S0);
+  }catch(e){ alert('Opération impossible : vérifiez votre connexion puis réessayez.'); return; }
+  AU.state='load'; render(); onAuth(AU.u,AU.tok); }
 const GRACE=48*3600*1000;         // hors ligne : accès gardé au plus 48 h après la dernière connexion
 async function onAuth(u,tok){
   AU.u=u; AU.tok=tok; AU.err='';
@@ -1902,6 +1950,7 @@ async function onAuth(u,tok){
     AU.acc=accOf(j);
     AU.state = AU.acc.length ? 'in' : (j&&j.blocked===true ? 'blocked' : 'shop');
     LS.set('mt_auth',{uid:u.uid,email:prof.email,ok:AU.state==='in',acc:AU.acc,at:u.last||Date.now(),mods:(j&&j.mods)||null,yacc:(j&&j.acc)||null});
+    { const g=await devGate(j,tok); if(g){ AU.state=g; LS.set('mt_auth',{uid:u.uid,email:prof.email,ok:false}); } }
   }catch(e){
     const c=LS.get('mt_auth',null);
     if(c&&c.uid===u.uid&&c.ok&&Date.now()-c.at<GRACE){ AU.state='in'; AU.acc=c.acc||[]; AU.node={mods:c.mods,acc:c.yacc}; SY.st='off'; }
@@ -3623,6 +3672,20 @@ function vGate(){
    <p class="gt">Elle a été envoyée au nom de <b>${esc(e)}</b>. Votre accès sera ouvert dès validation.</p>
    <button class="go" data-a="recheck">J'ai été validé, vérifier</button>
    <button class="btn" style="width:100%;margin-top:8px" data-a="signout">Utiliser un autre compte</button>`); }
+  if(AU.state==='devfull'){ const n=DVN[DV.t]; return gshell(`<div class="gbadge gb">§lock§</div>
+   <h2>Appareil non reconnu</h2>
+   <p class="gt">Ce compte est déjà lié à un autre <b>${n}</b>. Un compte MedLagh fonctionne sur <b>1 téléphone, 1 tablette et 1 ordinateur</b>.</p>
+   ${DV.canSw?`<button class="go" data-a="devswap">Utiliser ce ${n} à la place</button>
+   <p class="gn">L'ancien ${n} sera déconnecté. Ce changement est limité : ne prêtez pas votre compte.</p>`
+   :`<p class="gt">Vous avez déjà changé de ${n} récemment. Pour en changer encore, contactez-nous sur Telegram.</p>
+   <a class="go" href="${TG}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Contacter MedLagh</a>`}
+   <button class="btn" style="width:100%;margin-top:8px" data-a="signout">Se déconnecter</button>`); }
+  if(AU.state==='kicked') return gshell(`<div class="gbadge gw">§warn§</div>
+   <h2>Compte ouvert ailleurs</h2>
+   <p class="gt">Votre compte vient d'être ouvert sur un autre appareil. Une seule session peut être active à la fois.</p>
+   <button class="go" data-a="devtake">Continuer sur cet appareil</button>
+   <p class="gn">L'autre appareil sera déconnecté. Si ce n'est pas vous, changez votre mot de passe.</p>
+   <button class="btn" style="width:100%;margin-top:8px" data-a="signout">Se déconnecter</button>`);
   if(AU.state==='blocked') return gshell(`<div class="gbadge gb">§lock§</div>
    <h2>Accès suspendu</h2>
    <p class="gt">Contactez l'administrateur pour le rétablir. Votre progression est conservée.</p>
@@ -3783,6 +3846,7 @@ function act(a,v,el,ev){
       return; }
     case 'selfg': { const s=S.sess, q=cur(), a=s.ans[q.id]; if(!a) return; a.ok=v==='1'; a.self=1; histSet(q.id,a.ok); LS.set('mt_hist',S.hist); play(a.ok?'ok':'ko'); save(); render(true); return; }
     case 'recheck': AU.state='load'; render(); onAuth(AU.u,AU.tok); return;
+    case 'devswap': case 'devtake': devAct(a); return;
     case 'account': S.view='account'; S.sbOpen=false; render(); return;
     case 'syncnow': SY.run(false,true).then(()=>{ toast(SY.st==='off'?'Pas de connexion pour l’instant':'✓ Synchronisé'); render(true); }); return;
     case 'sound': S.sound=!S.sound; LS.set('mt_sound',S.sound); if(S.sound) play('ok'); render(true); return;

@@ -125,3 +125,13 @@ Module `biochem` (149 questions : 2023/2024 P1 = 40 avec corrigé officiel, ratt
 Les clés des 10 modules prévus sont dans un seul fichier `cles-1re-annee.json`. Règles Firebase : comme `thge` et `hge`, avec `exp/1`.
 
 Pack complet publié le 24/12/2026 : 10 modules (`biochem`, `cyto`, `anato`, `embryo`, `physio`, `histo`, `ssh`, `biophy`, `biostat`, `chimie`), 771 questions, 700 DA sans prix barré ni essai (`PACKS[1]={price:700}`). Captures de cours chiffrées dans `mod/<id>/of3/*.webp.x` (clé `secret/<id>`), aucune pour biochimie, biophysique, biostatistique et chimie. Les validations Firebase de `pay` et `rcpt` doivent accepter `y1`.
+
+## 25/12/2026 : anti-partage de compte (à garder dans toute nouvelle version d'index.html)
+Un compte = 1 téléphone + 1 tablette + 1 ordinateur (`users/<uid>/dev/<tel|tab|pc>`), et une seule session
+active (`users/<uid>/sess`) : une nouvelle connexion déconnecte l'autre appareil. Code : bloc « Anti-partage »
+d'index.html (`devGate`, `devWatch`, écrans `devfull` et `kicked`). L'étudiant peut changer lui-même 2 fois
+d'appareil, puis 1 fois tous les 30 jours ; sinon admin.html → « Appareils ✕ ». admin.html signale les
+« partages probables » (4 prises de session ou plus en 7 jours). L'administrateur n'est jamais concerné.
+Règles Firebase à ajouter sous `users/$uid` :
+    "dev":  { "$t": { ".write": "auth != null && auth.uid === $uid && ($t === 'tel' || $t === 'tab' || $t === 'pc')" } },
+    "sess": { ".write": "auth != null && auth.uid === $uid" }
