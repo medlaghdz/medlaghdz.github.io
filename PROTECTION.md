@@ -144,4 +144,5 @@ Corriger une de ces questions = corriger aussi sa copie du rattrapage. Une remar
 
 ## 26/12/2026 : contenus retirés
 Les cours et captures d'un enseignant (sensibilité en neuro, une capture en maladies de système) ont été retirés à la demande du responsable.
-Ne pas les remettre : cours `sensex` et `senstr` (champ `off` de `RES.neuro`), ni fichier, ni capture, ni `ctext`.
+Ne pas les remettre. `sensex` et `senstr` sont maintenant les « Résumé ATP academy » (examen neurologie, troubles sensitifs) : fichiers, captures `of3/atp_*` et `ctext`.
+Champ `hv` de `RES` : version d'un document remplacé (les anciens surlignages ne s'affichent plus dessus).
