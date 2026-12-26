@@ -139,3 +139,7 @@ Règles Firebase à ajouter sous `users/$uid` :
 ## 25/12/2026 : Endocrinologie (5e année), examen « 2025/2026 (rattrapage) »
 Clé d'examen `2026r`, 40 QCM : 29 du 2025/2026 (P1) et 11 des examens passés (Q1, 2, 8, 12, 15, 16, 17, 19, 20, 29, 37). Mêmes captures que les questions d'origine.
 Corriger une de ces questions = corriger aussi sa copie du rattrapage. Une remarque (`warn`) qui commence par « Sujet reconstitué » s'affiche avant la réponse.
+
+## 26/12/2026 : contenus retirés
+Les cours et captures d'un enseignant (sensibilité en neuro, une capture en maladies de système) ont été retirés à la demande du responsable.
+Ne pas les remettre : cours `sensex` et `senstr` (champ `off` de `RES.neuro`), ni fichier, ni capture, ni `ctext`.
