@@ -146,3 +146,5 @@ Corriger une de ces questions = corriger aussi sa copie du rattrapage. Une remar
 Les cours et captures d'un enseignant (sensibilité en neuro, une capture en maladies de système) ont été retirés à la demande du responsable.
 Ne pas les remettre. `sensex` et `senstr` sont maintenant les « Résumé ATP academy » (examen neurologie, troubles sensitifs) : fichiers, captures `of3/atp_*` et `ctext`.
 Champ `hv` de `RES` : version d'un document remplacé (les anciens surlignages ne s'affichent plus dessus).
+
+Biochimie, suite du 26/12/2026 : 3 séances de TD ajoutées comme sessions (`bctd3-` TD 3 « Structure of carbohydrates », `bctdr-` « Glycolysis and its regulation », `bctds-` « Glycolysis MCQ »), 284 questions, 9 sessions. Les TD n'ont pas de corrigé officiel. Le module a maintenant des captures de cours chiffrées (`mod/biochem/of3/*.x`, clé `secret/biochem`). Pack : 46 sessions, 1 196 questions. Aucune clé nouvelle à importer.
