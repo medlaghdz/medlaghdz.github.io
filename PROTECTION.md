@@ -126,6 +126,8 @@ Les clés des 10 modules prévus sont dans un seul fichier `cles-1re-annee.json`
 
 Pack complet publié le 24/12/2026 : 10 modules (`biochem`, `cyto`, `anato`, `embryo`, `physio`, `histo`, `ssh`, `biophy`, `biostat`, `chimie`), 771 questions au lancement (1 077 depuis le 25/12/2026 : histologie passée de 20 à 127, anatomie de 116 à 208, physiologie de 70 à 177), 1000 DA depuis le 25/12/2026 (700 DA au lancement), sans prix barré ni essai (`PACKS[1]={price:1000}`). Captures de cours chiffrées dans `mod/<id>/of3/*.webp.x` (clé `secret/<id>`), aucune pour biochimie, biophysique, biostatistique et chimie. Les validations Firebase de `pay` et `rcpt` doivent accepter `y1`.
 
+Depuis le 26/12/2026 : `biophy`, `biostat` et `chimie` retirés du pack (fichiers `mod/` supprimés, leurs clés dans Firebase ne servent plus) ; prix 700 DA (`PACKS[1]={price:700}`) ; 7 modules, 43 examens, 1 139 questions (embryologie passée de 97 à 207, biochimie de 149 à 227). Banques sources gardées hors du dépôt.
+
 ## 25/12/2026 : anti-partage de compte (à garder dans toute nouvelle version d'index.html)
 Un compte = 1 téléphone + 1 tablette + 1 ordinateur (`users/<uid>/dev/<tel|tab|pc>`), et une seule session
 active (`users/<uid>/sess`) : une nouvelle connexion déconnecte l'autre appareil. Code : bloc « Anti-partage »
