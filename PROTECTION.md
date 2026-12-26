@@ -148,3 +148,5 @@ Ne pas les remettre. `sensex` et `senstr` sont maintenant les « Résumé ATP ac
 Champ `hv` de `RES` : version d'un document remplacé (les anciens surlignages ne s'affichent plus dessus).
 
 Biochimie, suite du 26/12/2026 : 3 séances de TD ajoutées comme sessions (`bctd3-` TD 3 « Structure of carbohydrates », `bctdr-` « Glycolysis and its regulation », `bctds-` « Glycolysis MCQ »), 284 questions, 9 sessions. Les TD n'ont pas de corrigé officiel. Le module a maintenant des captures de cours chiffrées (`mod/biochem/of3/*.x`, clé `secret/biochem`). Pack : 46 sessions, 1 196 questions. Aucune clé nouvelle à importer.
+
+Ajouts du 26/12/2026 (soir) : cyto +4 examens (`cye25b-`, `cye24a-`, `cye23b-`, `cye23a-`), physio +1 (`phpx1-`), histo +1 séance (`hitd-`), ssh +2 (`sss21-`, `ssdeo-`), biochem +2 TD de lipides (`bctl1-`, `bctl2-`). SSH `ssu1-` renommé 2019/2020 et aligné sur la grille officielle du 06/01/2020. Pack : 56 sessions, 1462 questions. Aucune clé nouvelle à importer.
