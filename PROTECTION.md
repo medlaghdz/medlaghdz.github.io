@@ -151,6 +151,8 @@ Biochimie, suite du 26/12/2026 : 3 séances de TD ajoutées comme sessions (`bct
 
 Ajouts du 26/12/2026 (soir) : cyto +4 examens (`cye25b-`, `cye24a-`, `cye23b-`, `cye23a-`), physio +1 (`phpx1-`), histo +1 séance (`hitd-`), ssh +2 (`sss21-`, `ssdeo-`), biochem +2 TD de lipides (`bctl1-`, `bctl2-`). SSH `ssu1-` renommé 2019/2020 et aligné sur la grille officielle du 06/01/2020. Pack : 56 sessions, 1462 questions. Aucune clé nouvelle à importer.
 
+Ajout du 27/12/2026 : biochem 2024/2025 P1 (`bce25-`, 20 questions sur 30, sans corrigé officiel). Biochem : 361 questions, 12 sessions. Pack : 57 sessions, 1482 questions. Aucune clé nouvelle à importer.
+
 ## 26/12/2026 : 2e année, premier module (Endocrinology and Reproduction), tout en anglais
 Module `endo2` (`y:2`, `en:1`), à ne pas confondre avec `endo` (5e année) et `endo3` (3e année). 187 questions, 4 sessions : 2020/2021 (`e21`, 60), examen sans date (`eu`, 60), QCM d'anatomie (`an`, 24), TD de biochimie (`td`, 43).
 Clés `secret/tendo2` (texte) et `secret/endo2` (captures `mod/endo2/of3/`, schémas `mod/endo2/imgs.json`), fichier `cles-2e-annee.json`, installées depuis admin.html → « Installer ». Règles Firebase : comme `tbiochem` et `biochem`, avec `exp/2`.
