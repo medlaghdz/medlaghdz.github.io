@@ -2545,7 +2545,7 @@ const EXAM_TS={sys:Date.UTC(2026,10,26,13,0,0),   /* maladies de système : jeud
                endo:Date.UTC(2027,0,16,7,0,0),
                neuro:Date.UTC(2027,0,14,7,0,0),immuno:Date.UTC(2027,0,16,7,0,0),anapath:Date.UTC(2027,0,18,7,0,0),pharma:Date.UTC(2027,0,20,7,0,0),
                pneumo:Date.UTC(2027,1,6,7,0,0),infec:Date.UTC(2027,1,6,7,0,0),
-               anato:Date.UTC(2027,0,3,8,0,0),biochem:Date.UTC(2027,0,4,8,0,0),embryo:Date.UTC(2027,0,4,12,0,0),cyto:Date.UTC(2027,0,7,12,0,0)};   /* 1re année, 1er EMD, dates provisoires d'après le planning 2025-2026 : anatomie dim. 3 janvier 9 h, biochimie lun. 4 à 9 h, embryologie lun. 4 à 13 h, cytologie jeu. 7 à 13 h */   /* pneumo et infectieuses : samedi 6 février 2027, 8 h (UTC+1) */   /* UEI 2 neuro-sensorielle : jeudi 14 janvier 2027, 8 h (UTC+1) */
+               anato:Date.UTC(2027,0,3,7,30,0),biochem:Date.UTC(2027,0,4,12,30,0),embryo:Date.UTC(2027,0,5,7,30,0),cyto:Date.UTC(2027,0,7,7,30,0),ssh:Date.UTC(2027,0,9,12,30,0)};   /* 1re année, planning provisoire de la promo (27/12/2026) : anatomie dim. 3 janvier 8 h 30, biochimie lun. 4 à 13 h 30, embryologie mar. 5 à 8 h 30, cytologie jeu. 7 à 8 h 30, SSH sam. 9 à 13 h 30 */   /* pneumo et infectieuses : samedi 6 février 2027, 8 h (UTC+1) */   /* UEI 2 neuro-sensorielle : jeudi 14 janvier 2027, 8 h (UTC+1) */
    /* endocrinologie, rattrapage : samedi 16 janvier 2027, 8 h (UTC+1) */
 function exDay(){ const t=EXAM_TS[CUR]||EXAM_T; if(!t) return ''; const d=new Date(t);
   const s=d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}).replace(/^./,c=>c.toUpperCase());
