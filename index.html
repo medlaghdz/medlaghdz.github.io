@@ -12,9 +12,9 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 @media (min-width:1024px) and (pointer:fine){html{zoom:.9}:root{--vh:calc(1vh/.9);--dvh:calc(1dvh/.9);--svh:calc(1svh/.9)}}
 
 /* ===== MedLagh · ouverture : fin du teaser (nuit étoilée, logo qui se dessine, aube sur la faculté), logo au centre ===== */
-#ml-intro{position:fixed;inset:0;z-index:2147483000;background:#040817;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;container-type:size;--w:max(130vw,105vh);--lw:min(88vw,52vh,610px)}
+#ml-intro{position:fixed;inset:0;margin:0;border-radius:0;box-shadow:0 0 0 120px #040817;z-index:2147483000;background:#040817;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;container-type:size;--w:max(130vw,105vh);--lw:min(88vw,52vh,610px)}
 #ml-intro>*{--w:max(130cqw,105cqh);--lw:min(88cqw,52cqh,610px)}
-#ml-intro .nt,#ml-intro .dw,#ml-intro .st{position:absolute;inset:0}
+#ml-intro .nt,#ml-intro .dw,#ml-intro .st{position:absolute;inset:0;margin:0}
 #ml-intro .nt{background:linear-gradient(180deg,#00040c 0%,#04091a 35%,#0c142d 68%,#0e1733 100%)}
 #ml-intro .dw{background:linear-gradient(180deg,#151336 0%,#221c42 14%,#342555 28%,#61395c 40%,#9c5663 50%,#d8775d 59%,#f3995c 65%,#ffc974 72%,#ffd98a 100%);opacity:0}
 #ml-intro .st{width:100%;height:100%}
@@ -29,12 +29,12 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 #ml-intro .w{position:absolute;inset:-2%;overflow:hidden;transform:translate3d(-101%,0,0)}
 #ml-intro .w i{position:absolute;inset:0;padding:2%;box-sizing:border-box;display:block;transform:translate3d(101%,0,0)}
 #ml-intro .dw,#ml-intro .st,#ml-intro .j,#ml-intro .mo,#ml-intro .fc,#ml-intro .w,#ml-intro .w i{will-change:transform,opacity;backface-visibility:hidden}
-#ml-intro.go .w,#ml-intro.go .w i{animation:mli-draw .9s cubic-bezier(.4,.1,.25,1) .1s forwards}
-#ml-intro.go .lg:before{animation:mli-in .5s ease-out .45s forwards,mli-glow 2.2s ease-in-out 1.6s infinite}
-#ml-intro.go .mo{animation:mli-moon 1.35s cubic-bezier(.3,.2,.4,1) forwards}
-#ml-intro.go .dw,#ml-intro.go .fc .j{animation:mli-in .85s cubic-bezier(.45,0,.35,1) .7s forwards}
-#ml-intro.go .st{animation:mli-fade .7s ease-in .75s forwards}
-#ml-intro.go .fc{animation:mli-rise 1.9s cubic-bezier(.16,1,.3,1) both}
+#ml-intro.mli-go .w,#ml-intro.mli-go .w i{animation:mli-draw .9s cubic-bezier(.4,.1,.25,1) .1s forwards}
+#ml-intro.mli-go .lg:before{animation:mli-in .5s ease-out .45s forwards,mli-glow 2.2s ease-in-out 1.6s infinite}
+#ml-intro.mli-go .mo{animation:mli-moon 1.35s cubic-bezier(.3,.2,.4,1) forwards}
+#ml-intro.mli-go .dw,#ml-intro.mli-go .fc .j{animation:mli-in .85s cubic-bezier(.45,0,.35,1) .7s forwards}
+#ml-intro.mli-go .st{animation:mli-fade .7s ease-in .75s forwards}
+#ml-intro.mli-go .fc{animation:mli-rise 1.9s cubic-bezier(.16,1,.3,1) both}
 @keyframes mli-draw{to{transform:none}}
 @keyframes mli-in{to{opacity:1}}
 @keyframes mli-fade{to{opacity:0}}
@@ -42,7 +42,7 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 @keyframes mli-moon{0%{opacity:0;transform:translate(0,12px)}18%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(68cqw,-2cqh)}}
 @keyframes mli-rise{from{transform:translateY(2.2%) scale(1.03)}}
 #ml-intro.out{pointer-events:none;animation:mli-fade .35s cubic-bezier(.4,0,.2,1) forwards}
-@media (prefers-reduced-motion:reduce){#ml-intro .dw,#ml-intro .fc .j{opacity:1}#ml-intro .st{opacity:0}#ml-intro .w,#ml-intro .w i{transform:none}#ml-intro.go *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#ml-intro .dw,#ml-intro .fc .j{opacity:1}#ml-intro .st{opacity:0}#ml-intro .w,#ml-intro .w i{transform:none}#ml-intro.mli-go *{animation:none!important}}
 .qedb{float:right;font-size:.8rem;padding:.3em .8em}
 .qupd{font-size:.78rem;color:var(--good);font-weight:700;margin:-4px 0 8px}
 .qed{position:fixed;inset:0;z-index:200;background:#0b0d1fcc;display:flex;align-items:flex-start;justify-content:center;padding:16px 10px;overflow:auto}
@@ -1413,7 +1413,7 @@ html,body{overflow-x:clip;max-width:100%}
   var auth=false; try{ auth=!!(localStorage.getItem('mt_auth')||localStorage.getItem('ml_go')); }catch(e){}
   if(!auth){ el.remove(); return; }
   var RM=matchMedia('(prefers-reduced-motion:reduce)').matches, CORE=RM?200:1800, t0=0, ready=false, started=false, gone=false;
-  function start(){ if(started) return; started=true; t0=performance.now(); el.classList.add('go'); }
+  function start(){ if(started) return; started=true; t0=performance.now(); el.classList.add('mli-go'); }
   function done(){ if(gone) return; gone=true; el.classList.add('out'); document.documentElement.style.background=''; setTimeout(function(){ el.remove(); },370); }
   function maybe(){ if(ready&&started) setTimeout(done,Math.max(0,CORE-(performance.now()-t0))); }
   /* on ne lance l'animation qu'une fois les 3 images prêtes et dessinées : pas de saccade */
