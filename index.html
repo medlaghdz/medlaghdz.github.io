@@ -1010,6 +1010,8 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .qn.lockq,.sq.lockq{opacity:.5;cursor:pointer}.qn.lockq .s,.sq.lockq{color:var(--muted)}.sq.lockq{display:inline-flex;align-items:center;justify-content:center}
 .lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
 .lkbox{background:var(--surface);color:var(--ink);border-radius:16px;max-width:440px;width:100%;margin:auto;padding:24px}
+.trm h3{margin:0 0 14px;font-size:1.2rem;line-height:1.3}.trmn{margin:0;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:3px}.trmn b{font-size:1.05rem}.trmn span{color:var(--muted);font-size:.9rem}
+.trmw{margin:14px 0 0;line-height:1.5}.trm .gerr:empty{display:none}.trma{display:flex;flex-direction:column;gap:10px;margin-top:20px}.trma button{width:100%;justify-content:center}
 /* fin de l'extrait d'essai */
 .lko{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center;padding:14px 8px}
 .lko .lt{display:contents}@media(min-width:760px){.lko .lt{display:block}}
@@ -3560,8 +3562,13 @@ function vTrial(){ const t=trialInfo(), all=MODS.filter(m=>PACKS[m.y]&&PACKS[m.y
      <div style="display:flex;gap:8px;margin:14px 0;text-transform:none">${[...new Set(all.map(m=>m.y))].sort().map(y=>`<button style="text-transform:none" class="pill ${y===ty?'or':'ghost'}" data-a="trialgo" data-v="${y}" aria-pressed="${y===ty}"><span>${ORD(y)} année</span></button>`).join('')}</div>
      <div class="mcards">${ms.map(m=>`<button class="mcard${S.tsel===m.id?' sel':''}" data-a="tsel" data-v="${m.id}"><div class="mct"><b>${esc(m.name)}</b><span>${esc(m.sub)}</span></div>
        <div class="mcs">${/année/.test(m.sub)?'':ORD(m.y)+' année · '}${mcnt(m).nq} questions · ${mcnt(m).nex} examens</div></button>`).join('')}</div>
-     <p class="gerr" id="trerr" role="alert">${esc(S.trerr||'')}</p>
-     <button class="go or" data-a="trialok" ${S.tsel&&!S.trbusy?'':'disabled'}>${S.trbusy?'Activation…':S.tsel?`Activer l'essai : ${esc(MOD[S.tsel].name)}`:'Choisissez un module'}</button>`;
+     ${S.tsel&&MOD[S.tsel]?`<div class="lkm trm" role="dialog" aria-modal="true" aria-labelledby="trmh"><div class="lkbox">
+       <h3 id="trmh">Commencer l'essai avec ce module&nbsp;?</h3>
+       <p class="trmn"><b>${esc(MOD[S.tsel].name)}</b><span>${esc(MOD[S.tsel].sub)} · ${mcnt(MOD[S.tsel]).nq} questions</span></p>
+       <p class="trmw">L'essai s'ouvre tout de suite, pour <b>4 jours</b>. Vous ne pourrez plus changer de module ensuite.</p>
+       <p class="gerr" role="alert">${esc(S.trerr||'')}</p>
+       <div class="trma"><button class="go or" data-a="trialok" ${S.trbusy?'disabled':''}>${S.trbusy?'Activation…':'Oui, je confirme'}</button>
+       <button class="pill ghost" data-a="tsel" data-v="" ${S.trbusy?'disabled':''}>Changer de module</button></div></div></div>`:''}`;
   return `<div class="abh"><button class="pill ghost" data-a="packs">${ico('prev',16)} Abonnement</button></div>
    <h2 class="hello">Essai gratuit · 4 jours</h2><p class="pkn" style="margin-top:-6px">Un seul module au choix, un seul essai par compte.</p><div class="trw">${body}</div>`; }
 /* ===== Fenêtre de félicitations : billet d'accès devant la faculté, feu d'artifice en boucle qui écrit le prénom ===== */
