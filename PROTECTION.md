@@ -161,3 +161,5 @@ Clés `secret/tendo2` (texte) et `secret/endo2` (captures `mod/endo2/of3/`, sch�
 Pack 2e année encore « bientôt » (`PACKS[2]={soon:1}`). Au moment de la vente : mettre le prix dans `PACKS[2]`, ajouter le pack dans bienvenue.html et accepter `y2` dans les validations Firebase de `pay` et `rcpt`.
 
 Ajout du 27/12/2026 (3) : biochem TD 1 (`bctg1-`, 27 QCM + 1 exercice) et TD 2 (`bctg2-`, 24 QCM ; Q18 à Q24 et Q30 à Q32 absentes du fichier). Sans corrigé officiel. 40 questions nouvelles, 12 déjà en banque. Biochem : 434 questions, 16 sessions. Pack : 61 sessions, 1555 questions. Aucune clé nouvelle.
+
+Ajout du 27/12/2026 (4) : cyto 2025/2026 (`cye26-`, 25 questions sur 30) et rattrapage 2023, extrait (`cye23r-`, 5 questions sur 29), depuis des captures, sans lettres du corrigé officiel. 26 questions nouvelles. Cyto : 311 questions, 12 sessions. Pack : 63 sessions, 1585 questions. Aucune clé nouvelle.
