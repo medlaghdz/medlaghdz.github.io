@@ -721,7 +721,7 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .flow span:last-child .bn,.flow span:last-child .kw{color:#fff}
 .flow i{font-style:normal;font-weight:900;color:var(--orange2)}
 .tipc{background:var(--tp);border:1px solid var(--tb);color:var(--tt);border-radius:16px;padding:13px 16px 15px;font-size:1rem;line-height:1.45}
-.tipc .ah2{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:800;color:#a06100;margin-bottom:7px}
+.tipc .ah2{display:flex;align-items:center;gap:7px;font-size:1.06rem;font-weight:800;color:#a06100;margin-bottom:7px}
 .tipc .ah2 svg{width:17px;height:17px}
 .tipc .big{font-size:1.36rem;font-weight:900;line-height:1.32;margin-bottom:.5em;letter-spacing:-.005em}
 .tipc .big span{background:linear-gradient(transparent 58%,var(--mk) 58%,var(--mk) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em}
@@ -737,6 +737,9 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .cmx.band>.tipc.below{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:center;margin-top:16px;padding:15px 20px 17px}
 .cmx.band>.tipc.below>.tm1:only-child{grid-column:1/-1}.cmx.band .tm1 .big{margin-bottom:0}
 .cmx.band .tm2{border-left:1px solid var(--tb);padding-left:24px}.cmx.band .tm2>p:first-child{margin-top:0}
+.cmx.band>.tipc.below{position:relative;padding-top:46px}.cmx.band .tm1 .ah2{position:absolute;top:13px;left:20px;right:16px;margin:0;display:flex;align-items:center}
+.cmx.band .tm1 .big.lg{font-size:1.7rem;line-height:1.25}.cmx.band .tm1 .big.xl{font-size:2.15rem;line-height:1.2}
+@media(max-width:640px){.cmx.band .tm1 .big.lg{font-size:1.5rem}.cmx.band .tm1 .big.xl{font-size:1.8rem}}
 @container (max-width:460px){.c4 .gx2 table,.c5 .gx2 table,.c4>.gx2 table{font-size:.84rem}.c4>.gx2 th,.c4>.gx2 td,.c5>.gx2 th,.c5>.gx2 td{padding:.45em .42em}.c4>.gx2 td.nw{padding-right:.42em}}
 .tipc.tside{display:none}.tipc.below{margin-top:14px}
 @container (min-width:600px){.cmx.c2>.tipc.tside,.c2>.tipc.tside{display:block;float:right;width:min(41%,290px);margin:0 0 14px 22px}.c2>.tipc.below{display:none}}
@@ -3073,7 +3076,7 @@ function tipCard(q,nb){
     const k=m[1].replace(/\*\*/g,''); return short?`<div class="tk"><b class="tl">${esc(k)}</b><span>${rich(m[2])}</span></div>`:`<div class="tk tw"><b>${esc(k)}</b><span>${rich(m[2])}</span></div>`; }).join('');
   const T=(L[0]||'').split(/\s+\|\s+/), sj=T.length>1?T.shift():'';
   const rs=rows+pimgs(q.timg,q.id,'timg');
-  return `<div class="tm1"><div class="ah2">§bulb§ Astuce${nb?'':tipBtn(q)}</div>${sj?`<div class="tsj">${rich(sj)}</div>`:''}<div class="big"><span>${rich(T.join(' | '))}</span></div></div>${rs?`<div class="tm2">${rs}</div>`:''}`;
+  return `<div class="tm1"><div class="ah2">§bulb§ Astuce${nb?'':tipBtn(q)}</div>${sj?`<div class="tsj">${rich(sj)}</div>`:''}<div class="big${T.join(' | ').replace(/\*\*/g,'').length<=28?' xl':T.join(' | ').replace(/\*\*/g,'').length<=56?' lg':''}"><span>${rich(T.join(' | '))}</span></div></div>${rs?`<div class="tm2">${rs}</div>`:''}`;
 }
 const tipNew=q=>/^!/.test(String(q.tip||''));
 const noteCols=g=>Math.max(2,...String(g||'').split('\n').filter(l=>/^\|.*\|$/.test(l.trim())).map(l=>l.trim().slice(1,-1).split('|').length));
