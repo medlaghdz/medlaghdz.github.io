@@ -159,3 +159,5 @@ Ajout du 27/12/2026 (2) : biochem 2025 (`bce25x-`, 10 questions, dont une en 7 p
 Module `endo2` (`y:2`, `en:1`), à ne pas confondre avec `endo` (5e année) et `endo3` (3e année). 187 questions, 4 sessions : 2020/2021 (`e21`, 60), examen sans date (`eu`, 60), QCM d'anatomie (`an`, 24), TD de biochimie (`td`, 43).
 Clés `secret/tendo2` (texte) et `secret/endo2` (captures `mod/endo2/of3/`, schémas `mod/endo2/imgs.json`), fichier `cles-2e-annee.json`, installées depuis admin.html → « Installer ». Règles Firebase : comme `tbiochem` et `biochem`, avec `exp/2`.
 Pack 2e année encore « bientôt » (`PACKS[2]={soon:1}`). Au moment de la vente : mettre le prix dans `PACKS[2]`, ajouter le pack dans bienvenue.html et accepter `y2` dans les validations Firebase de `pay` et `rcpt`.
+
+Ajout du 27/12/2026 (3) : biochem TD 1 (`bctg1-`, 27 QCM + 1 exercice) et TD 2 (`bctg2-`, 24 QCM ; Q18 à Q24 et Q30 à Q32 absentes du fichier). Sans corrigé officiel. 40 questions nouvelles, 12 déjà en banque. Biochem : 434 questions, 16 sessions. Pack : 61 sessions, 1555 questions. Aucune clé nouvelle.

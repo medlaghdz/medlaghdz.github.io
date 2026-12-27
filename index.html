@@ -1620,7 +1620,7 @@ const MODS=[
  {id:'micro',y:3,kc:'micro',name:'Microbiologie',sub:'Bactériologie et virologie · 3e année',nq:248,nex:6,ntip:0,ncard:0,notrial:1},
  {id:'digest',y:3,kc:'digest',name:'Digestif et hématologie (UEI 4)',sub:'Sémiologie digestive et sang · 3e année',nq:309,nex:4,ntip:0,ncard:0,notrial:1},
  {id:'endo2',y:2,kc:'endo2',en:1,name:'Endocrinology and Reproduction',sub:'Anatomy, histology, physiology, biochemistry · 2nd year',nq:187,nex:4,ntip:121,ncard:0,notrial:1},
- {id:'biochem',y:1,kc:'biochem',en:1,name:'Biochemistry',sub:'General biochemistry · 1st year',nq:382,nex:14,ntip:290,ncard:0,notrial:1},
+ {id:'biochem',y:1,kc:'biochem',en:1,name:'Biochemistry',sub:'General biochemistry · 1st year',nq:434,nex:16,ntip:337,ncard:0,notrial:1},
  {id:'cyto',y:1,kc:'cyto',en:1,name:'Cytology',sub:'Cell biology · 1st year',nq:281,nex:10,ntip:157,ncard:0,notrial:1},
  {id:'anato',y:1,kc:'anato',en:1,name:'Anatomy',sub:'Limbs: bones, joints, muscles, nerves · 1st year',nq:208,nex:13,ntip:142,ncard:0,notrial:1},
  {id:'embryo',y:1,kc:'embryo',en:1,name:'Embryology',sub:'General embryology · 1st year',nq:207,nex:7,ntip:193,ncard:0,notrial:1},
@@ -1644,7 +1644,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261227113451';   // version du build (remplacée à la compilation)
+const BUILDV='20261227132958';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
