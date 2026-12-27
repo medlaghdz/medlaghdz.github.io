@@ -710,7 +710,11 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .gx2 p{line-height:1.62;margin:0 0 .6em}
 .gx2 .tscroll{margin:.55em 0 .85em}
 .gx2 .tscroll table{margin:0}
-@media(max-width:520px){.gx2 .tscroll th,.gx2 .tscroll td{padding:7px 7px;font-size:.84rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;white-space:normal}}
+@media(max-width:520px){.gx2 .tscroll th,.gx2 .tscroll td{padding:7px 7px;font-size:.84rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;white-space:normal}
+/* téléphone : la 1re colonne garde ses mots entiers (« Hepatitis B virus » sur une ligne) ; ailleurs seuls les mots longs sont coupés */
+.gx2 .tscroll th,.gx2 .tscroll td{hyphenate-limit-chars:11 4 4}.gx2 .tscroll tr>:first-child:nth-last-child(n+4),.gx2 .tscroll tr>:first-child:nth-last-child(n+4)~*{hyphenate-limit-chars:auto}
+.gx2 .tscroll td:first-child:nth-last-child(-n+3){hyphens:none;-webkit-hyphens:none}
+.gx2 .tscroll td.nw{width:40%;padding-right:9px}.gx2 .tscroll td.nw.ns{white-space:nowrap;width:1%}}
 .gx2 ol{list-style:none;padding:0;margin:.5em 0 .8em;counter-reset:n;overflow:hidden}
 .gx2 ol li{counter-increment:n;position:relative;padding:.32em 0 .32em 2.35em;margin:0;line-height:1.5}
 .gx2 ol li::before{content:counter(n);position:absolute;left:0;top:.36em;width:1.6em;height:1.6em;border-radius:50%;background:var(--bn);color:#fff;font-weight:900;font-size:.88em;display:grid;place-items:center}
@@ -3104,7 +3108,7 @@ function noteHTML(g,qid,only){
     if(b.t==='h') return `<h4 class="gh">${rich(b.items[0].replace(/\s*[:.]\s*$/,''))}${/[?!…]\s*$/.test(b.items[0])?'':MOD[CUR]&&MOD[CUR].en?':':' :'}</h4>`;
     if(b.t==='fl') return `<div class="flow">${b.items.map(x=>`<span>${rich(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div>`;
     if(b.t==='tr') return tw(`<div class="tscroll"><table><tr>${b.items[0].map(c=>`<th>${rich(c)}</th>`).join('')}</tr>${b.items.slice(1).map(r=>`<tr>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table></div>`);
-    if(b.t==='ul'&&b.items.length>=3){ const P=b.items.map(pair); if(P.every(Boolean)) return tw(`<div class="tscroll"><table>${P.map(([a,c])=>`<tr><td class="${String(a).replace(/\*\*|\[\[|\]\]/g,'').length<=34?'nw':''}">${rich(a)}</td><td>${rich(c)}</td></tr>`).join('')}</table></div>`); }
+    if(b.t==='ul'&&b.items.length>=3){ const P=b.items.map(pair); if(P.every(Boolean)) return tw(`<div class="tscroll"><table>${P.map(([a,c])=>`<tr><td class="${(n=>n<=18?'nw ns':n<=34?'nw':'')(String(a).replace(/\*\*|\[\[|\]\]/g,'').length)}">${rich(a)}</td><td>${rich(c)}</td></tr>`).join('')}</table></div>`); }
     return `<${b.t}>${b.items.map(x=>`<li>${rich(x)}</li>`).join('')}</${b.t}>`;
   }).join('');
 }
