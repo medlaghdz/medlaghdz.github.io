@@ -9,7 +9,7 @@ try{ if(!localStorage.getItem('mt_auth')&&!localStorage.getItem('ml_go')&&!/[?&]
 <title>MedLagh · Examens</title>
 <link rel="preload" as="image" href="img/logo-w2.webp"><link rel="preload" as="image" href="img/fac-nuit.webp"><link rel="preload" as="image" href="img/fac-jour.webp">
 <style id="ml-intro-css">:root{--vh:1vh;--dvh:1dvh;--svh:1svh}
-@media (min-width:1024px) and (pointer:fine){html{zoom:.9}:root{--vh:calc(1vh/.9);--dvh:calc(1dvh/.9);--svh:calc(1svh/.9)}}
+@media (min-width:1024px) and (pointer:fine){html{zoom:.81}:root{--vh:calc(1vh/.81);--dvh:calc(1dvh/.81);--svh:calc(1svh/.81)}}
 
 /* ===== MedLagh · ouverture : fin du teaser (nuit étoilée, logo qui se dessine, aube sur la faculté), logo au centre ===== */
 #ml-intro{position:fixed;inset:0;margin:0;border-radius:0;box-shadow:0 0 0 120px #040817;z-index:2147483000;background:#040817;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow:hidden;container-type:size;--w:max(130vw,105vh);--lw:min(88vw,52vh,610px)}
@@ -1696,7 +1696,7 @@ const SY={
   },
   async push(beacon){
     const o={method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.dump())};
-    if(beacon) o.keepalive=true;
+    if(beacon&&new Blob([o.body]).size<60000) o.keepalive=true;   /* au-delà de 64 Ko, le navigateur refuse un envoi keepalive */
     const r=await fetch(this.b()+'/data/'+AU.u.uid+'.json'+this.q()+(this.q()?'&':'?')+'print=silent',o);
     if(!r.ok) throw new Error('write '+r.status);
     const H=LS.get('mt_hist',{});
@@ -2003,7 +2003,7 @@ setTimeout(()=>{ if(AU.state==='load'){ const c=LS.get('mt_auth',null);
 const _lsset=LS.set.bind(LS);
 LS.set=function(k,v){ _lsset(k,v); if(k&&k.startsWith('mt_')&&k!=='mt_sync'&&k!=='mt_lastsave'&&k!=='mt_auth'&&!k.startsWith('mt_k')&&k!=='mt_year') SY.touch(); };
 addEventListener('pagehide',()=>SY.flush());
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') SY.flush(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') SY.flush(); else if(SY.st==='off') SY.run(); });
 const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<span class="kw">$1</span>').replace(/\*\*(.+?)\*\*/g,'<span class="bn">$1</span>');
@@ -2122,7 +2122,7 @@ function vLoading(){ return mshell('Ouverture du module…','',
 /* ---------- vues ---------- */
 function header(){
   const inQ=S.view==='quiz';
-  return `<div class="hdr"><button class="hbtn" data-a="sb" title="Menu" aria-label="Menu">${ico('menu')}</button><div class="brandh"><img src="${LOGOW}" alt="MedLagh"></div><div class="tt"><b>${esc((MOD[CUR]||{}).name||'')}</b><span>${esc((MOD[CUR]||{}).sub||'')}${YEAR?' · '+ord(YEAR)+' année':''}</span></div>
+  return `<div class="hdr"><button class="hbtn" data-a="sb" title="Menu" aria-label="Menu">${ico('menu')}</button><div class="brandh"><img src="${LOGOW}" alt="MedLagh"></div><div class="tt"><b>${esc((MOD[CUR]||{}).name||'')}</b><span>${esc((MOD[CUR]||{}).sub||'')}${YEAR&&!/année|year/.test((MOD[CUR]||{}).sub||'')?' · '+ord(YEAR)+' année':''}</span></div>
    ${MODS.filter(m=>AU.acc.includes(m.y)).length>1||AU.acc.length>1?`<button class="hbtn" data-a="mods" title="Changer de module" aria-label="Changer de module">${ico('grid')}</button>`:''}
    ${inQ?`<button class="hbtn" data-a="home" title="Accueil" aria-label="Accueil">${ico('home')}</button>`:''}
    ${inQ?`<button class="hbtn" data-a="sound" title="Son" aria-label="Couper ou activer le son">${S.sound?ico('vol'):ico('mute')}</button>`:''}
