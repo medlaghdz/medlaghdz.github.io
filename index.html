@@ -734,9 +734,13 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 .tipc .tm2>.tw:first-child{border-top:0;padding-top:0}
 /* commentaire plus court que l'astuce : l'astuce passe en bande sur toute la largeur, sans vide à gauche (fitTips) */
 .cmx.band>.tipc.tside{display:none!important}
-.cmx.band>.tipc.below{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:center;margin-top:16px;padding:15px 20px 17px}
-.cmx.band>.tipc.below>.tm1:only-child{grid-column:1/-1}.cmx.band .tm1 .big{margin-bottom:0}
-.cmx.band .tm2{border-left:1px solid var(--tb);padding-left:24px}.cmx.band .tm2>p:first-child{margin-top:0}
+.cmx.band>.tipc.below{display:block!important;margin-top:16px;padding:15px 20px 18px}
+.cmx.band .tm1 .big{margin-bottom:0}
+/* détails côte à côte sous l'astuce : --n colonnes (tipCard), la dernière ligne s'étire pour ne pas laisser de trou */
+.cmx.band .tm2{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:16px}
+.cmx.band .tm2>*{flex:1 1 max(150px,calc(100%/var(--n) - 26px));min-width:0;margin:0;padding:9px 0 0;border-top:2px solid var(--tb)}
+.cmx.band .tm2>.tw:first-child{border-top:2px solid var(--tb);padding-top:9px}
+.cmx.band .tm2>.cap{flex-basis:100%;border-top:0}
 .cmx.band>.tipc.below{position:relative;padding-top:46px}.cmx.band .tm1 .ah2{position:absolute;top:13px;left:20px;right:16px;margin:0;display:flex;align-items:center}
 .cmx.band .tm1 .big.lg{font-size:1.7rem;line-height:1.25}.cmx.band .tm1 .big.xl{font-size:2.15rem;line-height:1.2}
 @media(max-width:640px){.cmx.band .tm1 .big.lg{font-size:1.5rem}.cmx.band .tm1 .big.xl{font-size:1.8rem}}
@@ -3075,8 +3079,8 @@ function tipCard(q,nb){
   const rows=L.slice(1).map(l=>{ const m=l.match(/^([^=]{1,64}?)\s=\s(.+)$/); if(!m) return `<p>${rich(m?m[2]:l)}</p>`;
     const k=m[1].replace(/\*\*/g,''); return short?`<div class="tk"><b class="tl">${esc(k)}</b><span>${rich(m[2])}</span></div>`:`<div class="tk tw"><b>${esc(k)}</b><span>${rich(m[2])}</span></div>`; }).join('');
   const T=(L[0]||'').split(/\s+\|\s+/), sj=T.length>1?T.shift():'';
-  const rs=rows+pimgs(q.timg,q.id,'timg');
-  return `<div class="tm1"><div class="ah2">§bulb§ Astuce${nb?'':tipBtn(q)}</div>${sj?`<div class="tsj">${rich(sj)}</div>`:''}<div class="big${T.join(' | ').replace(/\*\*/g,'').length<=28?' xl':T.join(' | ').replace(/\*\*/g,'').length<=56?' lg':''}"><span>${rich(T.join(' | '))}</span></div></div>${rs?`<div class="tm2">${rs}</div>`:''}`;
+  const rs=rows+pimgs(q.timg,q.id,'timg'), nr=L.length-1;
+  return `<div class="tm1"><div class="ah2">§bulb§ Astuce${nb?'':tipBtn(q)}</div>${sj?`<div class="tsj">${rich(sj)}</div>`:''}<div class="big${T.join(' | ').replace(/\*\*/g,'').length<=28?' xl':T.join(' | ').replace(/\*\*/g,'').length<=56?' lg':''}"><span>${rich(T.join(' | '))}</span></div></div>${rs?`<div class="tm2" style="--n:${nr<5?Math.max(nr,1):nr<7||nr===9?3:4}">${rs}</div>`:''}`;
 }
 const tipNew=q=>/^!/.test(String(q.tip||''));
 const noteCols=g=>Math.max(2,...String(g||'').split('\n').filter(l=>/^\|.*\|$/.test(l.trim())).map(l=>l.trim().slice(1,-1).split('|').length));
