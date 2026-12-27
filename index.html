@@ -1003,21 +1003,31 @@ kbd{display:inline-block;min-width:1.6em;text-align:center;padding:.15em .45em;b
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wcard{background:#2a2414;border-color:#5c4a1f}:root:not([data-theme="light"]) .wcard h3{color:#fdecc4}:root:not([data-theme="light"]) .wcard p{color:#d8c8a2}:root:not([data-theme="light"]) .wtry{color:#fdecc4}}
 .lockd{opacity:.62;cursor:pointer}.lockd .chk{color:var(--muted)}.lockd small{display:block;font-size:.74rem;font-weight:600;color:#b45309;margin-top:1px}
 .qn.lockq,.sq.lockq{opacity:.5;cursor:pointer}.qn.lockq .s,.sq.lockq{color:var(--muted)}.sq.lockq{display:inline-flex;align-items:center;justify-content:center}
-.lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.45);display:flex;align-items:center;justify-content:center;padding:18px}
-.lkbox{background:#fff;color:#161a33;border-radius:12px;max-width:360px;width:100%;padding:26px 24px 18px;text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.18)}
-.lkbox h3,.lkpanel h3{margin:0 0 8px;font-size:1.15rem;font-weight:700;color:#161a33}
-.lkbox p,.lkpanel p{margin:0 0 20px;color:#5f6584;line-height:1.55;font-size:.95rem}
-.lkbtn{display:block;width:100%;height:44px;border:0;border-radius:8px;background:#1d1b4f;color:#fff;font:inherit;font-weight:600;font-size:.95rem;cursor:pointer}
-.lkbtn:hover{background:#2b2870}.lkbtn:focus-visible,.lklink:focus-visible{outline:2px solid #1d1b4f;outline-offset:2px}
-.lklink{display:block;margin:6px auto 0;background:none;border:0;color:#5f6584;font:inherit;font-size:.9rem;padding:8px;cursor:pointer}
-.lklink:hover{color:#161a33;text-decoration:underline}
-.lkq{position:relative}.lkq .qtitle{color:var(--muted)}
-.lkghost{margin:14px 0 6px;filter:blur(1.5px);opacity:.55;user-select:none}
-.lkghost i{display:block;height:12px;border-radius:6px;background:#cfd3e0;margin:0 0 10px}
-.lkghost b{display:block;height:50px;border-radius:8px;border:1px solid #dfe2ec;background:#f3f4f8;margin:8px 0}
-.lkpanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(340px,calc(100% - 32px));background:#fff;border:1px solid #e3e5ee;border-radius:12px;padding:22px 20px 14px;box-shadow:0 10px 28px rgba(22,26,51,.12);color:#161a33}
-.lkq .nav{margin-top:14px}
-:root[data-theme="dark"] .lkbox,:root[data-theme="dark"] .lkpanel{background:#1b1e30;border-color:#2c3048}:root[data-theme="dark"] .lkbox h3,:root[data-theme="dark"] .lkpanel h3{color:#eef0f8}:root[data-theme="dark"] .lkghost i{background:#3a3f58}:root[data-theme="dark"] .lkghost b{background:#23263a;border-color:#30344c}
+.lkm{position:fixed;inset:0;z-index:300;background:rgba(15,18,38,.55);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.lkbox{background:var(--surface);color:var(--ink);border-radius:16px;max-width:440px;width:100%;margin:auto;padding:24px}
+/* fin de l'extrait d'essai */
+.lko{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center;padding:14px 8px}
+.lko .lt{display:contents}@media(min-width:760px){.lko .lt{display:block}}
+.lko sup{font-size:.62em;line-height:0}.lko .pold{font-size:1em;font-weight:500;color:var(--muted);text-decoration-color:currentColor}
+.lko .sec{margin:0 0 14px}
+.lko h3{margin:0;font-size:clamp(1.35rem,5.4vw,1.7rem);line-height:1.2;font-weight:800;color:var(--ink);text-wrap:balance;letter-spacing:-.01em}
+.lko .ls{margin:8px 0 0;color:var(--muted);line-height:1.5;font-size:1rem;max-width:56ch}
+.lko .lact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:20px}
+.lko .lbuy{border:0;border-radius:999px;background:#f39c0b;color:#141414;font:inherit;font-weight:800;font-size:1rem;padding:.8em 1.5em;cursor:pointer;transition:background .15s}
+.lko .lbuy:hover{background:#ffae26}.lko .lbuy:active{transform:scale(.98)}
+.lko .lback{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;padding:10px 2px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.lko button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.lko .lpr{font-size:.95rem;color:var(--muted);margin:14px 0 0;line-height:1.45}.lko .lpr b{color:var(--ink)}.lko s{opacity:.75}
+.lkg{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:20px 0 0;max-width:560px}
+.lkg i{font-style:normal;aspect-ratio:1;max-height:44px;width:100%;display:grid;place-items:center;border-radius:6px;font-size:.8rem;font-weight:700;background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.lkg i.ok{background:var(--goodbg);color:var(--good);border-color:transparent}.lkg i.ko{background:var(--badbg);color:var(--bad);border-color:transparent}.lkg i.an{background:var(--sel);color:var(--ink);border-color:transparent}
+.lkg i.no{background:none;border:1.5px dashed #f39c0b;color:var(--ink);animation:lkpop .35s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--k)*55ms + .15s)}
+@keyframes lkpop{from{opacity:0;transform:scale(.6)}}
+@media(max-width:560px){.lkg{gap:4px}.lkg i{font-size:.74rem;border-radius:5px}.lko .lbuy{width:100%}.lko .lact{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.lkg i.no{animation:none}}
+@media(max-width:759px){.lko{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:4px 0 2px}.lko h3{order:1}.lko .ls{order:2}.lkg{order:3}.lko .lpr{order:4}.lko .lact{order:5}}
+@media(min-width:760px){.lkg{margin:0}}
+.lkbox .lko{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}.lkbox .lko .lt{display:contents}.lkbox .lko h3{order:1}.lkbox .lko .ls{order:2}.lkbox .lkg{order:3}.lkbox .lko .lpr{order:4}.lkbox .lko .lact{order:5}.lkbox .lkg{margin:20px 0 0}.lkbox .lko .lbuy{flex:1 1 auto}
 .wtry{background:none;border:0;padding:6px 2px;color:#1d1b4f;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .wtry:hover{color:#fde4e4}
 .wsub{margin:26px 0 8px;font-size:1rem;color:var(--ink,#1d1b4f)}
@@ -2132,23 +2142,33 @@ function vDocs(){ return `${header()}<div class="wrap"><div class="card"><p clas
 /* choix des examens : une ligne par examen, plusieurs possibles */
 /* essai gratuit : examens et questions réservés aux abonnés, affichés grisés avec un cadenas */
 function lockRows(){ if(!LOCK) return ''; let h='';
-  if(LOCK.tail&&LOCK.tail.n) h+=`<button class="lockd" data-a="lockq"><span class="chk">${ico('lock',13)}</span><span>${esc(EN[LOCK.tail.exam]||'')} · ${LOCK.tail.n} dernières questions<small>Réservé aux abonnés</small></span><b>${LOCK.tail.n}</b></button>`;
-  for(const [k,n,c] of (LOCK.exams||[])) h+=`<button class="lockd" data-a="lockq"><span class="chk">${ico('lock',13)}</span><span>${esc(n)}<small>Réservé aux abonnés</small></span><b>${c}</b></button>`;
+  if(LOCK.tail&&LOCK.tail.n) h+=`<button class="lockd" data-a="lockq" data-v="x-1"><span class="chk">${ico('lock',13)}</span><span>${esc(EN[LOCK.tail.exam]||'')} · ${LOCK.tail.n} dernières questions<small>Réservé aux abonnés</small></span><b>${LOCK.tail.n}</b></button>`;
+  (LOCK.exams||[]).forEach(([k,n,c],i)=>{ h+=`<button class="lockd" data-a="lockq" data-v="x${i}"><span class="chk">${ico('lock',13)}</span><span>${esc(n)}<small>Réservé aux abonnés</small></span><b>${c}</b></button>`; });
   return h; }
 function lockTail(s){ if(!LOCK||!LOCK.tail||!LOCK.tail.n) return 0; return s.ids.some(id=>QI[id]&&QI[id].exam===LOCK.tail.exam)?LOCK.tail.n:0; }
-function lockModal(){ if(document.getElementById('lkm')) return;
+/* fin de l'essai : la feuille de l'examen, avec les cases qui restent à ouvrir. Textes en anglais pour les modules en:1 */
+function lkOffer(o){ const y=YEAR, P=PACKS[y]||{}, e=!!(MOD[CUR]&&MOD[CUR].en), t=o.t;
+  const pk=e?`Year ${y} pack`:`Pack ${ORD(y)} année`, end=fmtD(PACK_END);
+  return `<div class="lko"><div class="lt"><h3 id="${o.id}">${o.h}</h3><p class="ls">${o.p}</p>
+    ${P.price?`<p class="lpr"><b>${pk}${e?':':' :'} ${prH(P,'DA')}</b>, ${e?'valid until':"valable jusqu'au"} ${end}.</p>`:''}
+    <div class="lact"><button class="lbuy" data-a="pack" data-k="pack" data-v="${y}">${e?'Unlock the rest':'Débloquer la suite'}</button><button class="lback" data-a="lockback" data-k="x">${o.back}</button></div></div>
+    ${o.n+t<=120?`<div class="lkg" aria-hidden="true">${o.ids.map((id,i)=>`<i class="${statusOf(id)}">${i+1}</i>`).join('')}${Array.from({length:t},(_,j)=>`<i class="no" style="--k:${Math.min(j,20)}">${o.n+j+1}</i>`).join('')}</div>`:''}</div>`; }
+function lockModal(v){ if(document.getElementById('lkm')||!LOCK) return;
+  const e=!!(MOD[CUR]&&MOD[CUR].en), i=/^x-?\d+$/.test(v||'')?+v.slice(1):-1, L=LOCK.exams||[], T=LOCK.tail||{}, x=L[i], t=x?x[2]:(T.n||0), nm=esc(x?x[1]:EN[T.exam]||'');
+  const n0=x?0:Q.filter(q=>q.exam===T.exam).length;
+  const h=x?(e?`${nm}: ${t} questions to unlock`:`${nm} : ${t} questions à débloquer`):(e?`${t} questions left to unlock`:`Encore ${t} questions à débloquer`);
+  const p=x?(e?'The free trial opens one exam. This one is in the pack.':"L'essai gratuit ouvre un seul examen. Celui-ci est dans le pack."):(e?`The last ${t} questions of ${nm} are in the pack.`:`Les ${t} dernières questions de ${nm} sont dans le pack.`);
   const d=document.createElement('div'); d.id='lkm'; d.className='lkm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','lkmt');
-  d.innerHTML=`<div class="lkbox"><h3 id="lkmt">Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p><button class="lkbtn" data-k="packs">Voir les packs</button><button class="lklink" data-k="x">Continuer l'essai</button></div>`;
-  const close=()=>{ d.remove(); };
-  d.addEventListener('click',e=>{ const k=e.target.closest('[data-k]'); if(e.target===d||(k&&k.dataset.k==='x')) close(); else if(k&&k.dataset.k==='packs'){ close(); act('shopopen'); } });
-  document.addEventListener('keydown',function f(e){ if(e.key==='Escape'){ close(); document.removeEventListener('keydown',f); } });
-  document.body.appendChild(d); d.querySelector('[data-k=packs]').focus(); }
-function lockCard(s,n){ const t=lockTail(s), j=Math.min(S.lockv,t-1);
-  return `<div class="card lkq"><div class="qtitle">Question n° ${n+j+1} :</div>
-   <div class="lkghost" aria-hidden="true"><i style="width:40%"></i><i style="width:96%"></i><i style="width:88%"></i><i style="width:60%"></i><b></b><b></b><b></b><b></b><b></b></div>
-   <div class="lkpanel"><h3>Contenu Premium</h3><p>Prenez l'abonnement de votre année pour accéder au contenu complet : tous les examens, toutes les questions corrigées et les captures du cours.</p>
-    <button class="lkbtn" data-a="shopopen">Voir les packs</button><button class="lklink" data-a="lockback">Continuer l'essai</button></div>
-   <div class="nav"><button class="btn navy" data-a="lockprev">${ico('prev',16)} Précédent</button><div class="sp"></div><button class="btn navy" data-a="locknext" ${j+1<t?'':'disabled'}>Suivant ${ico('next',16)}</button></div></div>`; }
+  d.innerHTML=`<div class="lkbox">${lkOffer({id:'lkmt',h,p,t,n:n0,ids:[],back:e?'Continue the trial':"Continuer l'essai"})}</div>`;
+  const was=document.activeElement, esc1=ev=>{ if(ev.key==='Escape') close(); };
+  const close=()=>{ d.remove(); document.removeEventListener('keydown',esc1); try{ was&&was.focus&&was.focus(); }catch(_){} };
+  d.addEventListener('click',ev=>{ ev.stopPropagation(); const k=ev.target.closest('[data-k]'); if(ev.target===d||(k&&k.dataset.k==='x')) close(); else if(k){ close(); act('pack',k.dataset.v); } });
+  document.addEventListener('keydown',esc1);
+  document.body.appendChild(d); d.querySelector('.lbuy').focus(); }
+function lockCard(s,n){ const t=lockTail(s), e=!!(MOD[CUR]&&MOD[CUR].en), nm=esc(EN[LOCK.tail.exam]||''), all=n===Q.filter(q=>q.exam===LOCK.tail.exam).length&&s.ids.every(id=>QI[id]&&QI[id].exam===LOCK.tail.exam);
+  const h=all?(e?`${t} questions left to finish this exam`:`Il manque ${t} questions pour finir cet examen`):(e?`${t} questions left to unlock`:`Encore ${t} questions à débloquer`);
+  const p=all?(e?`The free trial opens the first ${n} questions of ${nm}. The last ${t} are in the pack.`:`L'essai gratuit ouvre les ${n} premières questions de ${nm}. Les ${t} dernières sont dans le pack.`):(e?`The last ${t} questions of ${nm} are in the pack.`:`Les ${t} dernières questions de ${nm} sont dans le pack.`);
+  return `<div class="card lkq">${lkOffer({id:'lkqt',h,p,t,n,ids:s.ids,back:e?`Back to my ${n} questions`:`Revoir mes ${n} questions`})}</div>`; }
 function epicker(items){
   const val=S.fes||[]; const label=val.length===1?EN[val[0]]:val.length+' examens sélectionnés';
   let h=`<div class="pick"><button class="pickbtn on" data-a="drop" data-v="fes"><span>${esc(label)}</span><em>▾</em></button>`;
@@ -3976,9 +3996,7 @@ function act(a,v,el,ev){
     case 'prev': go(s.i-1); return;
     case 'qagain': { const q=cur(); delete s.ans[q.id]; delete s.sel[q.id]; if(s.strk) delete s.strk[q.id]; save(); render(true); return; }
     case 'goto': go(+v); return;
-    case 'lockq': if(v!=null&&v!==''&&s&&lockTail(s)){ S.lockv=+v; render(); focusQ(); } else lockModal(); return;
-    case 'lockprev': if(S.lockv>0){ S.lockv--; render(); } else { S.lockv=null; go(s.ids.length-1); } return;
-    case 'locknext': if(S.lockv+1<lockTail(s)){ S.lockv++; render(); } return;
+    case 'lockq': if(v!=null&&/^\d+$/.test(v)&&s&&lockTail(s)){ S.lockv=+v; render(); focusQ(); } else lockModal(v); return;
     case 'lockback': S.lockv=null; go(s.ids.length-1); return;
     case 'cpc': CPC=CPC===v?null:v; CPF=null; render(true); return;
     case 'cpredo': { const l=s.ids.filter(i=>QI[i].c===v&&!(s.ans[i]&&s.ans[i].ok)); if(l.length) newSession(l,'Erreurs · '+(CN[v]||s.title)); return; }
