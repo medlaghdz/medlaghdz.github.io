@@ -1649,7 +1649,7 @@ const MODS=[
  {id:'endo3',y:3,kc:'endo3',name:'Endocrinologie (UEI 3)',sub:'Endocrinologie, appareils urinaire et génital · 3e année',nq:283,nex:4,ntip:0,ncard:0,notrial:1},
  {id:'micro',y:3,kc:'micro',name:'Microbiologie',sub:'Bactériologie et virologie · 3e année',nq:248,nex:6,ntip:0,ncard:0,notrial:1},
  {id:'digest',y:3,kc:'digest',name:'Digestif et hématologie (UEI 4)',sub:'Sémiologie digestive et sang · 3e année',nq:309,nex:4,ntip:0,ncard:0,notrial:1},
- {id:'endo2',y:2,kc:'endo2',en:1,name:'Endocrinology and Reproduction',sub:'Anatomy, histology, physiology, biochemistry · 2nd year',nq:187,nex:4,ntip:121,ncard:0,notrial:1},
+ {id:'endo2',y:2,kc:'endo2',en:1,name:'Endocrinology and Reproduction',sub:'Anatomy, histology, physiology, biochemistry · 2nd year',nq:187,nex:4,ntip:121,ncard:0,edb:1},
  {id:'cardio2',y:2,kc:'cardio2',en:1,name:'Cardiovascular and Respiratory',sub:'Anatomy, histology · 2nd year',nq:36,nex:1,ntip:36,ncard:0,notrial:1},
  {id:'digest2',y:2,kc:'digest2',en:1,name:'Digestive System',sub:'Anatomy, histology, physiology, biochemistry · 2nd year',nq:139,nex:2,ntip:139,ncard:0,notrial:1},
  {id:'uri2',y:2,kc:'uri2',en:1,name:'Urinary System',sub:'Anatomy, histology, physiology, biochemistry · 2nd year',nq:60,nex:1,ntip:60,ncard:0,notrial:1},
@@ -1681,7 +1681,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261229212812';   // version du build (remplacée à la compilation)
+const BUILDV='20261229213251';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -3486,9 +3486,9 @@ async function fbW(method,path,body){
   const r=await fetch(SY.b()+path+'.json'+SY.q(),{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok) throw new Error(r.status===401||r.status===403?'refusé':'erreur '+r.status); return r.json(); }
 async function loadCfg(){ try{ const r=await fetch(SY.b()+'/cfg.json',{cache:'no-store'}); if(r.ok) CFGS=Object.assign({open:false},(await r.json())||{}); }catch(e){}
-  if(MODS.some(m=>m.y===1&&trialMod(m))) PACKS[1].trial=1; }
+  [1,2].forEach(y=>{ if(MODS.some(m=>m.y===y&&trialMod(m))) PACKS[y].trial=1; }); }
 /* 1re année : un module n'est proposé à l'essai que si son extrait a été créé depuis admin.html (cfg/ess/<module>) */
-const trialMod=m=>!m.notrial&&(m.y!==1||!!(CFGS.ess&&CFGS.ess[m.id]===true));
+const trialMod=m=>!m.notrial&&((m.y!==1&&m.y!==2)||!!(CFGS.ess&&CFGS.ess[m.id]===true));
 /* reçu : photo réduite à 1100 px et compressée en JPEG, moins de 280 Ko */
 async function shrink(file){
   const url=URL.createObjectURL(file);
