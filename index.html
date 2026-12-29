@@ -1691,7 +1691,7 @@ const kbase=k=>{ for(const m of MIDS) if(k.endsWith('_'+m)) return k.slice(0,-(m
 const LS={get(k,d){try{const v=localStorage.getItem(mk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(mk(k),JSON.stringify(v))}catch(e){}}};
 /* ---------- accès par code + synchronisation multi-appareils ---------- */
 const FB={url:'https://medlagh-v2-default-rtdb.europe-west1.firebasedatabase.app'};
-const BUILDV='20261229232453';   // version du build (remplacée à la compilation)
+const BUILDV='20261229225218';   // version du build (remplacée à la compilation)
 /* ---------- accès par compte Google + synchronisation multi-appareils ---------- */
 const AU={ u:null, tok:null, state:'load', node:null, err:'', acc:[] };
 const expOf=(j,y)=>{ const e=j&&j.exp&&j.exp[y]; return typeof e==='number'?e:null; };
@@ -2602,7 +2602,7 @@ function actCard(){
    <p class="muted" style="font-size:.8rem;margin:8px 0 0">Une question est comptée le jour de votre dernière réponse.</p></div>`; }
 const EXAM_T=Date.UTC(2026,11,5,7,0,0);   /* examen théorique : samedi 5 décembre 2026, 8 h (UTC+1) */
 const NX=(...d)=>d.find(x=>x>Date.now())||d[d.length-1];   /* prochaine date quand les deux rotations de 6e année ne passent pas le même jour */
-const EXAM_TS={umc:NX(Date.UTC(2026,10,26,7,0,0),Date.UTC(2027,5,10,7,0,0)),derma:NX(Date.UTC(2027,2,4,7,0,0)),opht:NX(Date.UTC(2027,2,4,7,0,0)),geria:NX(Date.UTC(2027,1,4,7,0,0),Date.UTC(2027,5,10,7,0,0)),epid:NX(Date.UTC(2027,0,14,7,0,0),Date.UTC(2027,3,22,7,0,0)),medleg:NX(Date.UTC(2027,0,14,7,0,0),Date.UTC(2027,3,22,7,0,0)),sys:Date.UTC(2026,10,26,13,0,0),   /* maladies de système : jeudi 26 novembre 2026, 14 h (UTC+1) */
+const EXAM_TS={endo2:Date.UTC(2027,0,21,7,0,0),umc:NX(Date.UTC(2026,10,26,7,0,0),Date.UTC(2027,5,10,7,0,0)),derma:NX(Date.UTC(2027,2,4,7,0,0)),opht:NX(Date.UTC(2027,2,4,7,0,0)),geria:NX(Date.UTC(2027,1,4,7,0,0),Date.UTC(2027,5,10,7,0,0)),epid:NX(Date.UTC(2027,0,14,7,0,0),Date.UTC(2027,3,22,7,0,0)),medleg:NX(Date.UTC(2027,0,14,7,0,0),Date.UTC(2027,3,22,7,0,0)),sys:Date.UTC(2026,10,26,13,0,0),   /* maladies de système : jeudi 26 novembre 2026, 14 h (UTC+1) */
                pedia:Date.UTC(2026,11,12,10,0,0),  /* pédiatrie : samedi 12 décembre 2026, 11 h (UTC+1) */
                endo:Date.UTC(2027,0,16,7,0,0),
                neuro:Date.UTC(2027,0,14,7,0,0),immuno:Date.UTC(2027,0,16,7,0,0),anapath:Date.UTC(2027,0,18,7,0,0),pharma:Date.UTC(2027,0,20,7,0,0),
